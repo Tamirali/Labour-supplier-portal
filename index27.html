@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rubik’s Cube as Permutations — 43 Quintillion States • 9 Circles</title>
+  <!-- Tailwind CSS for responsive layout & sleek controls -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & STIX Two Text for mathematical elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=STIX+Two+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #030508;
+      color: #ffffff;
+      overflow: hidden;
+      font-family: 'STIX Two Text', 'Playfair Display', Georgia, serif;
+    }
+
+    .title-cyan-silver {
+      background: linear-gradient(90deg, #56ccf2 0%, #82d9f7 45%, #d6e4f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pill-badge {
+      background: rgba(14, 30, 48, 0.65);
+      border: 1px solid rgba(86, 204, 242, 0.28);
+      box-shadow: 0 0 20px rgba(86, 204, 242, 0.12), inset 0 0 12px rgba(86, 204, 242, 0.08);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-[#030508] text-white select-none relative">
+
+  <!-- Fullscreen Interactive Canvas -->
+  <canvas id="sceneCanvas" class="fixed inset-0 w-full h-full z-0"></canvas>
+
+  <!-- Top Header Overlay -->
+  <header class="fixed top-0 left-0 right-0 z-10 pt-3.5 sm:pt-5 px-4 flex flex-col items-center pointer-events-none text-center">
+    <!-- Top Pill Badge -->
+    <div class="pill-badge px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium tracking-wide text-sky-200/90 flex items-center gap-2 backdrop-blur-md">
+      <span>43 Quintillion States</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+      <span>9 Circles</span>
+    </div>
+
+    <!-- Main Serif Title -->
+    <h1 class="mt-2 sm:mt-2.5 text-xl sm:text-3xl font-normal tracking-wide drop-shadow-md">
+      <span class="title-cyan-silver font-medium">Rubik’s Cube</span>
+      <span class="text-zinc-200 ml-1">as Permutations</span>
+    </h1>
+  </header>
+
+  <!-- Formula Sequence & Subtle Watermark Footer above Control Bar -->
+  <div class="fixed bottom-16 sm:bottom-20 left-0 right-0 z-10 px-3 flex flex-col items-center pointer-events-none text-center">
+    <div id="formulaBar" class="flex flex-wrap justify-center items-center gap-x-1.5 sm:gap-x-2.5 gap-y-1 text-xs sm:text-base tracking-widest font-medium max-w-xl">
+      <!-- Populated dynamically with move spans -->
+    </div>
+    <div class="mt-1.5 text-[11px] sm:text-xs tracking-wider text-sky-300/65 font-normal">
+      Before the formula
+    </div>
+  </div>
+
+  <!-- Sleek Floating Interactive Controls -->
+  <footer class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 w-[96%] max-w-2xl flex flex-col items-center gap-2 font-sans">
+    <!-- Expandable Manual Move Pad -->
+    <div id="manualPad" class="hidden w-full bg-zinc-950/90 border border-white/15 backdrop-blur-xl rounded-2xl p-2.5 shadow-2xl">
+      <div class="flex items-center justify-between px-1 mb-1.5">
+        <span class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Manual Layer Permutations</span>
+        <span class="text-[10px] text-cyan-400/80">Click any move to permute cube &amp; rings</span>
+      </div>
+      <div class="grid grid-cols-8 gap-1 sm:gap-1.5 text-xs font-serif font-semibold">
+        <button data-move="U" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">U</button>
+        <button data-move="U'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">U'</button>
+        <button data-move="L" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">L</button>
+        <button data-move="L'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">L'</button>
+        <button data-move="F" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">F</button>
+        <button data-move="F'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">F'</button>
+        <button data-move="R" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">R</button>
+        <button data-move="R'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">R'</button>
+
+        <button data-move="D" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">D</button>
+        <button data-move="D'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">D'</button>
+        <button data-move="B" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">B</button>
+        <button data-move="B'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-zinc-100 transition active:scale-95">B'</button>
+        <button data-move="M" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-cyan-300 transition active:scale-95">M</button>
+        <button data-move="M'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-cyan-300 transition active:scale-95">M'</button>
+        <button data-move="E" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-cyan-300 transition active:scale-95">E</button>
+        <button data-move="E'" class="move-btn py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/25 border border-white/10 text-cyan-300 transition active:scale-95">E'</button>
+      </div>
+    </div>
+
+    <!-- Main Compact Control Pill -->
+    <div class="bg-zinc-950/85 border border-white/15 backdrop-blur-xl rounded-full px-3 py-1.5 shadow-2xl flex items-center gap-1.5 sm:gap-2.5">
+      <!-- Step Back -->
+      <button id="stepBackBtn" title="Step Back" class="p-2 rounded-full hover:bg-white/10 text-zinc-300 hover:text-white transition active:scale-90" aria-label="Step Back">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Play / Pause -->
+      <button id="playPauseBtn" title="Play / Pause Sequence" class="px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-medium flex items-center gap-1.5 transition active:scale-95">
+        <svg id="pauseSvg" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+        <svg id="playSvg" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <span id="playPauseLabel">Pause</span>
+      </button>
+
+      <!-- Step Forward -->
+      <button id="stepFwdBtn" title="Step Forward" class="p-2 rounded-full hover:bg-white/10 text-zinc-300 hover:text-white transition active:scale-90" aria-label="Step Forward">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <div class="h-4 w-[1px] bg-white/15"></div>
+
+      <!-- Reset to Scrambled Start (0/15) -->
+      <button id="resetBtn" title="Restart 15-Move Sequence" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-xs text-zinc-300 hover:text-white transition active:scale-95">
+        Restart
+      </button>
+
+      <!-- Solve Immediately (15/15) -->
+      <button id="solveBtn" title="Jump to Solved State (15/15)" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-xs text-emerald-300 hover:text-emerald-200 transition active:scale-95">
+        Solved
+      </button>
+
+      <div class="h-4 w-[1px] bg-white/15"></div>
+
+      <!-- Toggle Manual Move Pad -->
+      <button id="togglePadBtn" title="Manual Moves" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 text-xs text-sky-300 hover:text-sky-200 transition active:scale-95">
+        Moves
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Rubik's Cube as Permutations — Interactive 3D Cube & 9-Circle Permutation Graph
+     *
+     * Mathematical & Geometric Model:
+     * 1. Exact 54-sticker 3x3x3 Rubik's Cube permutation group engine.
+     *    - Faces: U (Yellow), F (Green), R (Orange), L (Red), B (Blue), D (White).
+     *    - Supports all standard face turns (U, D, L, R, F, B) and slice turns (M, E, S)
+     *      along with their inverses (').
+     * 2. True 3D Isometric Cube Renderer:
+     *    - 27 cubies in [-1, 0, 1]^3 with colored rounded stickers and dark internal casing.
+     *    - Smooth 90° Rodrigues axis-angle rotation for active layer cubies during animations!
+     * 3. 9-Circle Permutation Graph (3x3 Tri-Ring Diagram):
+     *    - Three overlapping clusters of 3 concentric circles arranged in an equilateral triangle:
+     *      • Top Cluster (G_top): 3 concentric rings controlling the U / E / D horizontal layers!
+     *      • Bottom-Left Cluster (G_left): 3 concentric rings controlling the L / M / R sagittal layers!
+     *      • Bottom-Right Cluster (G_right): 3 concentric rings controlling the F / S / B frontal layers!
+     *    - Every one of the 54 stickers is mapped to its exact geometric intersection slot in the
+     *      6 diamond clusters (Yellow top, Red mid-left, Blue mid-right, Green lower-left,
+     *      Orange lower-right, White bottom) shown in the reference images.
+     *    - When any move executes, the affected 20 stickers glide smoothly along the active ring's
+     *      circular arc with luminous color trails!
+     */
+    (function () {
+      const canvas = document.getElementById('sceneCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // UI Elements
+      const formulaBar = document.getElementById('formulaBar');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playPauseLabel = document.getElementById('playPauseLabel');
+      const playSvg = document.getElementById('playSvg');
+      const pauseSvg = document.getElementById('pauseSvg');
+      const stepBackBtn = document.getElementById('stepBackBtn');
+      const stepFwdBtn = document.getElementById('stepFwdBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const solveBtn = document.getElementById('solveBtn');
+      const togglePadBtn = document.getElementById('togglePadBtn');
+      const manualPad = document.getElementById('manualPad');
+      const moveBtns = document.querySelectorAll('.move-btn');
+
+      // Exact 15-move sequence from the reference frames:
+      // F L' B' R' M U M' L' U E B M U E' R'
+      const SEQUENCE = ['F', "L'", "B'", "R'", 'M', 'U', "M'", "L'", 'U', 'E', 'B', 'M', 'U', "E'", "R'"];
+
+      // Vivid sticker palette matching the reference screenshots
+      const COLORS = {
+        U: '#ffd600', // Yellow (Top)
+        F: '#00c853', // Green (Front-Left)
+        R: '#ff6d00', // Orange (Front-Right)
+        L: '#ff1744', // Red (Back-Left)
+        B: '#2979ff', // Blue (Back-Right)
+        D: '#f8fafc'  // Crisp White (Bottom)
+      };
+
+      const GLOW_COLORS = {
+        U: 'rgba(255, 214, 0, 0.75)',
+        F: 'rgba(0, 200, 83, 0.75)',
+        R: 'rgba(255, 109, 0, 0.75)',
+        L: 'rgba(255, 23, 68, 0.75)',
+        B: 'rgba(41, 121, 255, 0.75)',
+        D: 'rgba(248, 250, 252, 0.75)'
+      };
+
+      // =========================================================================
+      // 1. RUBIK'S CUBE 54-STICKER STATE & PERMUTATION ENGINE
+      // =========================================================================
+      // Each face has indices 0..8 in row-major order when looking directly at that face:
+      // 0 1 2
+      // 3 4 5
+      // 6 7 8
+      // Standard orientation: U=Yellow, F=Green, R=Orange, L=Red, B=Blue, D=White.
+
+      function createSolvedState() {
+        const state = {};
+        for (const face of ['U', 'F', 'R', 'L', 'B', 'D']) {
+          state[face] = Array(9).fill(face);
+        }
+        return state;
+      }
+
+      function cloneState(s) {
+        return {
+          U: [...s.U],
+          F: [...s.F],
+          R: [...s.R],
+          L: [...s.L],
+          B: [...s.B],
+          D: [...s.D]
+        };
+      }
+
+      // Helper: rotate a 3x3 face array 90 degrees clockwise
+      function rotateFaceCW(arr) {
+        return [
+          arr[6], arr[3], arr[0],
+          arr[7], arr[4], arr[1],
+          arr[8], arr[5], arr[2]
+        ];
+      }
+
+      // Helper: cycle 4 triplets of [face, idx] forward: a -> b -> c -> d -> a
+      function cycle4(state, a, b, c, d) {
+        for (let i = 0; i < a.length; i++) {
+          const [fa, ia] = a[i];
+          const [fb, ib] = b[i];
+          const [fc, ic] = c[i];
+          const [fd, id] = d[i];
+          const temp = state[fd][id];
+          state[fd][id] = state[fc][ic];
+          state[fc][ic] = state[fb][ib];
+          state[fb][ib] = state[fa][ia];
+          state[fa][ia] = temp;
+        }
+      }
+
+      /**
+       * Applies a single quarter-turn move to a 54-sticker state object.
+       * Uses standard WCA notation:
+       * - U, D, L, R, F, B: clockwise when looking directly at that face
+       * - M: middle slice between L & R, follows L direction (top -> front -> bottom -> back)
+       * - E: equatorial slice between U & D, follows D direction (front -> right -> back -> left)
+       * - S: standing slice between F & B, follows F direction (top -> right -> bottom -> left)
+       */
+      function applyBaseMove(state, base) {
+        switch (base) {
+          case 'U':
+            state.U = rotateFaceCW(state.U);
+            cycle4(
+              state,
+              [['F', 0], ['F', 1], ['F', 2]],
+              [['L', 0], ['L', 1], ['L', 2]],
+              [['B', 0], ['B', 1], ['B', 2]],
+              [['R', 0], ['R', 1], ['R', 2]]
+            );
+            break;
+
+          case 'D':
+            state.D = rotateFaceCW(state.D);
+            cycle4(
+              state,
+              [['F', 6], ['F', 7], ['F', 8]],
+              [['R', 6], ['R', 7], ['R', 8]],
+              [['B', 6], ['B', 7], ['B', 8]],
+              [['L', 6], ['L', 7], ['L', 8]]
+            );
+            break;
+
+          case 'L':
+            state.L = rotateFaceCW(state.L);
+            cycle4(
+              state,
+              [['U', 0], ['U', 3], ['U', 6]],
+              [['F', 0], ['F', 3], ['F', 6]],
+              [['D', 0], ['D', 3], ['D', 6]],
+              [['B', 8], ['B', 5], ['B', 2]]
+            );
+            break;
+
+          case 'R':
+            state.R = rotateFaceCW(state.R);
+            cycle4(
+              state,
+              [['U', 8], ['U', 5], ['U', 2]],
+              [['B', 0], ['B', 3], ['B', 6]],
+              [['D', 8], ['D', 5], ['D', 2]],
+              [['F', 8], ['F', 5], ['F', 2]]
+            );
+            break;
+
+          case 'F':
+            state.F = rotateFaceCW(state.F);
+            cycle4(
+              state,
+              [['U', 6], ['U', 7], ['U', 8]],
+              [['R', 0], ['R', 3], ['R', 6]],
+              [['D', 2], ['D', 1], ['D', 0]],
+              [['L', 8], ['L', 5], ['L', 2]]
+            );
+            break;
+
+          case 'B':
+            state.B = rotateFaceCW(state.B);
+            cycle4(
+              state,
+              [['U', 2], ['U', 1], ['U', 0]],
+              [['L', 0], ['L', 3], ['L', 6]],
+              [['D', 6], ['D', 7], ['D', 8]],
+              [['R', 8], ['R', 5], ['R', 2]]
+            );
+            break;
+
+          case 'M': // Follows L
+            cycle4(
+              state,
+              [['U', 1], ['U', 4], ['U', 7]],
+              [['F', 1], ['F', 4], ['F', 7]],
+              [['D', 1], ['D', 4], ['D', 7]],
+              [['B', 7], ['B', 4], ['B', 1]]
+            );
+            break;
+
+          case 'E': // Follows D
+            cycle4(
+              state,
+              [['F', 3], ['F', 4], ['F', 5]],
+              [['R', 3], ['R', 4], ['R', 5]],
+              [['B', 3], ['B', 4], ['B', 5]],
+              [['L', 3], ['L', 4], ['L', 5]]
+            );
+            break;
+
+          case 'S': // Follows F
+            cycle4(
+              state,
+              [['U', 3], ['U', 4], ['U', 5]],
+              [['R', 1], ['R', 4], ['R', 7]],
+              [['D', 5], ['D', 4], ['D', 3]],
+              [['L', 7], ['L', 4], ['L', 1]]
+            );
+            break;
+        }
+      }
+
+      function applyMove(state, moveStr) {
+        const next = cloneState(state);
+        const base = moveStr[0];
+        const prime = moveStr.includes("'");
+        const turns = prime ? 3 : 1;
+        for (let t = 0; t < turns; t++) {
+          applyBaseMove(next, base);
+        }
+        return next;
+      }
+
+      function invertMove(moveStr) {
+        return moveStr.includes("'") ? moveStr[0] : `${moveStr[0]}'`;
+      }
+
+      // Compute exact starting state by applying the inverse of SEQUENCE in reverse
+      // so that running SEQUENCE from step 0 -> 15 solves the cube completely!
+      function buildScrambledStartState() {
+        let s = createSolvedState();
+        for (let i = SEQUENCE.length - 1; i >= 0; i--) {
+          s = applyMove(s, invertMove(SEQUENCE[i]));
+        }
+        return s;
+      }
+
+      // =========================================================================
+      // 2. 9-CIRCLE PERMUTATION DIAGRAM COORDINATE MAPPING
+      // =========================================================================
+      /**
+       * Let's construct the exact 9-Circle Tri-Ring Geometry seen in the reference images:
+       * Three ring-clusters arranged symmetrically in a triangle:
+       * - Cluster 0 (Top): Center C_top, 3 concentric radii [R_inner, R_mid, R_outer]
+       * - Cluster 1 (Bottom-Left): Center C_bl, 3 concentric radii
+       * - Cluster 2 (Bottom-Right): Center C_br, 3 concentric radii
+       *
+       * Notice how in Image 3 (Solved state 15/15):
+       * - Top center diamond (9 yellow dots): Intersection of Left-Rings and Right-Rings!
+       * - Lower-left diamond (9 green dots): Intersection of Top-Rings and Right-Rings!
+       * - Lower-right diamond (9 orange dots): Intersection of Top-Rings and Left-Rings!
+       * - Mid-left diamond (9 red dots): Outer-left arcs of Left-Rings!
+       * - Mid-right diamond (9 blue dots): Outer-right arcs of Right-Rings!
+       * - Bottom center diamond (9 white dots): Outer-bottom arcs of Top-Rings!
+       *
+       * Every face (U, F, R, L, B, D) is a neat 3x3 diamond grid whose 9 nodes lie
+       * cleanly on the 3 concentric rings of the two perpendicular axes!
+       */
+      function getCircleSystem(cx, cy, baseRadius) {
+        // Cluster centers form an equilateral triangle
+        const clusterDist = baseRadius * 0.62;
+        const angles = [
+          -Math.PI / 2,              // Top cluster (U / E / D rings)
+          (5 * Math.PI) / 6,         // Bottom-left cluster (L / M / R rings)
+          Math.PI / 6                // Bottom-right cluster (F / S / B rings)
+        ];
+
+        const centers = angles.map((a) => ({
+          x: cx + clusterDist * Math.cos(a),
+          y: cy + clusterDist * Math.sin(a)
+        }));
+
+        // 3 concentric rings per cluster (Inner = 0, Middle = 1, Outer = 2)
+        const radii = [
+          baseRadius * 0.68,
+          baseRadius * 0.84,
+          baseRadius * 1.00
+        ];
+
+        return { centers, radii, cx, cy, baseRadius };
+      }
+
+      /**
+       * Helper: finds the intersection point of two circles (c1, r1) and (c2, r2)
+       * closest to a preferred hint direction `preferDir`.
+       */
+      function circleIntersection(c1, r1, c2, r2, preferX, preferY) {
+        const dx = c2.x - c1.x;
+        const dy = c2.y - c1.y;
+        const d = Math.hypot(dx, dy);
+        if (d > r1 + r2 || d < Math.abs(r1 - r2) || d === 0) {
+          return { x: (c1.x + c2.x) * 0.5, y: (c1.y + c2.y) * 0.5 };
+        }
+        const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+        const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+        const xm = c1.x + (a * dx) / d;
+        const ym = c1.y + (a * dy) / d;
+
+        const p1 = { x: xm + (h * dy) / d, y: ym - (h * dx) / d };
+        const p2 = { x: xm - (h * dy) / d, y: ym + (h * dx) / d };
+
+        const d1 = Math.hypot(p1.x - preferX, p1.y - preferY);
+        const d2 = Math.hypot(p2.x - preferX, p2.y - preferY);
+        return d1 < d2 ? p1 : p2;
+      }
+
+      /**
+       * Computes exact (x, y) coordinates for all 54 sticker slots in the 9-circle diagram.
+       * Each of the 6 faces has a 3x3 diamond lattice aligned with the concentric tracks!
+       */
+      function computeAllNodePositions(sys) {
+        const { centers, radii, cx, cy, baseRadius } = sys;
+        const [cTop, cBL, cBR] = centers;
+        const slots = {};
+
+        // 1. U (Yellow - Top Center Diamond):
+        // Lies at the upper intersection of cBL (L/M/R rings) and cBR (F/S/B rings).
+        // Row r (0=Back, 1=Mid, 2=Front) maps to cBR ring [2, 1, 0]
+        // Col c (0=Left, 1=Mid, 2=Right) maps to cBL ring [2, 1, 0]
+        slots.U = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const rBL = radii[2 - c];
+            const rBR = radii[2 - r];
+            const pt = circleIntersection(cBL, rBL, cBR, rBR, cx, cy - baseRadius * 0.45);
+            slots.U.push(pt);
+          }
+        }
+
+        // 2. F (Green - Lower-Left Diamond):
+        // Lies at the lower-left intersection of cTop (U/E/D rings) and cBR (F/S/B rings).
+        // Row r (0=Top, 1=Eq, 2=Bot) maps to cTop ring [0, 1, 2]
+        // Col c (0=Left, 1=Mid, 2=Right) maps to cBR ring [2, 1, 0]
+        slots.F = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const rTop = radii[r];
+            const rBR = radii[2 - c];
+            const pt = circleIntersection(cTop, rTop, cBR, rBR, cx - baseRadius * 0.42, cy + baseRadius * 0.25);
+            slots.F.push(pt);
+          }
+        }
+
+        // 3. R (Orange - Lower-Right Diamond):
+        // Lies at the lower-right intersection of cTop (U/E/D rings) and cBL (L/M/R rings).
+        // Row r (0=Top, 1=Eq, 2=Bot) maps to cTop ring [0, 1, 2]
+        // Col c (0=Front, 1=Mid, 2=Back) maps to cBL ring [0, 1, 2]
+        slots.R = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const rTop = radii[r];
+            const rBL = radii[c];
+            const pt = circleIntersection(cTop, rTop, cBL, rBL, cx + baseRadius * 0.42, cy + baseRadius * 0.25);
+            slots.R.push(pt);
+          }
+        }
+
+        // 4. L (Red - Mid-Left Diamond on cBL's left side, riding cTop's outer sweep):
+        slots.L = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const ringR = radii[2 - c]; // outer to inner from left
+            const angle = Math.PI + (r - 1) * 0.23 - (c - 1) * 0.06;
+            slots.L.push({
+              x: cBL.x + ringR * Math.cos(angle),
+              y: cBL.y + ringR * Math.sin(angle) - baseRadius * 0.14
+            });
+          }
+        }
+
+        // 5. B (Blue - Mid-Right Diamond on cBR's right side):
+        slots.B = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const ringR = radii[2 - c];
+            const angle = 0 - (r - 1) * 0.23 + (c - 1) * 0.06;
+            slots.B.push({
+              x: cBR.x + ringR * Math.cos(angle),
+              y: cBR.y + ringR * Math.sin(angle) - baseRadius * 0.14
+            });
+          }
+        }
+
+        // 6. D (White - Bottom Diamond on cTop's bottom arc):
+        slots.D = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            // Diamond lattice centered at bottom of cTop
+            const ringR = radii[r];
+            const angle = Math.PI / 2 + (c - 1) * 0.21;
+            slots.D.push({
+              x: cTop.x + ringR * Math.cos(angle),
+              y: cTop.y + ringR * Math.sin(angle) + baseRadius * 0.05
+            });
+          }
+        }
+
+        return slots;
+      }
+
+      /**
+       * Maps any move (`U`, `E`, `D`, `L`, `M`, `R`, `F`, `S`, `B`) to which of the 9 rings
+       * is active so we can illuminate that specific ring and smoothly arc its 20 stickers!
+       */
+      function getMoveRingInfo(moveStr, sys) {
+        const base = moveStr[0];
+        const prime = moveStr.includes("'");
+        const [cTop, cBL, cBR] = sys.centers;
+        const [r0, r1, r2] = sys.radii;
+
+        switch (base) {
+          case 'U': return { center: cTop, radius: r0, dir: prime ? -1 : 1, label: moveStr };
+          case 'E': return { center: cTop, radius: r1, dir: prime ? 1 : -1, label: moveStr };
+          case 'D': return { center: cTop, radius: r2, dir: prime ? 1 : -1, label: moveStr };
+
+          case 'L': return { center: cBL, radius: r2, dir: prime ? -1 : 1, label: moveStr };
+          case 'M': return { center: cBL, radius: r1, dir: prime ? -1 : 1, label: moveStr };
+          case 'R': return { center: cBL, radius: r0, dir: prime ? 1 : -1, label: moveStr };
+
+          case 'F': return { center: cBR, radius: r0, dir: prime ? -1 : 1, label: moveStr };
+          case 'S': return { center: cBR, radius: r1, dir: prime ? -1 : 1, label: moveStr };
+          case 'B': return { center: cBR, radius: r2, dir: prime ? 1 : -1, label: moveStr };
+          default:  return { center: cTop, radius: r1, dir: 1, label: moveStr };
+        }
+      }
+
+      /**
+       * Builds a sticker-by-sticker mapping `map[face][idx] -> [destFace, destIdx]`
+       * by comparing `prevState` with `nextState` via a uniquely-tagged dummy cube!
+       */
+      function computePermutationMap(moveStr) {
+        const tagged = {};
+        for (const f of ['U', 'F', 'R', 'L', 'B', 'D']) {
+          tagged[f] = Array.from({ length: 9 }, (_, i) => `${f}:${i}`);
+        }
+        const after = applyMove(tagged, moveStr);
+        // after[destFace][destIdx] holds "srcFace:srcIdx"
+        const srcToDest = {};
+        for (const destFace of ['U', 'F', 'R', 'L', 'B', 'D']) {
+          for (let destIdx = 0; destIdx < 9; destIdx++) {
+            const srcKey = after[destFace][destIdx];
+            srcToDest[srcKey] = { face: destFace, idx: destIdx };
+          }
+        }
+        return srcToDest;
+      }
+
+      // =========================================================================
+      // 3. ISOMETRIC 3D RUBIK'S CUBE RENDERER WITH SMOOTH SLICE ROTATION
+      // =========================================================================
+      // 3D Coordinate System:
+      // x in [-1, 0, 1] (Left = -1, Right = +1)
+      // y in [-1, 0, 1] (Bottom = -1, Top = +1)
+      // z in [-1, 0, 1] (Back = -1, Front = +1)
+      //
+      // Isometric camera angles chosen so U (Yellow, +Y), F (Green, +Z), R (Orange, +X)
+      // match the exact angle of the reference cube!
+
+      function project3D(x, y, z, cubeCx, cubeCy, cubeScale) {
+        // Yaw = -45 deg (so +Z is bottom-left and +X is bottom-right), Pitch = ~32 deg
+        const yaw = Math.PI / 4;
+        const pitch = 0.54;
+
+        // Rotate around Y by yaw
+        const x1 = x * Math.cos(yaw) - z * Math.sin(yaw);
+        const z1 = x * Math.sin(yaw) + z * Math.cos(yaw);
+
+        // Rotate around X by pitch
+        const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+
+        return {
+          x: cubeCx + x1 * cubeScale,
+          y: cubeCy - y2 * cubeScale,
+          depth: y * Math.sin(pitch) + z1 * Math.cos(pitch)
+        };
+      }
+
+      // Rotate a 3D point around an axis ('x', 'y', or 'z') by angle theta (radians)
+      function rotatePoint3D(pt, axis, theta) {
+        const c = Math.cos(theta);
+        const s = Math.sin(theta);
+        const { x, y, z } = pt;
+        if (axis === 'x') {
+          return { x, y: y * c - z * s, z: y * s + z * c };
+        } else if (axis === 'y') {
+          return { x: x * c + z * s, y, z: -x * s + z * c };
+        } else {
+          return { x: x * c - y * s, y: x * s + y * c, z };
+        }
+      }
+
+      // Determines whether cubie (cx, cy, cz) participates in `moveStr`, and its rotation axis & angle
+      function getCubieTransform(cx, cy, cz, moveStr, progress) {
+        if (!moveStr || progress <= 0) {
+          return { axis: 'y', angle: 0 };
+        }
+        const base = moveStr[0];
+        const prime = moveStr.includes("'");
+        const sign = prime ? -1 : 1;
+        const halfPi = Math.PI / 2;
+
+        // Right-hand rule angles around +X, +Y, +Z:
+        // U (+Y): CW looking from +Y is negative angle around +Y
+        // D (-Y): CW looking from -Y is positive angle around +Y
+        // R (+X): CW looking from +X is negative angle around +X
+        // L (-X): CW looking from -X is positive angle around +X
+        // F (+Z): CW looking from +Z is negative angle around +Z
+        // B (-Z): CW looking from -Z is positive angle around +Z
+        switch (base) {
+          case 'U': return cy === 1  ? { axis: 'y', angle: -sign * halfPi * progress } : { axis: 'y', angle: 0 };
+          case 'E': return cy === 0  ? { axis: 'y', angle:  sign * halfPi * progress } : { axis: 'y', angle: 0 };
+          case 'D': return cy === -1 ? { axis: 'y', angle:  sign * halfPi * progress } : { axis: 'y', angle: 0 };
+
+          case 'R': return cx === 1  ? { axis: 'x', angle: -sign * halfPi * progress } : { axis: 'x', angle: 0 };
+          case 'M': return cx === 0  ? { axis: 'x', angle:  sign * halfPi * progress } : { axis: 'x', angle: 0 };
+          case 'L': return cx === -1 ? { axis: 'x', angle:  sign * halfPi * progress } : { axis: 'x', angle: 0 };
+
+          case 'F': return cz === 1  ? { axis: 'z', angle: -sign * halfPi * progress } : { axis: 'z', angle: 0 };
+          case 'S': return cz === 0  ? { axis: 'z', angle: -sign * halfPi * progress } : { axis: 'z', angle: 0 };
+          case 'B': return cz === -1 ? { axis: 'z', angle:  sign * halfPi * progress } : { axis: 'z', angle: 0 };
+          default:  return { axis: 'y', angle: 0 };
+        }
+      }
+
+      // Maps a cubie's coordinate (cx, cy, cz) and face direction to its sticker index (0..8)
+      function getStickerColor(cubeState, cx, cy, cz, face) {
+        if (face === 'U' && cy === 1) {
+          const r = cz + 1; // -1->0 (back), 0->1, 1->2 (front)
+          const c = cx + 1; // -1->0 (left), 0->1, 1->2 (right)
+          return cubeState.U[r * 3 + c];
+        }
+        if (face === 'D' && cy === -1) {
+          const r = 1 - cz; // +1->0 (front), 0->1, -1->2 (back)
+          const c = cx + 1;
+          return cubeState.D[r * 3 + c];
+        }
+        if (face === 'F' && cz === 1) {
+          const r = 1 - cy; // +1->0 (top), 0->1, -1->2 (bottom)
+          const c = cx + 1;
+          return cubeState.F[r * 3 + c];
+        }
+        if (face === 'B' && cz === -1) {
+          const r = 1 - cy;
+          const c = 1 - cx; // +1->0 (left when looking at B), -1->2
+          return cubeState.B[r * 3 + c];
+        }
+        if (face === 'L' && cx === -1) {
+          const r = 1 - cy;
+          const c = cz + 1; // -1->0 (back), +1->2 (front)
+          return cubeState.L[r * 3 + c];
+        }
+        if (face === 'R' && cx === 1) {
+          const r = 1 - cy;
+          const c = 1 - cz; // +1->0 (front), -1->2 (back)
+          return cubeState.R[r * 3 + c];
+        }
+        return null;
+      }
+
+      // Draws a rounded polygon on 2D canvas for crisp Rubik's cube stickers
+      function drawRoundedQuad(ctx, pts, radius, fillStyle, strokeStyle, lineWidth) {
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          const prev = pts[(i + pts.length - 1) % pts.length];
+          const curr = pts[i];
+          const next = pts[(i + 1) % pts.length];
+
+          const v1x = prev.x - curr.x;
+          const v1y = prev.y - curr.y;
+          const len1 = Math.hypot(v1x, v1y) || 1;
+
+          const v2x = next.x - curr.x;
+          const v2y = next.y - curr.y;
+          const len2 = Math.hypot(v2x, v2y) || 1;
+
+          const r = Math.min(radius, len1 * 0.25, len2 * 0.25);
+          const p1x = curr.x + (v1x / len1) * r;
+          const p1y = curr.y + (v1y / len1) * r;
+          const p2x = curr.x + (v2x / len2) * r;
+          const p2y = curr.y + (v2y / len2) * r;
+
+          if (i === 0) {
+            ctx.moveTo(p1x, p1y);
+          } else {
+            ctx.lineTo(p1x, p1y);
+          }
+          ctx.quadraticCurveTo(curr.x, curr.y, p2x, p2y);
+        }
+        ctx.closePath();
+        if (fillStyle) {
+          ctx.fillStyle = fillStyle;
+          ctx.fill();
+        }
+        if (strokeStyle) {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = lineWidth || 1;
+          ctx.stroke();
+        }
+      }
+
+      /**
+       * Renders all 27 cubies with painter's algorithm depth sorting and smooth 3D rotation
+       */
+      function renderIsometricCube(cubeState, activeMove, easedProgress, cubeCx, cubeCy, cubeScale) {
+        const facesToRender = [];
+        const half = 0.485; // slight gap between cubies for dark casing look
+        const stickerPad = 0.425;
+
+        const faceDefs = [
+          {
+            name: 'U',
+            normal: { x: 0, y: 1, z: 0 },
+            baseCorners: [
+              { x: -half, y: half, z: -half },
+              { x:  half, y: half, z: -half },
+              { x:  half, y: half, z:  half },
+              { x: -half, y: half, z:  half }
+            ],
+            stickerCorners: [
+              { x: -stickerPad, y: half + 0.004, z: -stickerPad },
+              { x:  stickerPad, y: half + 0.004, z: -stickerPad },
+              { x:  stickerPad, y: half + 0.004, z:  stickerPad },
+              { x: -stickerPad, y: half + 0.004, z:  stickerPad }
+            ]
+          },
+          {
+            name: 'D',
+            normal: { x: 0, y: -1, z: 0 },
+            baseCorners: [
+              { x: -half, y: -half, z:  half },
+              { x:  half, y: -half, z:  half },
+              { x:  half, y: -half, z: -half },
+              { x: -half, y: -half, z: -half }
+            ],
+            stickerCorners: [
+              { x: -stickerPad, y: -half - 0.004, z:  stickerPad },
+              { x:  stickerPad, y: -half - 0.004, z:  stickerPad },
+              { x:  stickerPad, y: -half - 0.004, z: -stickerPad },
+              { x: -stickerPad, y: -half - 0.004, z: -stickerPad }
+            ]
+          },
+          {
+            name: 'F',
+            normal: { x: 0, y: 0, z: 1 },
+            baseCorners: [
+              { x: -half, y:  half, z: half },
+              { x:  half, y:  half, z: half },
+              { x:  half, y: -half, z: half },
+              { x: -half, y: -half, z: half }
+            ],
+            stickerCorners: [
+              { x: -stickerPad, y:  stickerPad, z: half + 0.004 },
+              { x:  stickerPad, y:  stickerPad, z: half + 0.004 },
+              { x:  stickerPad, y: -stickerPad, z: half + 0.004 },
+              { x: -stickerPad, y: -stickerPad, z: half + 0.004 }
+            ]
+          },
+          {
+            name: 'B',
+            normal: { x: 0, y: 0, z: -1 },
+            baseCorners: [
+              { x:  half, y:  half, z: -half },
+              { x: -half, y:  half, z: -half },
+              { x: -half, y: -half, z: -half },
+              { x:  half, y: -half, z: -half }
+            ],
+            stickerCorners: [
+              { x:  stickerPad, y:  stickerPad, z: -half - 0.004 },
+              { x: -stickerPad, y:  stickerPad, z: -half - 0.004 },
+              { x: -stickerPad, y: -stickerPad, z: -half - 0.004 },
+              { x:  stickerPad, y: -stickerPad, z: -half - 0.004 }
+            ]
+          },
+          {
+            name: 'R',
+            normal: { x: 1, y: 0, z: 0 },
+            baseCorners: [
+              { x: half, y:  half, z:  half },
+              { x: half, y:  half, z: -half },
+              { x: half, y: -half, z: -half },
+              { x: half, y: -half, z:  half }
+            ],
+            stickerCorners: [
+              { x: half + 0.004, y:  stickerPad, z:  stickerPad },
+              { x: half + 0.004, y:  stickerPad, z: -stickerPad },
+              { x: half + 0.004, y: -stickerPad, z: -stickerPad },
+              { x: half + 0.004, y: -stickerPad, z:  stickerPad }
+            ]
+          },
+          {
+            name: 'L',
+            normal: { x: -1, y: 0, z: 0 },
+            baseCorners: [
+              { x: -half, y:  half, z: -half },
+              { x: -half, y:  half, z:  half },
+              { x: -half, y: -half, z:  half },
+              { x: -half, y: -half, z: -half }
+            ],
+            stickerCorners: [
+              { x: -half - 0.004, y:  stickerPad, z: -stickerPad },
+              { x: -half - 0.004, y:  stickerPad, z:  stickerPad },
+              { x: -half - 0.004, y: -stickerPad, z:  stickerPad },
+              { x: -half - 0.004, y: -stickerPad, z: -stickerPad }
+            ]
+          }
+        ];
+
+        // Camera view vector matching project3D
+        const yaw = Math.PI / 4;
+        const pitch = 0.54;
+        const viewVec = {
+          x: Math.sin(yaw) * Math.cos(pitch),
+          y: Math.sin(pitch),
+          z: Math.cos(yaw) * Math.cos(pitch)
+        };
+
+        for (let cx = -1; cx <= 1; cx++) {
+          for (let cy = -1; cy <= 1; cy++) {
+            for (let cz = -1; cz <= 1; cz++) {
+              const { axis, angle } = getCubieTransform(cx, cy, cz, activeMove, easedProgress);
+
+              for (const fDef of faceDefs) {
+                // Rotate normal to perform backface culling
+                const rotNorm = rotatePoint3D(fDef.normal, axis, angle);
+                const dot = rotNorm.x * viewVec.x + rotNorm.y * viewVec.y + rotNorm.z * viewVec.z;
+                if (dot <= -0.05) continue;
+
+                const projBase = fDef.baseCorners.map((c) => {
+                  const world = rotatePoint3D({ x: cx + c.x, y: cy + c.y, z: cz + c.z }, axis, angle);
+                  return project3D(world.x, world.y, world.z, cubeCx, cubeCy, cubeScale);
+                });
+
+                const avgDepth = projBase.reduce((acc, p) => acc + p.depth, 0) / 4;
+                const stickerFace = getStickerColor(cubeState, cx, cy, cz, fDef.name);
+
+                let projSticker = null;
+                if (stickerFace) {
+                  projSticker = fDef.stickerCorners.map((c) => {
+                    const world = rotatePoint3D({ x: cx + c.x, y: cy + c.y, z: cz + c.z }, axis, angle);
+                    return project3D(world.x, world.y, world.z, cubeCx, cubeCy, cubeScale);
+                  });
+                }
+
+                facesToRender.push({
+                  avgDepth,
+                  projBase,
+                  projSticker,
+                  stickerFace
+                });
+              }
+            }
+          }
+        }
+
+        // Back-to-front painter's sort
+        facesToRender.sort((a, b) => a.avgDepth - b.avgDepth);
+
+        const cornerR = Math.max(2.5, cubeScale * 0.11);
+        for (const item of facesToRender) {
+          // Dark plastic cubie casing
+          drawRoundedQuad(ctx, item.projBase, cornerR * 0.6, '#11141a', '#06080c', 1.4);
+
+          // Colored glossy sticker
+          if (item.stickerFace && item.projSticker) {
+            drawRoundedQuad(
+              ctx,
+              item.projSticker,
+              cornerR,
+              COLORS[item.stickerFace],
+              'rgba(0,0,0,0.45)',
+              0.8
+            );
+          }
+        }
+      }
+
+      // =========================================================================
+      // 4. STARFIELD BACKGROUND & ANIMATION CONTROLLER
+      // =========================================================================
+      const stars = Array.from({ length: 115 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.45 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.025,
+        tint: Math.random() > 0.7 ? '#bae6fd' : '#ffffff'
+      }));
+
+      // Application State
+      const appState = {
+        cubeState: buildScrambledStartState(),
+        stepIndex: 0,             // 0..15 in SEQUENCE
+        isPlaying: true,
+        activeMove: null,         // e.g. "L'"
+        animProgress: 0,          // 0..1
+        permMap: null,            // srcToDest mapping during move animation
+        pauseTimer: 0,            // brief beat between consecutive moves
+        manualQueue: []           // queued user moves
+      };
+
+      // Smooth cubic ease-in-out
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      // Updates the bottom sequence formula bar highlighting
+      function updateFormulaUI() {
+        formulaBar.innerHTML = '';
+        SEQUENCE.forEach((mv, idx) => {
+          const span = document.createElement('span');
+          span.textContent = mv;
+          if (appState.activeMove && idx === appState.stepIndex) {
+            // Currently executing move
+            span.className = 'text-cyan-300 font-bold drop-shadow-[0_0_8px_rgba(34,211,238,0.85)] scale-110 transition-all';
+          } else if (idx < appState.stepIndex) {
+            // Completed moves
+            span.className = 'text-zinc-200 transition-colors';
+          } else {
+            // Upcoming moves
+            span.className = 'text-zinc-500/75 transition-colors';
+          }
+          formulaBar.appendChild(span);
+        });
+      }
+
+      function startMoveAnimation(moveStr) {
+        appState.activeMove = moveStr;
+        appState.animProgress = 0;
+        appState.permMap = computePermutationMap(moveStr);
+        updateFormulaUI();
+      }
+
+      function finishMoveAnimation(isSequenceMove) {
+        if (!appState.activeMove) return;
+        appState.cubeState = applyMove(appState.cubeState, appState.activeMove);
+        appState.activeMove = null;
+        appState.animProgress = 0;
+        appState.permMap = null;
+        if (isSequenceMove) {
+          appState.stepIndex = Math.min(SEQUENCE.length, appState.stepIndex + 1);
+        }
+        updateFormulaUI();
+      }
+
+      // =========================================================================
+      // 5. MAIN CANVAS RENDERING (STARS, 3D CUBE, MOVE HUD, 9 CIRCLES + NODES)
+      // =========================================================================
+      function renderScene(timeMs) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        // 1. Deep space background
+        ctx.fillStyle = '#030508';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle radial nebula glow behind diagram
+        const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.48, 10, w * 0.5, h * 0.48, Math.max(w, h) * 0.65);
+        bgGrad.addColorStop(0, 'rgba(14, 30, 52, 0.25)');
+        bgGrad.addColorStop(1, 'rgba(3, 5, 8, 0)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Twinkling stars
+        for (const st of stars) {
+          const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(timeMs * 0.002 * st.speed * 40 + st.phase));
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = st.tint;
+          ctx.beginPath();
+          ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Responsive layout geometry
+        const isCompact = h < 680;
+        const cubeCx = w * 0.5;
+        const cubeCy = h * (isCompact ? 0.28 : 0.29);
+        const cubeScale = Math.min(w * 0.135, h * (isCompact ? 0.072 : 0.078), 58);
+
+        const diagramCx = w * 0.5;
+        const diagramCy = h * (isCompact ? 0.59 : 0.60);
+        const baseRadius = Math.min(w * 0.26, h * (isCompact ? 0.145 : 0.155), 118);
+
+        const eased = easeInOutCubic(appState.animProgress);
+
+        // 3. Render Isometric 3D Rubik's Cube
+        renderIsometricCube(appState.cubeState, appState.activeMove, eased, cubeCx, cubeCy, cubeScale);
+
+        // 4. Right-side Move Indicator & Step Counter (e.g., "L'" and "8 / 15")
+        const hudX = Math.min(w - 42, cubeCx + cubeScale * 2.65);
+        const hudY = cubeCy;
+
+        const displayMove = appState.activeMove || (appState.stepIndex > 0 ? SEQUENCE[appState.stepIndex - 1] : '');
+        if (displayMove) {
+          ctx.save();
+          ctx.font = `500 ${Math.round(cubeScale * 0.78)}px "STIX Two Text", "Playfair Display", serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = appState.activeMove ? '#67e8f9' : 'rgba(186, 230, 253, 0.72)';
+          if (appState.activeMove) {
+            ctx.shadowColor = 'rgba(34, 211, 238, 0.75)';
+            ctx.shadowBlur = 14;
+          }
+          ctx.fillText(displayMove, hudX, hudY - cubeScale * 0.22);
+          ctx.restore();
+        }
+
+        // Step fraction counter ("8 / 15" .. "15 / 15")
+        const shownStep = appState.activeMove
+          ? Math.min(SEQUENCE.length, appState.stepIndex + 1)
+          : appState.stepIndex;
+        ctx.save();
+        ctx.font = `400 ${Math.max(12, Math.round(cubeScale * 0.30))}px "STIX Two Text", serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(161, 161, 170, 0.82)';
+        ctx.fillText(`${shownStep} / ${SEQUENCE.length}`, hudX, hudY + cubeScale * 0.42);
+        ctx.restore();
+
+        // 5. Render 9 Concentric Permutation Circles
+        const sys = getCircleSystem(diagramCx, diagramCy, baseRadius);
+        const slots = computeAllNodePositions(sys);
+        const activeRing = appState.activeMove ? getMoveRingInfo(appState.activeMove, sys) : null;
+
+        // Draw all 9 base tracks
+        for (let cIdx = 0; cIdx < 3; cIdx++) {
+          const center = sys.centers[cIdx];
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const radius = sys.radii[rIdx];
+            const isHighlighted =
+              activeRing &&
+              Math.hypot(activeRing.center.x - center.x, activeRing.center.y - center.y) < 1 &&
+              Math.abs(activeRing.radius - radius) < 1;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(center.x, center.y, radius, 0, Math.PI * 2);
+            if (isHighlighted) {
+              ctx.strokeStyle = 'rgba(165, 243, 252, 0.78)';
+              ctx.lineWidth = 2.6;
+              ctx.shadowColor = 'rgba(56, 189, 248, 0.85)';
+              ctx.shadowBlur = 14;
+            } else {
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+              ctx.lineWidth = 1.65;
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Subtle floating move label beside the highlighted ring
+        if (activeRing) {
+          ctx.save();
+          ctx.font = '500 14px "STIX Two Text", serif';
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.85)';
+          ctx.textAlign = 'center';
+          const labelAngle = activeRing.center.y < diagramCy ? -Math.PI * 0.72 : -Math.PI * 0.15;
+          const lx = activeRing.center.x + (activeRing.radius + 14) * Math.cos(labelAngle);
+          const ly = activeRing.center.y + (activeRing.radius + 14) * Math.sin(labelAngle);
+          ctx.fillText(activeRing.label, lx, ly);
+          ctx.restore();
+        }
+
+        // 6. Render All 54 Permutation Nodes + Smooth Arc Motion & Glowing Trails
+        const nodeRadius = Math.max(3.6, baseRadius * 0.043);
+
+        for (const face of ['U', 'F', 'R', 'L', 'B', 'D']) {
+          for (let idx = 0; idx < 9; idx++) {
+            const stickerColorKey = appState.cubeState[face][idx];
+            const color = COLORS[stickerColorKey];
+            const glow = GLOW_COLORS[stickerColorKey];
+
+            const startPt = slots[face][idx];
+            let drawX = startPt.x;
+            let drawY = startPt.y;
+            let isMoving = false;
+
+            if (appState.activeMove && appState.permMap) {
+              const dest = appState.permMap[`${face}:${idx}`];
+              if (dest && (dest.face !== face || dest.idx !== idx)) {
+                isMoving = true;
+                const endPt = slots[dest.face][dest.idx];
+
+                // Interpolate along a smooth curved orbital arc around the active ring center
+                if (activeRing) {
+                  const a1 = Math.atan2(startPt.y - activeRing.center.y, startPt.x - activeRing.center.x);
+                  const a2 = Math.atan2(endPt.y - activeRing.center.y, endPt.x - activeRing.center.x);
+                  const rad1 = Math.hypot(startPt.x - activeRing.center.x, startPt.y - activeRing.center.y);
+                  const rad2 = Math.hypot(endPt.x - activeRing.center.x, endPt.y - activeRing.center.y);
+
+                  // Shortest angular delta guided by ring rotation direction
+                  let delta = a2 - a1;
+                  while (delta > Math.PI) delta -= Math.PI * 2;
+                  while (delta < -Math.PI) delta += Math.PI * 2;
+
+                  const curAngle = a1 + delta * eased;
+                  const curRad = rad1 + (rad2 - rad1) * eased;
+                  drawX = activeRing.center.x + curRad * Math.cos(curAngle);
+                  drawY = activeRing.center.y + curRad * Math.sin(curAngle);
+
+                  // Render luminous comet trail behind moving node
+                  ctx.save();
+                  ctx.beginPath();
+                  const trailSteps = 8;
+                  for (let s = 0; s <= trailSteps; s++) {
+                    const tSub = Math.max(0, eased - (s / trailSteps) * 0.28);
+                    const angSub = a1 + delta * tSub;
+                    const radSub = rad1 + (rad2 - rad1) * tSub;
+                    const tx = activeRing.center.x + radSub * Math.cos(angSub);
+                    const ty = activeRing.center.y + radSub * Math.sin(angSub);
+                    if (s === 0) ctx.moveTo(tx, ty);
+                    else ctx.lineTo(tx, ty);
+                  }
+                  ctx.strokeStyle = color;
+                  ctx.globalAlpha = 0.55;
+                  ctx.lineWidth = nodeRadius * 1.35;
+                  ctx.lineCap = 'round';
+                  ctx.stroke();
+                  ctx.restore();
+                } else {
+                  drawX = startPt.x + (endPt.x - startPt.x) * eased;
+                  drawY = startPt.y + (endPt.y - startPt.y) * eased;
+                }
+              }
+            }
+
+            // Draw glowing colored node
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(drawX, drawY, isMoving ? nodeRadius * 1.15 : nodeRadius, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.shadowColor = glow;
+            ctx.shadowBlur = isMoving ? 12 : 6;
+            ctx.fill();
+
+            // Subtle dark rim for crisp separation when nodes cross
+            ctx.lineWidth = 0.9;
+            ctx.strokeStyle = 'rgba(3, 5, 8, 0.75)';
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
+      // =========================================================================
+      // 6. MAIN LOOP & INTERACTIVE CONTROLS
+      // =========================================================================
+      let lastTime = 0;
+
+      function loop(timestamp) {
+        const dt = lastTime ? Math.min((timestamp - lastTime) / 1000, 0.05) : 0.016;
+        lastTime = timestamp;
+
+        // Handle active move animation
+        if (appState.activeMove) {
+          const animDuration = 0.62; // seconds per quarter-turn
+          appState.animProgress += dt / animDuration;
+          if (appState.animProgress >= 1) {
+            const wasManual = appState.manualQueue.length > 0 && appState.manualQueue[0] === appState.activeMove;
+            if (wasManual) {
+              appState.manualQueue.shift();
+              finishMoveAnimation(false);
+            } else {
+              finishMoveAnimation(true);
+              appState.pauseTimer = 0.32;
+            }
+          }
+        } else if (appState.manualQueue.length > 0) {
+          startMoveAnimation(appState.manualQueue[0]);
+        } else if (appState.isPlaying) {
+          if (appState.pauseTimer > 0) {
+            appState.pauseTimer -= dt;
+          } else if (appState.stepIndex < SEQUENCE.length) {
+            startMoveAnimation(SEQUENCE[appState.stepIndex]);
+          } else {
+            // Completed 15 / 15 solved state! Pause cleanly so user can admire solved cube
+            setPlayState(false);
+          }
+        }
+
+        renderScene(timestamp);
+        requestAnimationFrame(loop);
+      }
+
+      function setPlayState(playing) {
+        appState.isPlaying = playing;
+        if (playing) {
+          playPauseLabel.textContent = 'Pause';
+          pauseSvg.classList.remove('hidden');
+          playSvg.classList.add('hidden');
+          // If already at 15/15 solved, restart from 0/15
+          if (appState.stepIndex >= SEQUENCE.length && !appState.activeMove) {
+            appState.cubeState = buildScrambledStartState();
+            appState.stepIndex = 0;
+            updateFormulaUI();
+          }
+        } else {
+          playPauseLabel.textContent = 'Play';
+          pauseSvg.classList.add('hidden');
+          playSvg.classList.remove('hidden');
+        }
+      }
+
+      // Control Button Events
+      playPauseBtn.addEventListener('click', () => {
+        setPlayState(!appState.isPlaying);
+      });
+
+      stepFwdBtn.addEventListener('click', () => {
+        setPlayState(false);
+        if (appState.activeMove) {
+          finishMoveAnimation(true);
+        }
+        if (appState.stepIndex < SEQUENCE.length) {
+          startMoveAnimation(SEQUENCE[appState.stepIndex]);
+        }
+      });
+
+      stepBackBtn.addEventListener('click', () => {
+        setPlayState(false);
+        if (appState.activeMove) {
+          appState.activeMove = null;
+          appState.animProgress = 0;
+          appState.permMap = null;
+        }
+        if (appState.stepIndex > 0) {
+          appState.stepIndex -= 1;
+          const prevMove = SEQUENCE[appState.stepIndex];
+          appState.cubeState = applyMove(appState.cubeState, invertMove(prevMove));
+          updateFormulaUI();
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        appState.activeMove = null;
+        appState.animProgress = 0;
+        appState.permMap = null;
+        appState.manualQueue = [];
+        appState.cubeState = buildScrambledStartState();
+        appState.stepIndex = 0;
+        updateFormulaUI();
+        setPlayState(true);
+      });
+
+      solveBtn.addEventListener('click', () => {
+        setPlayState(false);
+        appState.activeMove = null;
+        appState.animProgress = 0;
+        appState.permMap = null;
+        appState.manualQueue = [];
+        appState.cubeState = createSolvedState();
+        appState.stepIndex = SEQUENCE.length;
+        updateFormulaUI();
+      });
+
+      togglePadBtn.addEventListener('click', () => {
+        manualPad.classList.toggle('hidden');
+      });
+
+      moveBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPlayState(false);
+          const mv = btn.dataset.move;
+          if (!appState.activeMove && appState.manualQueue.length === 0) {
+            appState.manualQueue.push(mv);
+            startMoveAnimation(mv);
+          } else {
+            appState.manualQueue.push(mv);
+          }
+        });
+      });
+
+      // High-DPI Resize Handling
+      function handleResize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      window.onload = function () {
+        handleResize();
+        updateFormulaUI();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
