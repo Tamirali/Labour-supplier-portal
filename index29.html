@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siwan Fresh Food — GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST</title>
+  <!-- Tailwind CSS CDN for responsive mobile-first design -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #faf9f6;
+      color: #1f2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .modal-backdrop {
+      transition: opacity 0.2s ease-in-out;
+    }
+    .modal-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Smooth zoom transition for Lightbox Photo */
+    #lightbox-img {
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- Toast Notification Banner (Replaces native alert/confirm) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center shadow-sm shrink-0 text-xl" aria-hidden="true">
+          🍱
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-gray-900 tracking-tight truncate">Siwan Fresh Food</h1>
+            <span id="shop-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Open
+            </span>
+          </div>
+          <p class="text-[11px] text-orange-700 font-bold truncate">GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST</p>
+        </div>
+      </div>
+
+      <!-- Header Quick Actions: Past Orders & Admin Settings -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="openPastOrdersModal()"
+          class="px-2.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-700 text-xs font-semibold transition flex items-center gap-1"
+          title="My Past Orders"
+        >
+          <span>🧾</span>
+          <span class="hidden sm:inline">Orders</span>
+        </button>
+        <button
+          type="button"
+          onclick="openOwnerAuthModal()"
+          class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-gray-600 transition"
+          title="Admin Settings"
+          aria-label="Admin Settings"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <nav aria-label="Food Categories" class="max-w-2xl mx-auto px-4 pb-2.5 pt-1 flex items-center gap-2 overflow-x-auto no-scrollbar" id="category-tabs">
+      <!-- Populated dynamically via JS -->
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-2xl mx-auto px-4 pt-4">
+    <!-- Hero Banner with Requested Tagline -->
+    <section class="mb-5 rounded-2xl bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 text-white p-4 sm:p-5 shadow-md relative overflow-hidden">
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold tracking-wide mb-2">
+          <span>🔥</span>
+          <span>SIWAN FRESH FOOD • ONLINE BOX DELIVERY</span>
+        </div>
+        <h2 class="text-lg sm:text-2xl font-black leading-snug tracking-tight uppercase">
+          GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST
+        </h2>
+        <p class="text-xs sm:text-sm text-orange-50 mt-1.5 font-medium">
+          Babunia More • Hospital Road • Station Road • Rajendra Path &amp; Poora Siwan Town
+        </p>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+          <span class="bg-black/25 px-2.5 py-1 rounded-lg">🕒 Lunch: 12 PM – 3 PM</span>
+          <span class="bg-black/25 px-2.5 py-1 rounded-lg">🌙 Dinner: 7 PM – 10 PM</span>
+          <span class="bg-emerald-700/90 px-2.5 py-1 rounded-lg">📞 WhatsApp: <span id="hero-wa-display">8797221991</span></span>
+        </div>
+      </div>
+      <div class="w-32 h-32 rounded-full bg-white/10 absolute -right-8 -bottom-10 pointer-events-none"></div>
+    </section>
+
+    <!-- Shop Closed Notice -->
+    <div id="closed-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5">
+      <span class="text-lg">⚠️</span>
+      <div>
+        <p class="font-bold">Abhi Kitchen Closed Hai</p>
+        <p class="text-xs text-red-700 mt-0.5">Aap agle Lunch ya Dinner slot ke liye advance WhatsApp order bhej sakte hain.</p>
+      </div>
+    </div>
+
+    <!-- Menu Search + Veg Only Toggle -->
+    <div class="flex items-center gap-2 mb-4">
+      <div class="relative flex-1">
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Box khojein (Paneer, Litti, Chicken, Thali)..."
+          class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition"
+        />
+        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+      <button
+        type="button"
+        id="veg-only-btn"
+        onclick="toggleVegOnly()"
+        class="px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-emerald-50 transition flex items-center gap-1.5 shrink-0"
+      >
+        <span class="w-3.5 h-3.5 border-2 border-emerald-600 rounded-xs flex items-center justify-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+        </span>
+        Pure Veg
+      </button>
+    </div>
+
+    <!-- Menu Items List (Progressive 4-by-4 Lazy Scroll Rendering) -->
+    <section aria-label="Menu Boxes" id="menu-grid" class="grid grid-cols-1 gap-4">
+      <!-- Rendered dynamically in batches of 4 -->
+    </section>
+
+    <!-- Scroll Sentinel / Load More Status -->
+    <div id="scroll-sentinel" class="py-5 text-center">
+      <div id="load-more-indicator" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+        <span>Neeche scroll karein — aur khana boxes load ho rahe hain...</span>
+      </div>
+      <p id="all-loaded-text" class="hidden text-[11px] text-gray-400 font-medium">
+        Sabhi khana boxes dikhaye ja chuke hain
+      </p>
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-menu-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-gray-100">
+      <div class="text-4xl mb-2">🍽️</div>
+      <h3 class="font-bold text-gray-800">Koi khana box nahi mila</h3>
+      <p class="text-xs text-gray-500 mt-1">Filter badlein ya search box saaf karein.</p>
+      <button type="button" onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-semibold">
+        Sabhi Boxes Dekhein
+      </button>
+    </div>
+
+    <!-- Footer Note -->
+    <footer class="mt-8 pt-6 border-t border-gray-200/80 text-center text-xs text-gray-500 space-y-1.5">
+      <p class="font-extrabold text-gray-800">Siwan Fresh Food</p>
+      <p class="text-orange-700 font-semibold">GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST</p>
+      <div class="pt-2">
+        <button type="button" onclick="openOwnerAuthModal()" class="text-[11px] text-gray-400 hover:text-orange-600 underline">
+          Admin Control Panel
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl hidden">
+    <div class="bg-emerald-700 text-white rounded-2xl p-3.5 shadow-xl shadow-emerald-900/25 flex items-center justify-between gap-3 border border-emerald-500/40">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-base" id="cart-count-badge">
+          0
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-emerald-100 font-semibold">Total Box Amount</p>
+          <p class="text-base sm:text-lg font-extrabold leading-tight" id="cart-total-display">₹0</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="openCheckoutModal()"
+        class="px-4 py-2.5 rounded-xl bg-white text-emerald-800 hover:bg-orange-50 active:scale-95 font-extrabold text-sm shadow-sm transition flex items-center gap-1.5"
+      >
+        <span>Order Karein</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FULL-SCREEN PHOTO ZOOM LIGHTBOX VIEWER                       -->
+  <!-- ===================================================================== -->
+  <div id="photo-lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col">
+    <!-- Top Lightbox Controls -->
+    <div class="px-4 py-3 flex items-center justify-between text-white border-b border-white/10 bg-black/60 backdrop-blur-xs">
+      <div class="min-w-0 pr-3">
+        <h3 id="lightbox-title" class="text-sm sm:text-base font-extrabold truncate">Food Photo</h3>
+        <p id="lightbox-price" class="text-xs text-amber-400 font-bold">₹0</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="adjustLightboxZoom(-0.35)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm" title="Zoom Out">−</button>
+        <button type="button" onclick="resetLightboxZoom()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs" id="lightbox-zoom-label">100%</button>
+        <button type="button" onclick="adjustLightboxZoom(0.35)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm" title="Zoom In">+</button>
+        <button type="button" onclick="closePhotoLightbox()" class="ml-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">✕</button>
+      </div>
+    </div>
+
+    <!-- Zoomable Image Viewport -->
+    <div id="lightbox-stage" class="flex-1 overflow-auto flex items-center justify-center p-4 touch-pan-x touch-pan-y" onclick="if(event.target===this) closePhotoLightbox()">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Zoomed Food Photo"
+        ondblclick="toggleDoubleTapZoom()"
+        class="max-w-full max-h-[65vh] rounded-2xl object-contain shadow-2xl select-none cursor-zoom-in"
+      />
+    </div>
+
+    <!-- Bottom Caption / Details -->
+    <div class="px-5 py-3.5 bg-black/80 border-t border-white/10 text-white text-center">
+      <p id="lightbox-desc" class="text-xs sm:text-sm text-gray-200 max-w-xl mx-auto leading-relaxed"></p>
+      <p class="text-[10px] text-gray-400 mt-1">Photo par double-tap karein ya + / − button se zoom karein</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CHECKOUT & WHATSAPP ORDER DRAWER (AUTO GPS + MANDATORY MOB)  -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-40 hidden">
+    <div class="modal-backdrop fixed inset-0 bg-black/50 backdrop-blur-xs" onclick="closeCheckoutModal()"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+      <div class="modal-panel pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-orange-50/60">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-gray-900">Aapka Box Order</h3>
+            <p class="text-xs text-gray-500">Details bharein aur WhatsApp par order bhejein</p>
+          </div>
+          <button type="button" onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-white text-gray-500 hover:text-gray-800 border border-gray-200">
+            ✕
+          </button>
+        </div>
+
+        <!-- Scrollable Order Body -->
+        <div class="p-5 overflow-y-auto space-y-4">
+          <!-- Selected Items Summary -->
+          <div class="bg-gray-50 rounded-2xl p-3.5 border border-gray-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Chune Hue Boxes</span>
+              <button type="button" onclick="clearCart()" class="text-xs text-red-600 font-semibold hover:underline">Clear All</button>
+            </div>
+            <div id="checkout-items-list" class="divide-y divide-gray-200/70 text-sm">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="pt-2.5 mt-2 border-t border-gray-200 flex items-center justify-between font-extrabold text-gray-900 text-base">
+              <span>Grand Total</span>
+              <span id="checkout-grand-total" class="text-emerald-700">₹0</span>
+            </div>
+          </div>
+
+          <!-- Customer Details Form -->
+          <form id="order-form" onsubmit="event.preventDefault(); submitWhatsAppOrder();" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="cust-name">Aapka Naam *</label>
+              <input
+                type="text"
+                id="cust-name"
+                required
+                placeholder="Jaise: Rahul Kumar"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="cust-phone">
+                Customer Mobile Number * <span class="text-red-600 font-semibold">(Zaroori Hai)</span>
+              </label>
+              <input
+                type="tel"
+                id="cust-phone"
+                required
+                inputmode="numeric"
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                placeholder="10-digit mobile number (jaise: 9876543210)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            <!-- Automatic GPS Location + Address Field -->
+            <div class="bg-blue-50/60 p-3 rounded-2xl border border-blue-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-gray-800" for="cust-area">
+                  Delivery Location / Siwan Address *
+                </label>
+                <button
+                  type="button"
+                  id="detect-gps-btn"
+                  onclick="detectCustomerLocation(true)"
+                  class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] font-bold flex items-center gap-1 shadow-xs transition shrink-0"
+                >
+                  <span>📍</span>
+                  <span id="gps-btn-text">Auto Location</span>
+                </button>
+              </div>
+
+              <textarea
+                id="cust-area"
+                rows="2"
+                required
+                placeholder="Automatic location detect ho rahi hai ya apna Siwan address / landmark likhein..."
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              ></textarea>
+
+              <!-- Live GPS Pin Status -->
+              <div id="gps-status-bar" class="text-[11px] text-gray-600 flex items-center justify-between gap-2">
+                <span id="gps-status-text">📍 GPS location check ki ja rahi hai...</span>
+                <a id="gps-map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-blue-700 font-bold underline shrink-0">
+                  Map Dekhein ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1" for="meal-time">Delivery Time</label>
+                <select id="meal-time" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-orange-500">
+                  <option value="Abhi (ASAP)">⚡ Abhi (ASAP)</option>
+                  <option value="Lunch (12 PM - 3 PM)">☀️ Lunch Box</option>
+                  <option value="Dinner (7 PM - 10 PM)">🌙 Dinner Box</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1" for="payment-mode">Payment Mode</label>
+                <select id="payment-mode" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-orange-500">
+                  <option value="Cash on Delivery">💵 Cash on Delivery</option>
+                  <option value="UPI on Delivery">📱 UPI on Delivery</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="order-note">Khaas Nirdesh (Optional)</label>
+              <input
+                type="text"
+                id="order-note"
+                placeholder="Jaise: Kam mirchi, extra salad, gate par call karein..."
+                class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-orange-500"
+              />
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-2 space-y-2">
+              <button
+                type="submit"
+                class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition"
+              >
+                <span class="text-lg">💬</span>
+                <span>Send Order on WhatsApp (8797221991)</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="copyOrderReceiptFallback()"
+                class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition"
+              >
+                <span>📋</span>
+                <span>Copy Order Text (Fallback)</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PAST ORDERS HISTORY                                          -->
+  <!-- ===================================================================== -->
+  <div id="past-orders-modal" class="fixed inset-0 z-40 hidden">
+    <div class="modal-backdrop fixed inset-0 bg-black/50 backdrop-blur-xs" onclick="closePastOrdersModal()"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+      <div class="modal-panel pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-orange-50/60">
+          <div>
+            <h3 class="text-base font-extrabold text-gray-900">Mere Purane Orders</h3>
+            <p class="text-xs text-gray-500">Aapke phone mein save kiye gaye orders</p>
+          </div>
+          <button type="button" onclick="closePastOrdersModal()" class="p-2 rounded-xl bg-white text-gray-500 hover:text-gray-800 border border-gray-200">
+            ✕
+          </button>
+        </div>
+        <div id="past-orders-list" class="p-5 overflow-y-auto space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: ADMIN SECURITY CODE & ADD/EDIT/DELETE DASHBOARD              -->
+  <!-- ===================================================================== -->
+  <div id="owner-modal" class="fixed inset-0 z-40 hidden">
+    <div class="modal-backdrop fixed inset-0 bg-black/50 backdrop-blur-xs" onclick="closeOwnerModal()"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+      <div class="modal-panel pointer-events-auto w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-900 text-white">
+          <div>
+            <h3 class="text-base font-extrabold">Admin Control Panel</h3>
+            <p class="text-xs text-gray-300">Siwan Fresh Food Management</p>
+          </div>
+          <button type="button" onclick="closeOwnerModal()" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20">
+            ✕
+          </button>
+        </div>
+
+        <!-- Step A: Hidden Security Code Verification Screen (NO HINTS OR CODE SHOWN) -->
+        <div id="owner-pin-screen" class="p-6 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto text-xl">
+            🔐
+          </div>
+          <div>
+            <h4 class="font-bold text-gray-900">Admin Security Code Daalein</h4>
+            <p class="text-xs text-gray-500 mt-1">Menu Add, Edit ya Delete karne ke liye security code zaroori hai</p>
+          </div>
+          <form onsubmit="event.preventDefault(); verifyOwnerPin();" class="max-w-xs mx-auto space-y-3">
+            <input
+              type="password"
+              id="owner-pin-input"
+              inputmode="numeric"
+              maxlength="8"
+              required
+              autocomplete="off"
+              placeholder="•••••"
+              class="w-full text-center tracking-[0.4em] text-lg font-bold px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-orange-500"
+            />
+            <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">
+              Verify &amp; Open Admin
+            </button>
+          </form>
+        </div>
+
+        <!-- Step B: Admin Dashboard Screen -->
+        <div id="owner-dashboard-screen" class="hidden p-5 overflow-y-auto space-y-5">
+          <!-- Shop Configuration -->
+          <div class="bg-orange-50/70 p-4 rounded-2xl border border-orange-100 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-orange-800">Shop &amp; WhatsApp Settings</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Order WhatsApp Number</label>
+                <input
+                  type="tel"
+                  id="admin-whatsapp-input"
+                  placeholder="8797221991"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Shop Status</label>
+                <select id="admin-status-select" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                  <option value="open">🟢 Open (Orders Chalu)</option>
+                  <option value="closed">🔴 Closed (Abhi Band Hai)</option>
+                </select>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="saveShopSettings()"
+              class="w-full py-2.5 px-4 rounded-xl bg-gray-900 hover:bg-black text-white font-bold text-xs transition"
+            >
+              Save Shop Settings
+            </button>
+          </div>
+
+          <!-- Add / Edit Food Box Form (Mobile Photo Upload + Auto Compression) -->
+          <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="food-form-heading" class="text-xs font-extrabold uppercase tracking-wider text-gray-800">
+                + Naya Khana Box Jodein
+              </h4>
+              <button
+                type="button"
+                id="cancel-edit-btn"
+                onclick="resetFoodEditorForm()"
+                class="hidden text-xs text-red-600 font-bold hover:underline"
+              >
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="food-editor-form" onsubmit="event.preventDefault(); saveFoodItemFromForm();" class="space-y-3">
+              <input type="hidden" id="edit-item-id" value="" />
+
+              <!-- Mobile Photo Upload + Live Preview -->
+              <div class="bg-white p-3 rounded-xl border border-dashed border-orange-300 space-y-2">
+                <div class="flex items-center gap-3">
+                  <img
+                    id="admin-photo-preview"
+                    src=""
+                    alt="Food Preview"
+                    class="w-16 h-16 rounded-xl object-cover bg-orange-50 border border-gray-200 shrink-0"
+                  />
+                  <div class="flex-1 min-w-0">
+                    <label class="block text-xs font-bold text-gray-800 mb-1" for="food-photo-file">
+                      📱 Mobile Se Food Photo Upload Karein
+                    </label>
+                    <input
+                      type="file"
+                      id="food-photo-file"
+                      accept="image/*"
+                      onchange="handleMobilePhotoUpload(event)"
+                      class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-600 file:text-white hover:file:bg-orange-700 cursor-pointer"
+                    />
+                    <p id="compression-status-text" class="text-[11px] text-emerald-700 font-semibold mt-1">
+                      Automatic photo compress ho kar save hogi
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input type="text" id="food-item-name" required placeholder="Khana Box ka naam" class="sm:col-span-2 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm" />
+                <input type="number" id="food-item-price" required min="10" placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <select id="food-item-category" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                  <option value="Veg Box">Veg Box</option>
+                  <option value="Non-Veg Box">Non-Veg Box</option>
+                  <option value="Special Thali">Special Thali</option>
+                  <option value="Snacks/Combos">Snacks/Combos</option>
+                </select>
+                <select id="food-item-type" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                  <option value="veg">🟢 Pure Veg</option>
+                  <option value="nonveg">🔺 Non-Veg</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-gray-600 mb-1" for="food-item-desc">Food Description *</label>
+                <textarea
+                  id="food-item-desc"
+                  rows="2"
+                  required
+                  placeholder="Box mein kya-kya milega (e.g., 4 Garam Roti, Dal Tadka, Paneer Sabzi, Rice, Salad)"
+                  class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="food-form-submit-btn"
+                class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition"
+              >
+                + Menu Mein Box Save Karein
+              </button>
+            </form>
+          </div>
+
+          <!-- Manage Existing Menu Items (Edit / Stock / Delete) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-700">Maujooda Menu Boxes (Edit / Delete)</h4>
+              <button type="button" onclick="resetDefaultMenu()" class="text-[11px] text-red-600 hover:underline font-semibold">
+                Reset Default Menu
+              </button>
+            </div>
+            <div id="admin-menu-list" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Storage Keys
+    const STORAGE_KEYS = {
+      MENU: 'sff_menu_v2',
+      SETTINGS: 'sff_settings_v2',
+      CUSTOMER: 'sff_customer_v2',
+      ORDERS: 'sff_past_orders_v2'
+    };
+
+    // Secret Admin Security Code (Never displayed in UI)
+    const ADMIN_SECRET_CODE = '00769';
+
+    // Progressive Scroll Batch Size (4 food items per scroll batch on mobile)
+    const ITEMS_PER_BATCH = 4;
+
+    // Helper: Generate High-Contrast Offline SVG Food Illustration Data URL
+    function createFoodIllustration(emoji, title, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="135" r="82" fill="rgba(255,255,255,0.22)"/>
+        <text x="200" y="155" font-size="88" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+        <rect x="30" y="232" width="340" height="44" rx="14" fill="rgba(0,0,0,0.35)"/>
+        <text x="200" y="259" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Default Initial Menu for Siwan Fresh Food (Rich photos + details)
+    const DEFAULT_MENU = [
+      {
+        id: 'box-1',
+        name: 'Desi Ghar Ka Veg Box',
+        category: 'Veg Box',
+        type: 'veg',
+        price: 80,
+        badge: 'Bestseller',
+        inStock: true,
+        image: createFoodIllustration('🍱', 'Desi Ghar Ka Veg Box', '#f97316', '#d97706'),
+        desc: '4 Garam Tawa Roti, Arhar Dal Tadka, Seasonal Sabzi, Jeera Rice, Achar aur Fresh Salad.'
+      },
+      {
+        id: 'box-2',
+        name: 'Litti Chokha Special Box',
+        category: 'Snacks/Combos',
+        type: 'veg',
+        price: 75,
+        badge: 'Siwan Special',
+        inStock: true,
+        image: createFoodIllustration('🔥', 'Litti Chokha Special Box', '#ea580c', '#9a3412'),
+        desc: '4 Sudh Ghee mein doobi Sattu Litti, Aloo-Baingan-Tamatar Chokha, Hari Chutney & Pyaz.'
+      },
+      {
+        id: 'box-3',
+        name: 'Special Paneer & Dal Tadka Box',
+        category: 'Special Thali',
+        type: 'veg',
+        price: 130,
+        badge: 'Chef Special',
+        inStock: true,
+        image: createFoodIllustration('🥘', 'Special Paneer Box', '#16a34a', '#15803d'),
+        desc: 'Matar Paneer Masala, Dal Fry, 4 Butter Roti, Pulao, Salad aur 1 Gulab Jamun.'
+      },
+      {
+        id: 'box-4',
+        name: 'Mini Student Tiffin Box',
+        category: 'Veg Box',
+        type: 'veg',
+        price: 60,
+        badge: 'Cheap & Best',
+        inStock: true,
+        image: createFoodIllustration('🎒', 'Student Tiffin Box', '#0284c7', '#0369a1'),
+        desc: '3 Tawa Roti, Dal, Aloo-Bhujia / Sabzi aur Chawal — students aur daily office ke liye best.'
+      },
+      {
+        id: 'box-5',
+        name: 'Egg Curry & Rice Box',
+        category: 'Non-Veg Box',
+        type: 'nonveg',
+        price: 95,
+        badge: 'High Protein',
+        inStock: true,
+        image: createFoodIllustration('🥚', 'Egg Curry & Rice Box', '#dc2626', '#991b1b'),
+        desc: '2 Anda Masala Curry, Steamed Rice, 2 Garam Roti aur Spicy Pyaz-Nimbu Salad.'
+      },
+      {
+        id: 'box-6',
+        name: 'Bihari Chicken Masala Box',
+        category: 'Non-Veg Box',
+        type: 'nonveg',
+        price: 150,
+        badge: 'Most Loved',
+        inStock: true,
+        image: createFoodIllustration('🍗', 'Chicken Masala Box', '#b91c1c', '#7f1d1d'),
+        desc: 'Homestyle Bihari Chicken Curry (3 pcs), 4 Roti, Jeera Rice aur Green Salad.'
+      },
+      {
+        id: 'box-7',
+        name: 'Chhole Puri Combo Box',
+        category: 'Snacks/Combos',
+        type: 'veg',
+        price: 70,
+        badge: 'Evening Hit',
+        inStock: true,
+        image: createFoodIllustration('🫓', 'Chhole Puri Combo', '#d97706', '#b45309'),
+        desc: 'Chatpate Punjabi Chhole, 4 Garam Puri, Achar aur Masala Pyaz.'
+      },
+      {
+        id: 'box-8',
+        name: 'Rajma Chawal Comfort Box',
+        category: 'Veg Box',
+        type: 'veg',
+        price: 85,
+        badge: 'Ghar Jaisa Swad',
+        inStock: true,
+        image: createFoodIllustration('🍛', 'Rajma Chawal Box', '#c2410c', '#7c2d12'),
+        desc: 'Gaadhi Masala Rajma Curry, Steamed Basmati Rice, Boondi Raita aur Pyaz Salad.'
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsappNumber: '8797221991',
+      shopStatus: 'open'
+    };
+
+    const CATEGORIES = ['All', 'Veg Box', 'Non-Veg Box', 'Special Thali', 'Snacks/Combos'];
+
+    // Application State
+    let menuItems = [];
+    let appSettings = { ...DEFAULT_SETTINGS };
+    let cart = {};
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let vegOnly = false;
+
+    // Progressive Scroll State
+    let currentFilteredList = [];
+    let renderedCount = 0;
+    let scrollObserver = null;
+
+    // GPS Location State
+    let customerGpsCoords = null; // { lat, lng, mapLink }
+
+    // Lightbox Zoom State
+    let lightboxScale = 1;
+
+    // Admin Uploaded Compressed Image Data URL
+    let pendingCompressedImage = '';
+
+    // Initialize App on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
+      renderCategoryTabs();
+      renderShopStatus();
+      updateWhatsAppDisplay();
+      resetAndRenderMenu();
+      setupInfiniteScrollObserver();
+      prefillCustomerForm();
+    });
+
+    function loadFromStorage() {
+      try {
+        const savedMenu = localStorage.getItem(STORAGE_KEYS.MENU);
+        menuItems = savedMenu ? JSON.parse(savedMenu) : [...DEFAULT_MENU];
+        if (!savedMenu) {
+          localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+        }
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        appSettings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+      } catch (err) {
+        menuItems = [...DEFAULT_MENU];
+        appSettings = { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveMenuToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+        return true;
+      } catch (e) {
+        showToast('Storage full hai! Kripya kuch purane items delete karein.', 'error');
+        return false;
+      }
+    }
+
+    function updateWhatsAppDisplay() {
+      const displayEl = document.getElementById('hero-wa-display');
+      if (displayEl) {
+        displayEl.textContent = appSettings.whatsappNumber || '8797221991';
+      }
+    }
+
+    // Toast Notification Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-gray-900 text-white'
+          : 'bg-emerald-700 text-white';
+
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold text-center transition-all duration-300 transform translate-y-0 opacity-100`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Category Tabs & Filters
+    function renderCategoryTabs() {
+      const nav = document.getElementById('category-tabs');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-orange-600 text-white shadow-xs'
+                : 'bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-700'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      resetAndRenderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      resetAndRenderMenu();
+    }
+
+    function toggleVegOnly() {
+      vegOnly = !vegOnly;
+      const btn = document.getElementById('veg-only-btn');
+      if (vegOnly) {
+        btn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+        btn.classList.remove('border-gray-200', 'bg-white', 'text-gray-700');
+      } else {
+        btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+        btn.classList.add('border-gray-200', 'bg-white', 'text-gray-700');
+      }
+      resetAndRenderMenu();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      vegOnly = false;
+      document.getElementById('search-input').value = '';
+      const btn = document.getElementById('veg-only-btn');
+      btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+      btn.classList.add('border-gray-200', 'bg-white', 'text-gray-700');
+      renderCategoryTabs();
+      resetAndRenderMenu();
+    }
+
+    function renderShopStatus() {
+      const badge = document.getElementById('shop-status-badge');
+      const closedBanner = document.getElementById('closed-banner');
+      if (appSettings.shopStatus === 'closed') {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800 shrink-0';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Closed';
+        closedBanner.classList.remove('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 shrink-0';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Open';
+        closedBanner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // PROGRESSIVE 4-BY-4 SCROLL LOADING FOR MOBILE PERFORMANCE
+    // =========================================================================
+    function getFilteredItems() {
+      return menuItems.filter(item => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesVeg = !vegOnly || item.type === 'veg';
+        const matchesQuery = !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesVeg && matchesQuery;
+      });
+    }
+
+    function resetAndRenderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const emptyState = document.getElementById('empty-menu-state');
+      currentFilteredList = getFilteredItems();
+      renderedCount = 0;
+      grid.innerHTML = '';
+
+      if (currentFilteredList.length === 0) {
+        emptyState.classList.remove('hidden');
+        updateScrollIndicators();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      appendNextMenuBatch();
+    }
+
+    function appendNextMenuBatch() {
+      if (renderedCount >= currentFilteredList.length) {
+        updateScrollIndicators();
+        return;
+      }
+
+      const grid = document.getElementById('menu-grid');
+      const nextSlice = currentFilteredList.slice(renderedCount, renderedCount + ITEMS_PER_BATCH);
+
+      const htmlChunk = nextSlice.map(item => buildMenuCardHTML(item)).join('');
+      grid.insertAdjacentHTML('beforeend', htmlChunk);
+      renderedCount += nextSlice.length;
+
+      updateScrollIndicators();
+    }
+
+    function updateScrollIndicators() {
+      const loadMoreEl = document.getElementById('load-more-indicator');
+      const allLoadedEl = document.getElementById('all-loaded-text');
+
+      if (currentFilteredList.length === 0) {
+        loadMoreEl.classList.add('hidden');
+        allLoadedEl.classList.add('hidden');
+      } else if (renderedCount < currentFilteredList.length) {
+        loadMoreEl.classList.remove('hidden');
+        allLoadedEl.classList.add('hidden');
+      } else {
+        loadMoreEl.classList.add('hidden');
+        allLoadedEl.classList.remove('hidden');
+      }
+    }
+
+    function setupInfiniteScrollObserver() {
+      const sentinel = document.getElementById('scroll-sentinel');
+      if ('IntersectionObserver' in window) {
+        scrollObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && renderedCount < currentFilteredList.length) {
+              appendNextMenuBatch();
+            }
+          });
+        }, { rootMargin: '120px' });
+        scrollObserver.observe(sentinel);
+      } else {
+        window.addEventListener('scroll', () => {
+          if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 200) {
+            appendNextMenuBatch();
+          }
+        });
+      }
+    }
+
+    function buildMenuCardHTML(item) {
+      const qty = cart[item.id] || 0;
+      const isVeg = item.type === 'veg';
+      const fallbackImg = createFoodIllustration('🍱', item.name, '#f97316', '#d97706');
+      const photoSrc = item.image || fallbackImg;
+
+      const dietIndicator = isVeg
+        ? `<span class="inline-flex items-center justify-center w-4 h-4 border-2 border-emerald-600 rounded-xs shrink-0" title="Pure Veg">
+             <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+           </span>`
+        : `<span class="inline-flex items-center justify-center w-4 h-4 border-2 border-red-600 rounded-xs shrink-0" title="Non-Veg">
+             <span class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-b-[7px] border-b-red-600"></span>
+           </span>`;
+
+      let actionControl = '';
+      if (!item.inStock) {
+        actionControl = `<span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-400 text-xs font-bold">Out of Stock</span>`;
+      } else if (qty === 0) {
+        actionControl = `
+          <button
+            type="button"
+            onclick="updateQty('${item.id}', 1)"
+            class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-xs transition active:scale-95"
+          >
+            + ADD BOX
+          </button>
+        `;
+      } else {
+        actionControl = `
+          <div class="inline-flex items-center bg-emerald-600 text-white rounded-xl overflow-hidden shadow-xs">
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm" aria-label="Decrease quantity">−</button>
+            <span class="px-2.5 text-xs font-extrabold">${qty}</span>
+            <button type="button" onclick="updateQty('${item.id}', 1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm" aria-label="Increase quantity">+</button>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="card-${item.id}" class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-xs hover:shadow-md transition flex flex-col sm:flex-row ${!item.inStock ? 'opacity-65' : ''}">
+          <!-- Clickable Zoomable Food Photo -->
+          <div
+            onclick="openPhotoLightbox('${item.id}')"
+            class="relative w-full sm:w-44 h-44 sm:h-auto bg-orange-50 shrink-0 cursor-zoom-in group overflow-hidden"
+            title="Photo Zoom Karke Dekhein"
+          >
+            <img
+              src="${photoSrc}"
+              alt="${item.name}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[10px] font-bold backdrop-blur-xs flex items-center gap-1">
+              <span>🔍</span>
+              <span>Zoom</span>
+            </span>
+            ${item.badge ? `<span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-amber-400 text-gray-950 text-[10px] font-extrabold shadow-xs">${item.badge}</span>` : ''}
+          </div>
+
+          <!-- Food Details & Add Control -->
+          <div class="p-4 flex-1 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center gap-2">
+                ${dietIndicator}
+                <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wide">${item.category}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-gray-900 mt-1 leading-snug">${item.name}</h3>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2" id="card-action-${item.id}">
+              <div>
+                <span class="text-[10px] text-gray-400 block font-semibold">Box Price</span>
+                <span class="text-lg font-black text-gray-900">₹${item.price}</span>
+              </div>
+              ${actionControl}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Re-render only the action button on a visible card (preserves scroll position)
+    function refreshSingleCardAction(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      const actionWrap = document.getElementById(`card-action-${itemId}`);
+      if (!item || !actionWrap) return;
+
+      const qty = cart[item.id] || 0;
+      let actionControl = '';
+      if (!item.inStock) {
+        actionControl = `<span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-400 text-xs font-bold">Out of Stock</span>`;
+      } else if (qty === 0) {
+        actionControl = `
+          <button
+            type="button"
+            onclick="updateQty('${item.id}', 1)"
+            class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-xs transition active:scale-95"
+          >
+            + ADD BOX
+          </button>
+        `;
+      } else {
+        actionControl = `
+          <div class="inline-flex items-center bg-emerald-600 text-white rounded-xl overflow-hidden shadow-xs">
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm">−</button>
+            <span class="px-2.5 text-xs font-extrabold">${qty}</span>
+            <button type="button" onclick="updateQty('${item.id}', 1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm">+</button>
+          </div>
+        `;
+      }
+
+      actionWrap.innerHTML = `
+        <div>
+          <span class="text-[10px] text-gray-400 block font-semibold">Box Price</span>
+          <span class="text-lg font-black text-gray-900">₹${item.price}</span>
+        </div>
+        ${actionControl}
+      `;
+    }
+
+    // =========================================================================
+    // FULL-SCREEN PHOTO ZOOM LIGHTBOX VIEWER
+    // =========================================================================
+    function openPhotoLightbox(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+
+      const fallbackImg = createFoodIllustration('🍱', item.name, '#f97316', '#d97706');
+      document.getElementById('lightbox-img').src = item.image || fallbackImg;
+      document.getElementById('lightbox-title').textContent = item.name;
+      document.getElementById('lightbox-price').textContent = `₹${item.price} • ${item.category}`;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+
+      lightboxScale = 1;
+      applyLightboxZoom();
+      document.getElementById('photo-lightbox-modal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photo-lightbox-modal').classList.add('hidden');
+      resetLightboxZoom();
+    }
+
+    function adjustLightboxZoom(delta) {
+      lightboxScale = Math.min(3.5, Math.max(1, +(lightboxScale + delta).toFixed(2)));
+      applyLightboxZoom();
+    }
+
+    function toggleDoubleTapZoom() {
+      lightboxScale = lightboxScale > 1 ? 1 : 2.2;
+      applyLightboxZoom();
+    }
+
+    function resetLightboxZoom() {
+      lightboxScale = 1;
+      applyLightboxZoom();
+    }
+
+    function applyLightboxZoom() {
+      const img = document.getElementById('lightbox-img');
+      const label = document.getElementById('lightbox-zoom-label');
+      img.style.transform = `scale(${lightboxScale})`;
+      img.style.cursor = lightboxScale > 1 ? 'zoom-out' : 'zoom-in';
+      label.textContent = `${Math.round(lightboxScale * 100)}%`;
+    }
+
+    // =========================================================================
+    // CART MANAGEMENT
+    // =========================================================================
+    function updateQty(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+      }
+      refreshSingleCardAction(itemId);
+      updateFloatingCart();
+      if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+        renderCheckoutSummary();
+      }
+    }
+
+    function clearCart() {
+      const affectedIds = Object.keys(cart);
+      cart = {};
+      affectedIds.forEach(id => refreshSingleCardAction(id));
+      updateFloatingCart();
+      closeCheckoutModal();
+      showToast('Cart saaf kar diya gaya.', 'info');
+    }
+
+    function getCartDetails() {
+      let totalItems = 0;
+      let totalAmount = 0;
+      const lines = [];
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = menuItems.find(m => m.id === id);
+        if (item && qty > 0) {
+          const subtotal = item.price * qty;
+          totalItems += qty;
+          totalAmount += subtotal;
+          lines.push({ item, qty, subtotal });
+        }
+      }
+      return { totalItems, totalAmount, lines };
+    }
+
+    function updateFloatingCart() {
+      const bar = document.getElementById('floating-cart-bar');
+      const { totalItems, totalAmount } = getCartDetails();
+
+      if (totalItems === 0) {
+        bar.classList.add('hidden');
+      } else {
+        bar.classList.remove('hidden');
+        document.getElementById('cart-count-badge').textContent = totalItems;
+        document.getElementById('cart-total-display').textContent = `₹${totalAmount}`;
+      }
+    }
+
+    // =========================================================================
+    // CHECKOUT & AUTOMATIC GPS LOCATION DETECTION
+    // =========================================================================
+    function openCheckoutModal() {
+      const { totalItems } = getCartDetails();
+      if (totalItems === 0) {
+        showToast('Pehle kam se kam 1 khana box chunein.', 'error');
+        return;
+      }
+      renderCheckoutSummary();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+
+      // Automatically trigger GPS location detection when checkout opens
+      detectCustomerLocation(false);
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function detectCustomerLocation(isManualClick) {
+      const statusText = document.getElementById('gps-status-text');
+      const mapPreviewLink = document.getElementById('gps-map-preview-link');
+      const areaInput = document.getElementById('cust-area');
+      const btnText = document.getElementById('gps-btn-text');
+
+      if (!('geolocation' in navigator)) {
+        statusText.textContent = '⚠️ Is browser mein GPS support nahi hai. Kripya address likhein.';
+        return;
+      }
+
+      btnText.textContent = 'Locating...';
+      statusText.textContent = '📡 Aapki live location fetch ho rahi hai...';
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          const mapLink = `https://maps.google.com/?q=${lat},${lng}`;
+
+          customerGpsCoords = { lat, lng, mapLink };
+          btnText.textContent = 'Location Updated';
+          mapPreviewLink.href = mapLink;
+          mapPreviewLink.classList.remove('hidden');
+
+          // Try reverse geocoding for human-readable Siwan address
+          let readableAddress = '';
+          try {
+            const resp = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`,
+              { headers: { 'Accept-Language': 'en' } }
+            );
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && data.display_name) {
+                readableAddress = data.display_name;
+              }
+            }
+          } catch (e) {
+            // Offline fallback handled cleanly below
+          }
+
+          const finalLocationText = readableAddress
+            ? `${readableAddress} (GPS: ${lat}, ${lng})`
+            : `Siwan Live GPS Location (${lat}, ${lng})`;
+
+          if (isManualClick || !areaInput.value.trim()) {
+            areaInput.value = finalLocationText;
+          }
+
+          statusText.textContent = '✅ Live GPS Location automatically jud gayi hai!';
+          if (isManualClick) {
+            showToast('Aapki live location automatically fill ho gayi!', 'success');
+          }
+        },
+        (error) => {
+          btnText.textContent = 'Retry GPS';
+          statusText.textContent = '📍 GPS permission off hai — apna Siwan address / landmark type karein.';
+          if (isManualClick) {
+            showToast('Location permission allow karein ya neeche address likhein.', 'info');
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    function renderCheckoutSummary() {
+      const { totalAmount, lines } = getCartDetails();
+      const listEl = document.getElementById('checkout-items-list');
+
+      if (lines.length === 0) {
+        closeCheckoutModal();
+        return;
+      }
+
+      listEl.innerHTML = lines.map(({ item, qty, subtotal }) => `
+        <div class="py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">${item.name}</p>
+            <p class="text-[11px] text-gray-500">₹${item.price} × ${qty}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center border border-gray-200 rounded-lg bg-white text-xs">
+              <button type="button" onclick="updateQty('${item.id}', -1)" class="px-2 py-0.5 text-gray-600 font-bold">−</button>
+              <span class="px-1.5 font-bold">${qty}</span>
+              <button type="button" onclick="updateQty('${item.id}', 1)" class="px-2 py-0.5 text-emerald-700 font-bold">+</button>
+            </div>
+            <span class="font-bold text-gray-900 text-xs sm:text-sm w-12 text-right">₹${subtotal}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('checkout-grand-total').textContent = `₹${totalAmount}`;
+    }
+
+    function prefillCustomerForm() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOMER) || '{}');
+        if (saved.name) document.getElementById('cust-name').value = saved.name;
+        if (saved.phone) document.getElementById('cust-phone').value = saved.phone;
+        if (saved.area) document.getElementById('cust-area').value = saved.area;
+      } catch (e) {}
+    }
+
+    function buildWhatsAppReceipt() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const area = document.getElementById('cust-area').value.trim();
+      const mealTime = document.getElementById('meal-time').value;
+      const paymentMode = document.getElementById('payment-mode').value;
+      const note = document.getElementById('order-note').value.trim();
+
+      const { totalAmount, lines } = getCartDetails();
+      const orderId = 'SFF-' + Math.floor(1000 + Math.random() * 9000);
+
+      const itemLines = lines
+        .map((l, idx) => `${idx + 1}. ${l.item.name} x${l.qty} = ₹${l.subtotal}`)
+        .join('\n');
+
+      let receipt = `*🍱 NEW ORDER — SIWAN FRESH FOOD*\n`;
+      receipt += `_GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST_\n`;
+      receipt += `Order ID: *${orderId}*\n`;
+      receipt += `------------------------------\n`;
+      receipt += `*Ordered Boxes:*\n${itemLines}\n`;
+      receipt += `------------------------------\n`;
+      receipt += `*Total Amount: ₹${totalAmount}*\n`;
+      receipt += `Payment: ${paymentMode}\n`;
+      receipt += `Delivery Slot: ${mealTime}\n`;
+      receipt += `------------------------------\n`;
+      receipt += `*Customer Details:*\n`;
+      receipt += `Name: ${name}\n`;
+      receipt += `Mobile No: *${phone}*\n`;
+      receipt += `Delivery Location: ${area}\n`;
+      if (customerGpsCoords && customerGpsCoords.mapLink) {
+        receipt += `Google Map Pin: ${customerGpsCoords.mapLink}\n`;
+      }
+      if (note) {
+        receipt += `Note: ${note}\n`;
+      }
+      receipt += `------------------------------\n`;
+      receipt += `Please confirm my khana box order!`;
+
+      return { orderId, receipt, totalAmount, lines, customer: { name, phone, area, mealTime, paymentMode } };
+    }
+
+    function submitWhatsAppOrder() {
+      const { lines } = getCartDetails();
+      if (lines.length === 0) return;
+
+      const phoneVal = document.getElementById('cust-phone').value.replace(/\D/g, '');
+      if (phoneVal.length !== 10) {
+        showToast('Customer ka 10-digit Mobile Number dena zaroori hai!', 'error');
+        document.getElementById('cust-phone').focus();
+        return;
+      }
+
+      const orderData = buildWhatsAppReceipt();
+
+      // Save customer info & past order in localStorage
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOMER, JSON.stringify({
+          name: orderData.customer.name,
+          phone: phoneVal,
+          area: orderData.customer.area
+        }));
+
+        const pastOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+        pastOrders.unshift({
+          orderId: orderData.orderId,
+          date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+          totalAmount: orderData.totalAmount,
+          items: orderData.lines.map(l => `${l.item.name} (${l.qty})`),
+          area: orderData.customer.area
+        });
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(pastOrders.slice(0, 15)));
+      } catch (e) {}
+
+      // Ensure 91 Indian Country Code Prefix for WhatsApp Link (Default: 918797221991)
+      let rawWa = (appSettings.whatsappNumber || '8797221991').replace(/\D/g, '');
+      if (rawWa.length === 10) {
+        rawWa = '91' + rawWa;
+      }
+
+      const waUrl = `https://wa.me/${rawWa}?text=${encodeURIComponent(orderData.receipt)}`;
+
+      showToast('WhatsApp khul raha hai... Order bhejein!', 'success');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Fallback Clipboard Copy (Uses execCommand for iFrame compatibility)
+    function copyOrderReceiptFallback() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.replace(/\D/g, '');
+      const area = document.getElementById('cust-area').value.trim();
+
+      if (!name || phone.length !== 10 || !area) {
+        showToast('Pehle Naam, 10-digit Mobile Number aur Location bharein.', 'error');
+        return;
+      }
+
+      const { receipt } = buildWhatsAppReceipt();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = receipt;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order text copy ho gaya! WhatsApp par paste karein.', 'success');
+      } catch (err) {
+        showToast('Copy nahi ho saka, WhatsApp button dabayein.', 'error');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Past Orders Modal
+    function openPastOrdersModal() {
+      const container = document.getElementById('past-orders-list');
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (e) {}
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8">
+            <div class="text-3xl mb-2">🧾</div>
+            <p class="font-bold text-gray-800 text-sm">Abhi tak koi order nahi hai</p>
+            <p class="text-xs text-gray-500 mt-1">Jab aap pehla box order karenge toh woh yahan dikhega.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = orders.map(o => `
+          <div class="p-3.5 rounded-2xl border border-gray-200 bg-gray-50/60 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-orange-700">${o.orderId}</span>
+              <span class="text-[11px] text-gray-400">${o.date}</span>
+            </div>
+            <p class="text-xs font-semibold text-gray-800">${o.items.join(', ')}</p>
+            <div class="flex items-center justify-between pt-1 text-xs">
+              <span class="text-gray-500 truncate max-w-[65%]">📍 ${o.area}</span>
+              <span class="font-extrabold text-emerald-700">₹${o.totalAmount}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('past-orders-modal').classList.remove('hidden');
+    }
+
+    function closePastOrdersModal() {
+      document.getElementById('past-orders-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ADMIN PANEL WITH HIDDEN SECURITY CODE (00769) & AUTO PHOTO COMPRESSION
+    // =========================================================================
+    function openOwnerAuthModal() {
+      document.getElementById('owner-pin-input').value = '';
+      document.getElementById('owner-pin-screen').classList.remove('hidden');
+      document.getElementById('owner-dashboard-screen').classList.add('hidden');
+      document.getElementById('owner-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+    }
+
+    function closeOwnerModal() {
+      document.getElementById('owner-modal').classList.add('hidden');
+      resetFoodEditorForm();
+    }
+
+    function verifyOwnerPin() {
+      const entered = document.getElementById('owner-pin-input').value.trim();
+      if (entered === ADMIN_SECRET_CODE) {
+        document.getElementById('owner-pin-screen').classList.add('hidden');
+        document.getElementById('owner-dashboard-screen').classList.remove('hidden');
+        populateAdminDashboard();
+      } else {
+        // Never reveal or hint the actual security code
+        showToast('Galat Security Code! Kripya sahi code daalein.', 'error');
+        document.getElementById('owner-pin-input').value = '';
+      }
+    }
+
+    function populateAdminDashboard() {
+      document.getElementById('admin-whatsapp-input').value = appSettings.whatsappNumber || '8797221991';
+      document.getElementById('admin-status-select').value = appSettings.shopStatus;
+      resetFoodEditorForm();
+      renderAdminMenuList();
+    }
+
+    function saveShopSettings() {
+      const wa = document.getElementById('admin-whatsapp-input').value.replace(/\D/g, '');
+      const status = document.getElementById('admin-status-select').value;
+
+      if (wa.length < 10) {
+        showToast('Sahi 10-digit WhatsApp number daalein.', 'error');
+        return;
+      }
+
+      appSettings.whatsappNumber = wa;
+      appSettings.shopStatus = status;
+
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+      renderShopStatus();
+      updateWhatsAppDisplay();
+      showToast('Shop settings save ho gayi!', 'success');
+    }
+
+    // Automatic Client-Side Image Compression via HTML5 Canvas
+    function handleMobilePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('compression-status-text');
+      const previewEl = document.getElementById('admin-photo-preview');
+      statusEl.textContent = '⏳ Photo compress ho rahi hai...';
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const MAX_DIMENSION = 600;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > MAX_DIMENSION) {
+              height = Math.round((height * MAX_DIMENSION) / width);
+              width = MAX_DIMENSION;
+            }
+          } else {
+            if (height > MAX_DIMENSION) {
+              width = Math.round((width * MAX_DIMENSION) / height);
+              height = MAX_DIMENSION;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          // Compress to lightweight JPEG (0.65 quality)
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          pendingCompressedImage = compressedDataUrl;
+          previewEl.src = compressedDataUrl;
+
+          const approxKb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+          statusEl.textContent = `✅ Photo automatically compressed (${approxKb} KB) & ready!`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetFoodEditorForm() {
+      document.getElementById('edit-item-id').value = '';
+      document.getElementById('food-item-name').value = '';
+      document.getElementById('food-item-price').value = '';
+      document.getElementById('food-item-category').value = 'Veg Box';
+      document.getElementById('food-item-type').value = 'veg';
+      document.getElementById('food-item-desc').value = '';
+      document.getElementById('food-photo-file').value = '';
+      pendingCompressedImage = '';
+
+      document.getElementById('admin-photo-preview').src = createFoodIllustration('🍱', 'New Box Photo', '#f97316', '#d97706');
+      document.getElementById('compression-status-text').textContent = 'Automatic photo compress ho kar save hogi';
+      document.getElementById('food-form-heading').textContent = '+ Naya Khana Box Jodein';
+      document.getElementById('food-form-submit-btn').textContent = '+ Menu Mein Box Save Karein';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function startEditMenuItem(index) {
+      const item = menuItems[index];
+      if (!item) return;
+
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('food-item-name').value = item.name;
+      document.getElementById('food-item-price').value = item.price;
+      document.getElementById('food-item-category').value = item.category;
+      document.getElementById('food-item-type').value = item.type;
+      document.getElementById('food-item-desc').value = item.desc;
+      document.getElementById('food-photo-file').value = '';
+
+      pendingCompressedImage = item.image || '';
+      document.getElementById('admin-photo-preview').src = item.image || createFoodIllustration('🍱', item.name, '#f97316', '#d97706');
+      document.getElementById('compression-status-text').textContent = 'Photo badalne ke liye nayi photo chunein (auto-compress)';
+
+      document.getElementById('food-form-heading').textContent = '✏️ Khana Box Edit Karein';
+      document.getElementById('food-form-submit-btn').textContent = '💾 Changes Update Karein';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      // Scroll admin modal to top form
+      document.getElementById('owner-dashboard-screen').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveFoodItemFromForm() {
+      const editId = document.getElementById('edit-item-id').value.trim();
+      const name = document.getElementById('food-item-name').value.trim();
+      const price = parseInt(document.getElementById('food-item-price').value, 10);
+      const category = document.getElementById('food-item-category').value;
+      const type = document.getElementById('food-item-type').value;
+      const desc = document.getElementById('food-item-desc').value.trim();
+
+      if (!name || isNaN(price) || !desc) {
+        showToast('Naam, Price aur Description bharna zaroori hai.', 'error');
+        return;
+      }
+
+      const finalPhoto = pendingCompressedImage || createFoodIllustration(type === 'veg' ? '🍱' : '🍗', name, '#f97316', '#d97706');
+
+      if (editId) {
+        // Update Existing Item
+        const idx = menuItems.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          menuItems[idx] = {
+            ...menuItems[idx],
+            name,
+            price,
+            category,
+            type,
+            desc,
+            image: finalPhoto
+          };
+          if (saveMenuToStorage()) {
+            showToast('Khana box update ho gaya!', 'success');
+          }
+        }
+      } else {
+        // Add New Item at the top
+        const newBox = {
+          id: 'box-' + Date.now(),
+          name,
+          price,
+          category,
+          type,
+          badge: 'Fresh',
+          inStock: true,
+          image: finalPhoto,
+          desc
+        };
+        menuItems.unshift(newBox);
+        if (saveMenuToStorage()) {
+          showToast('Naya khana box menu mein jud gaya!', 'success');
+        }
+      }
+
+      resetFoodEditorForm();
+      renderAdminMenuList();
+      resetAndRenderMenu();
+    }
+
+    function renderAdminMenuList() {
+      const list = document.getElementById('admin-menu-list');
+      list.innerHTML = menuItems.map((item, index) => {
+        const thumb = item.image || createFoodIllustration('🍱', item.name, '#f97316', '#d97706');
+        return `
+          <div class="p-3 rounded-xl border border-gray-200 bg-white flex items-center justify-between gap-2.5">
+            <img src="${thumb}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover bg-orange-50 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-gray-900 truncate">${item.name}</p>
+              <p class="text-[11px] text-gray-500">${item.category} • ₹${item.price}</p>
+              <p class="text-[10px] text-gray-400 truncate">${item.desc}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onclick="startEditMenuItem(${index})"
+                class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold"
+                title="Edit Box"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onclick="toggleItemStock(${index})"
+                class="px-2 py-1 rounded-lg text-[11px] font-bold ${
+                  item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                }"
+              >
+                ${item.inStock ? 'On' : 'Off'}
+              </button>
+              <button
+                type="button"
+                onclick="deleteMenuItem(${index})"
+                class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs"
+                title="Delete Box"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleItemStock(index) {
+      menuItems[index].inStock = !menuItems[index].inStock;
+      saveMenuToStorage();
+      renderAdminMenuList();
+      resetAndRenderMenu();
+      showToast(`${menuItems[index].name} ka status update ho gaya.`, 'info');
+    }
+
+    function deleteMenuItem(index) {
+      const removed = menuItems.splice(index, 1)[0];
+      delete cart[removed.id];
+      saveMenuToStorage();
+      renderAdminMenuList();
+      resetAndRenderMenu();
+      updateFloatingCart();
+      showToast(`${removed.name} delete kar diya gaya.`, 'info');
+    }
+
+    function resetDefaultMenu() {
+      menuItems = [...DEFAULT_MENU];
+      saveMenuToStorage();
+      renderAdminMenuList();
+      resetAndRenderMenu();
+      showToast('Default Siwan Fresh Food menu restore ho gaya.', 'info');
+    }
+  </script>
+</body>
+</html>
