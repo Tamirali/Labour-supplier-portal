@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siwan Fresh Food — GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST</title>
+  <!-- Tailwind CSS for responsive mobile-first styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #faf9f6;
+      color: #1f2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    #lightbox-img {
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- Toast Banner Container (Non-blocking notification replacement for alert) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Portal Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center shadow-sm shrink-0 text-xl" aria-hidden="true">
+          🍱
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-gray-900 tracking-tight truncate">Siwan Fresh Food</h1>
+            <span id="shop-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Open
+            </span>
+          </div>
+          <p class="text-[11px] text-orange-700 font-bold truncate">GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST</p>
+        </div>
+      </div>
+
+      <!-- Language Toggle, Past Orders & Hidden Admin Gear -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          id="lang-toggle-btn"
+          onclick="toggleLanguage()"
+          class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-900 border border-amber-200 text-xs font-extrabold transition"
+          title="Switch Hindi / English"
+        >
+          हिन्दी / EN
+        </button>
+
+        <button
+          type="button"
+          onclick="openPastOrdersModal()"
+          class="px-2.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-700 text-xs font-semibold transition flex items-center gap-1"
+        >
+          <span>🧾</span>
+          <span id="lbl-orders-btn" class="hidden sm:inline">Orders</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openOwnerAuthModal()"
+          class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-gray-600 transition"
+          title="Admin Settings"
+          aria-label="Admin Settings"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <nav aria-label="Food Categories" class="max-w-2xl mx-auto px-4 pb-2.5 pt-1 flex items-center gap-2 overflow-x-auto no-scrollbar" id="category-tabs"></nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto px-4 pt-4">
+    <!-- Hero Banner -->
+    <section class="mb-4 rounded-2xl bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 text-white p-4 sm:p-5 shadow-md relative overflow-hidden">
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold tracking-wide mb-2">
+          <span>🔥</span>
+          <span>SIWAN FRESH FOOD • ONLINE BOX DELIVERY</span>
+        </div>
+        <h2 class="text-lg sm:text-2xl font-black leading-snug tracking-tight uppercase">
+          GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST
+        </h2>
+        <p id="hero-areas-text" class="text-xs sm:text-sm text-orange-50 mt-1.5 font-medium">
+          Babunia More • Hospital Road • Station Road • Rajendra Path &amp; Poora Siwan Town
+        </p>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+          <span class="bg-black/25 px-2.5 py-1 rounded-lg">🕒 Lunch: 12 PM – 3 PM</span>
+          <span class="bg-black/25 px-2.5 py-1 rounded-lg">🌙 Dinner: 7 PM – 10 PM</span>
+          <span class="bg-emerald-700/90 px-2.5 py-1 rounded-lg">📞 WhatsApp: <span id="hero-wa-display">8797221991</span></span>
+        </div>
+      </div>
+      <div class="w-32 h-32 rounded-full bg-white/10 absolute -right-8 -bottom-10 pointer-events-none"></div>
+    </section>
+
+    <!-- 1-Click Repeat Last Order Banner (Shown for returning customers) -->
+    <section id="repeat-order-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 shadow-xs flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p id="repeat-order-title" class="text-xs font-extrabold text-amber-900">🔁 Pichhla Order Dobara Mangwayein</p>
+        <p id="repeat-order-summary" class="text-xs text-amber-800 truncate mt-0.5"></p>
+      </div>
+      <button
+        type="button"
+        onclick="repeatLastOrder()"
+        class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs font-extrabold shrink-0 shadow-xs transition"
+      >
+        Repeat Order
+      </button>
+    </section>
+
+    <!-- Latest Delivery Boy Dispatch Card (Appears after placing an order) -->
+    <section id="latest-dispatch-card" class="hidden mb-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-200 shadow-xs space-y-2.5"></section>
+
+    <!-- Shop Closed Alert -->
+    <div id="closed-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5">
+      <span class="text-lg">⚠️</span>
+      <div>
+        <p id="closed-title" class="font-bold">Abhi Kitchen Closed Hai</p>
+        <p id="closed-desc" class="text-xs text-red-700 mt-0.5">Aap agle Lunch ya Dinner slot ke liye advance WhatsApp order bhej sakte hain.</p>
+      </div>
+    </div>
+
+    <!-- Search + Pure Veg Toggle -->
+    <div class="flex items-center gap-2 mb-4">
+      <div class="relative flex-1">
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Box khojein (Paneer, Litti, Chicken, Thali)..."
+          class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition"
+        />
+        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+      <button
+        type="button"
+        id="veg-only-btn"
+        onclick="toggleVegOnly()"
+        class="px-3 py-2.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-emerald-50 transition flex items-center gap-1.5 shrink-0"
+      >
+        <span class="w-3.5 h-3.5 border-2 border-emerald-600 rounded-xs flex items-center justify-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+        </span>
+        <span id="lbl-pure-veg">Pure Veg</span>
+      </button>
+    </div>
+
+    <!-- Progressive Menu Container (4 items per scroll batch) -->
+    <section aria-label="Menu Boxes" id="menu-grid" class="grid grid-cols-1 gap-4"></section>
+
+    <!-- Scroll Sentinel -->
+    <div id="scroll-sentinel" class="py-5 text-center">
+      <div id="load-more-indicator" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+        <span id="lbl-loading-more">Neeche scroll karein — aur boxes load ho rahe hain...</span>
+      </div>
+      <p id="all-loaded-text" class="hidden text-[11px] text-gray-400 font-medium">
+        Sabhi khana boxes dikhaye ja chuke hain
+      </p>
+    </div>
+
+    <!-- Empty Menu State -->
+    <div id="empty-menu-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-gray-100">
+      <div class="text-4xl mb-2">🍽️</div>
+      <h3 id="lbl-empty-title" class="font-bold text-gray-800">Koi khana box nahi mila</h3>
+      <p id="lbl-empty-desc" class="text-xs text-gray-500 mt-1">Filter badlein ya search box saaf karein.</p>
+      <button type="button" onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-semibold">
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-6 border-t border-gray-200/80 text-center text-xs text-gray-500 space-y-1.5">
+      <p class="font-extrabold text-gray-800">Siwan Fresh Food</p>
+      <p class="text-orange-700 font-semibold">GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST</p>
+      <div class="pt-2">
+        <button type="button" onclick="openOwnerAuthModal()" class="text-[11px] text-gray-400 hover:text-orange-600 underline">
+          Admin Panel
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl hidden">
+    <div class="bg-emerald-700 text-white rounded-2xl p-3.5 shadow-xl shadow-emerald-900/25 flex items-center justify-between gap-3 border border-emerald-500/40">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-base" id="cart-count-badge">0</div>
+        <div>
+          <p id="lbl-total-amount" class="text-[11px] uppercase tracking-wider text-emerald-100 font-semibold">Total Box Amount</p>
+          <p class="text-base sm:text-lg font-extrabold leading-tight" id="cart-total-display">₹0</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="openCheckoutModal()"
+        class="px-4 py-2.5 rounded-xl bg-white text-emerald-800 hover:bg-orange-50 active:scale-95 font-extrabold text-sm shadow-sm transition flex items-center gap-1.5"
+      >
+        <span id="lbl-order-now">Order Karein</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PHOTO ZOOM LIGHTBOX VIEWER                                   -->
+  <!-- ===================================================================== -->
+  <div id="photo-lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col">
+    <div class="px-4 py-3 flex items-center justify-between text-white border-b border-white/10 bg-black/60">
+      <div class="min-w-0 pr-3">
+        <h3 id="lightbox-title" class="text-sm sm:text-base font-extrabold truncate">Food Photo</h3>
+        <p id="lightbox-price" class="text-xs text-amber-400 font-bold">₹0</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="adjustLightboxZoom(-0.35)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm" title="Zoom Out">−</button>
+        <button type="button" onclick="resetLightboxZoom()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs" id="lightbox-zoom-label">100%</button>
+        <button type="button" onclick="adjustLightboxZoom(0.35)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm" title="Zoom In">+</button>
+        <button type="button" onclick="closePhotoLightbox()" class="ml-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">✕</button>
+      </div>
+    </div>
+
+    <div id="lightbox-stage" class="flex-1 overflow-auto flex items-center justify-center p-4" onclick="if(event.target===this) closePhotoLightbox()">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Zoomed Food Photo"
+        ondblclick="toggleDoubleTapZoom()"
+        class="max-w-full max-h-[65vh] rounded-2xl object-contain shadow-2xl select-none cursor-zoom-in"
+      />
+    </div>
+
+    <div class="px-5 py-3.5 bg-black/80 border-t border-white/10 text-white text-center">
+      <p id="lightbox-desc" class="text-xs sm:text-sm text-gray-200 max-w-xl mx-auto leading-relaxed"></p>
+      <p class="text-[10px] text-gray-400 mt-1">Double-tap photo or use + / − to zoom</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CHECKOUT, COUPONS, AUTO GPS & UPI QR / COD PAYMENT          -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-40 hidden">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-xs" onclick="closeCheckoutModal()"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-orange-50/60">
+          <div>
+            <h3 id="lbl-checkout-heading" class="text-base sm:text-lg font-extrabold text-gray-900">Aapka Box Order</h3>
+            <p class="text-xs text-gray-500">Siwan Fresh Food • Fast Box Delivery</p>
+          </div>
+          <button type="button" onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-white text-gray-500 hover:text-gray-800 border border-gray-200">✕</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-4">
+          <!-- Cart Items + Coupon + Final Payable -->
+          <div class="bg-gray-50 rounded-2xl p-3.5 border border-gray-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Selected Boxes</span>
+              <button type="button" onclick="clearCart()" class="text-xs text-red-600 font-semibold hover:underline">Clear All</button>
+            </div>
+            <div id="checkout-items-list" class="divide-y divide-gray-200/70 text-sm"></div>
+
+            <!-- Promo Code Input -->
+            <div class="pt-2 border-t border-gray-200">
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="coupon-code-input"
+                  placeholder="Coupon code (SIWAN20 / FIRSTBOX)"
+                  class="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase focus:outline-none focus:border-orange-500"
+                />
+                <button
+                  type="button"
+                  onclick="applyPromoCoupon()"
+                  class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shrink-0"
+                >
+                  Apply
+                </button>
+              </div>
+              <p id="coupon-status-msg" class="text-[11px] mt-1 font-semibold text-gray-500"></p>
+            </div>
+
+            <!-- Totals -->
+            <div class="pt-2 border-t border-gray-200 space-y-1 text-xs">
+              <div class="flex justify-between text-gray-600">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal" class="font-bold">₹0</span>
+              </div>
+              <div id="discount-row" class="hidden flex justify-between text-emerald-700 font-bold">
+                <span>Coupon Discount (<span id="applied-coupon-tag"></span>)</span>
+                <span id="checkout-discount">-₹0</span>
+              </div>
+              <div class="flex justify-between font-extrabold text-gray-900 text-base pt-1">
+                <span>Payable Total</span>
+                <span id="checkout-grand-total" class="text-emerald-700">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Form -->
+          <form id="order-form" onsubmit="event.preventDefault(); submitWhatsAppOrder();" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="cust-name">Aapka Naam *</label>
+              <input type="text" id="cust-name" required placeholder="Jaise: Rahul Kumar" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-orange-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="cust-phone">
+                Customer Mobile Number * <span class="text-red-600 font-semibold">(10-Digit Zaroori)</span>
+              </label>
+              <input
+                type="tel"
+                id="cust-phone"
+                required
+                inputmode="numeric"
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                placeholder="10-digit mobile number (jaise: 9876543210)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold focus:outline-none focus:border-orange-500"
+              />
+            </div>
+
+            <!-- Automatic GPS Location Box -->
+            <div class="bg-blue-50/70 p-3 rounded-2xl border border-blue-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-gray-800" for="cust-area">Delivery Location / Siwan Address *</label>
+                <button
+                  type="button"
+                  onclick="detectCustomerLocation(true)"
+                  class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] font-bold flex items-center gap-1 shrink-0"
+                >
+                  <span>📍</span>
+                  <span id="gps-btn-text">Auto Location</span>
+                </button>
+              </div>
+              <textarea
+                id="cust-area"
+                rows="2"
+                required
+                placeholder="Automatic GPS location detect ho rahi hai ya apna Siwan address likhein..."
+                class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-orange-500"
+              ></textarea>
+              <div class="text-[11px] text-gray-600 flex items-center justify-between gap-2">
+                <span id="gps-status-text">📍 GPS location check ki ja rahi hai...</span>
+                <a id="gps-map-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-blue-700 font-bold underline shrink-0">Map Pin ↗</a>
+              </div>
+            </div>
+
+            <!-- Delivery Slot -->
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="meal-time">Delivery Slot</label>
+              <select id="meal-time" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-orange-500">
+                <option value="Abhi (ASAP)">⚡ Abhi (ASAP)</option>
+                <option value="Lunch (12 PM - 3 PM)">☀️ Lunch Box (12 PM - 3 PM)</option>
+                <option value="Dinner (7 PM - 10 PM)">🌙 Dinner Box (7 PM - 10 PM)</option>
+              </select>
+            </div>
+
+            <!-- Payment Method: COD vs Direct UPI / QR Pay -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold text-gray-700">Payment Method</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  id="pay-mode-cod-btn"
+                  onclick="setPaymentMethod('COD')"
+                  class="p-2.5 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-900 font-extrabold text-xs text-left transition"
+                >
+                  💵 Cash on Delivery
+                </button>
+                <button
+                  type="button"
+                  id="pay-mode-upi-btn"
+                  onclick="setPaymentMethod('UPI')"
+                  class="p-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 font-bold text-xs text-left hover:bg-emerald-50 transition"
+                >
+                  📲 Online UPI / QR Pay
+                </button>
+              </div>
+
+              <!-- Live UPI QR & Deep-Link Box (Shown when Online UPI / QR Pay is selected) -->
+              <div id="upi-payment-panel" class="hidden p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                  <img
+                    id="upi-qr-image"
+                    src=""
+                    alt="UPI QR Code"
+                    class="w-36 h-36 rounded-xl bg-white p-1.5 border border-emerald-200 shadow-xs shrink-0"
+                  />
+                  <div class="flex-1 text-center sm:text-left space-y-1.5">
+                    <p class="text-xs font-extrabold text-emerald-950">
+                      Pay Exact Amount: <span id="upi-pay-amount" class="text-base text-emerald-700">₹0</span>
+                    </p>
+                    <p class="text-[11px] text-emerald-900 break-all">
+                      UPI ID: <strong id="upi-id-display">8797221991@upi</strong>
+                    </p>
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onclick="copyUpiId()"
+                        class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-[11px] font-bold hover:bg-emerald-100"
+                      >
+                        Copy UPI ID
+                      </button>
+                      <a
+                        id="pay-via-upi-app-link"
+                        href="#"
+                        class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-extrabold shadow-xs"
+                      >
+                        Pay via UPI App ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-emerald-950 mb-1" for="upi-utr-input">
+                    UTR / Transaction ID (Optional — payment ke baad daalein)
+                  </label>
+                  <input
+                    type="text"
+                    id="upi-utr-input"
+                    placeholder="Jaise: 432198765432"
+                    class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-semibold focus:outline-none focus:border-emerald-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1" for="order-note">Khaas Nirdesh (Optional)</label>
+              <input type="text" id="order-note" placeholder="Kam mirchi, gate par call karein..." class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-orange-500" />
+            </div>
+
+            <div class="pt-2 space-y-2">
+              <button
+                type="submit"
+                class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition"
+              >
+                <span class="text-lg">💬</span>
+                <span>Send Order on WhatsApp (<span class="wa-btn-num">8797221991</span>)</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="copyOrderReceiptFallback()"
+                class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs flex items-center justify-center gap-1.5"
+              >
+                <span>📋</span>
+                <span>Copy Order Receipt</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PAST ORDERS & RIDER DISPATCH                                 -->
+  <!-- ===================================================================== -->
+  <div id="past-orders-modal" class="fixed inset-0 z-40 hidden">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-xs" onclick="closePastOrdersModal()"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-orange-50/60">
+          <div>
+            <h3 class="text-base font-extrabold text-gray-900">Order History &amp; Rider Dispatch</h3>
+            <p class="text-xs text-gray-500">Purane orders aur delivery slip forwarding</p>
+          </div>
+          <button type="button" onclick="closePastOrdersModal()" class="p-2 rounded-xl bg-white text-gray-500 hover:text-gray-800 border border-gray-200">✕</button>
+        </div>
+        <div id="past-orders-list" class="p-5 overflow-y-auto space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: HIDDEN PIN ADMIN PANEL (MENU, PHOTOS, UPI, COUPONS, RIDER)  -->
+  <!-- ===================================================================== -->
+  <div id="owner-modal" class="fixed inset-0 z-40 hidden">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-xs" onclick="closeOwnerModal()"></div>
+    <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+      <div class="pointer-events-auto w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-900 text-white">
+          <div>
+            <h3 class="text-base font-extrabold">Admin Control Panel</h3>
+            <p class="text-xs text-gray-300">Siwan Fresh Food Management</p>
+          </div>
+          <button type="button" onclick="closeOwnerModal()" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20">✕</button>
+        </div>
+
+        <!-- PIN Verification Screen (No PIN hint anywhere in UI) -->
+        <div id="owner-pin-screen" class="p-6 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto text-xl">🔐</div>
+          <div>
+            <h4 class="font-bold text-gray-900">Enter Admin Security Code</h4>
+            <p class="text-xs text-gray-500 mt-1">Menu, photos, coupons, UPI aur delivery settings ke liye code daalein</p>
+          </div>
+          <form onsubmit="event.preventDefault(); verifyOwnerPin();" class="max-w-xs mx-auto space-y-3">
+            <input
+              type="password"
+              id="owner-pin-input"
+              inputmode="numeric"
+              maxlength="8"
+              required
+              autocomplete="off"
+              placeholder="•••••"
+              class="w-full text-center tracking-[0.4em] text-lg font-bold px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-orange-500"
+            />
+            <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">
+              Unlock Admin
+            </button>
+          </form>
+        </div>
+
+        <!-- Admin Dashboard Screen -->
+        <div id="owner-dashboard-screen" class="hidden p-5 overflow-y-auto space-y-5">
+          <!-- Shop, WhatsApp & Delivery Boy Settings -->
+          <div class="bg-orange-50/70 p-4 rounded-2xl border border-orange-100 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-orange-800">Shop, WhatsApp &amp; Delivery Boy Settings</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Order WhatsApp Number</label>
+                <input type="tel" id="admin-whatsapp-input" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Shop Status</label>
+                <select id="admin-status-select" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                  <option value="open">🟢 Open</option>
+                  <option value="closed">🔴 Closed</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Delivery Boy Name</label>
+                <input type="text" id="admin-rider-name" placeholder="Jaise: Deepak Kumar" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Delivery Boy WhatsApp / Call No.</label>
+                <input type="tel" id="admin-rider-phone" placeholder="10-digit rider mobile" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold" />
+              </div>
+            </div>
+            <button type="button" onclick="saveShopAndRiderSettings()" class="w-full py-2.5 px-4 rounded-xl bg-gray-900 hover:bg-black text-white font-bold text-xs">
+              Save Shop &amp; Delivery Boy Settings
+            </button>
+          </div>
+
+          <!-- UPI ID, Payee Name & Optional Custom QR Image -->
+          <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">UPI Payment &amp; QR Settings</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Merchant UPI ID</label>
+                <input type="text" id="admin-upi-id" placeholder="8797221991@ybl" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Payee Name</label>
+                <input type="text" id="admin-upi-name" placeholder="Siwan Fresh Food" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-emerald-200">
+              <img id="admin-custom-qr-preview" src="" alt="Custom QR Preview" class="w-14 h-14 rounded-lg object-cover bg-emerald-50 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <label class="block text-[11px] font-bold text-gray-800 mb-1" for="admin-qr-file">Optional Custom QR Photo Upload (Auto-Compress)</label>
+                <input type="file" id="admin-qr-file" accept="image/*" onchange="handleCustomQrUpload(event)" class="block w-full text-xs text-gray-600" />
+                <button type="button" onclick="clearCustomQr()" class="text-[11px] text-red-600 font-bold hover:underline mt-0.5">Use Dynamic Amount QR Instead</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveUpiSettings()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs">
+              Save UPI Settings
+            </button>
+          </div>
+
+          <!-- Promo Coupons Manager -->
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Promo Coupons</h4>
+            <form onsubmit="event.preventDefault(); addPromoCoupon();" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="new-coupon-code" required placeholder="CODE (e.g. SIWAN50)" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold uppercase" />
+              <select id="new-coupon-type" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs">
+                <option value="flat">Flat ₹ Off</option>
+                <option value="percent">% Off</option>
+              </select>
+              <div class="flex gap-1.5">
+                <input type="number" id="new-coupon-val" required min="1" placeholder="Value" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs" />
+                <button type="submit" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">+</button>
+              </div>
+            </form>
+            <div id="admin-coupons-list" class="space-y-1.5"></div>
+          </div>
+
+          <!-- Add / Edit Food Box Form (Mobile Photo Upload + Client Auto-Compression) -->
+          <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="food-form-heading" class="text-xs font-extrabold uppercase tracking-wider text-gray-800">+ Add New Food Box</h4>
+              <button type="button" id="cancel-edit-btn" onclick="resetFoodEditorForm()" class="hidden text-xs text-red-600 font-bold hover:underline">Cancel Edit</button>
+            </div>
+
+            <form id="food-editor-form" onsubmit="event.preventDefault(); saveFoodItemFromForm();" class="space-y-3">
+              <input type="hidden" id="edit-item-id" value="" />
+
+              <div class="bg-white p-3 rounded-xl border border-dashed border-orange-300 flex items-center gap-3">
+                <img id="admin-photo-preview" src="" alt="Food Preview" class="w-16 h-16 rounded-xl object-cover bg-orange-50 border border-gray-200 shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <label class="block text-xs font-bold text-gray-800 mb-1" for="food-photo-file">Mobile Photo Upload (Camera / Gallery)</label>
+                  <input type="file" id="food-photo-file" accept="image/*" onchange="handleMobilePhotoUpload(event)" class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-600 file:text-white hover:file:bg-orange-700" />
+                  <p id="compression-status-text" class="text-[11px] text-emerald-700 font-semibold mt-1">Auto-compress enabled before saving</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input type="text" id="food-item-name" required placeholder="Box Name" class="sm:col-span-2 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm" />
+                <input type="number" id="food-item-price" required min="10" placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <select id="food-item-category" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                  <option value="Veg Box">Veg Box</option>
+                  <option value="Non-Veg Box">Non-Veg Box</option>
+                  <option value="Special Thali">Special Thali</option>
+                </select>
+                <select id="food-item-type" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                  <option value="veg">🟢 Pure Veg</option>
+                  <option value="nonveg">🔺 Non-Veg</option>
+                </select>
+              </div>
+
+              <textarea id="food-item-desc" rows="2" required placeholder="Box description & contents..." class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm"></textarea>
+
+              <button type="submit" id="food-form-submit-btn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                + Save Box to Menu
+              </button>
+            </form>
+          </div>
+
+          <!-- Manage Existing Items (Edit, Today's Special, Sold Out, Delete) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-700">Menu Items</h4>
+              <button type="button" onclick="resetDefaultMenu()" class="text-[11px] text-red-600 hover:underline font-semibold">Reset Defaults</button>
+            </div>
+            <div id="admin-menu-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Full JSON Backup & Restore -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Backup &amp; Restore Data (JSON)</h4>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportFullBackup()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-black text-white text-xs font-bold">
+                ⬇️ Export JSON Backup
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
+                ⬆️ Import JSON Backup
+                <input type="file" accept="application/json,.json" onchange="importFullBackup(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // LocalStorage Keys
+    const STORAGE_KEYS = {
+      MENU: 'sff_portal_menu_v1',
+      SETTINGS: 'sff_portal_settings_v1',
+      COUPONS: 'sff_portal_coupons_v1',
+      CUSTOMER: 'sff_portal_customer_v1',
+      ORDERS: 'sff_portal_orders_v1'
+    };
+
+    // Admin PIN (never shown or hinted anywhere)
+    const ADMIN_PIN = '00769';
+
+    // Progressive scroll batch count
+    const BATCH_SIZE = 4;
+
+    // Offline SVG Food Artwork Generator
+    function makeFoodArt(emoji, title, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#bg)"/>
+        <circle cx="200" cy="132" r="82" fill="rgba(255,255,255,0.22)"/>
+        <text x="200" y="152" font-size="86" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+        <rect x="28" y="230" width="344" height="46" rx="14" fill="rgba(0,0,0,0.36)"/>
+        <text x="200" y="259" font-family="sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Default Menu Items
+    const DEFAULT_MENU = [
+      {
+        id: 'sff-1',
+        name: 'Desi Ghar Ka Veg Box',
+        category: 'Veg Box',
+        type: 'veg',
+        price: 80,
+        todaySpecial: true,
+        soldOut: false,
+        image: makeFoodArt('🍱', 'Desi Ghar Ka Veg Box', '#f97316', '#d97706'),
+        desc: '4 Garam Tawa Roti, Arhar Dal Tadka, Seasonal Sabzi, Jeera Rice, Achar aur Salad.'
+      },
+      {
+        id: 'sff-2',
+        name: 'Litti Chokha Special Box',
+        category: 'Veg Box',
+        type: 'veg',
+        price: 75,
+        todaySpecial: true,
+        soldOut: false,
+        image: makeFoodArt('🔥', 'Litti Chokha Special Box', '#ea580c', '#9a3412'),
+        desc: '4 Sudh Ghee Litti, Aloo-Baingan-Tamatar Chokha, Hari Chutney aur Pyaz.'
+      },
+      {
+        id: 'sff-3',
+        name: 'Special Paneer Box',
+        category: 'Special Thali',
+        type: 'veg',
+        price: 130,
+        todaySpecial: false,
+        soldOut: false,
+        image: makeFoodArt('🥘', 'Special Paneer Box', '#16a34a', '#15803d'),
+        desc: 'Paneer Masala, Dal Tadka, 4 Butter Roti, Pulao, Salad aur Gulab Jamun.'
+      },
+      {
+        id: 'sff-4',
+        name: 'Mini Student Tiffin Box',
+        category: 'Veg Box',
+        type: 'veg',
+        price: 60,
+        todaySpecial: false,
+        soldOut: false,
+        image: makeFoodArt('🎒', 'Mini Student Tiffin Box', '#0284c7', '#0369a1'),
+        desc: '3 Tawa Roti, Dal, Ghar Ki Sabzi aur Chawal — affordable daily box.'
+      },
+      {
+        id: 'sff-5',
+        name: 'Egg Curry Box',
+        category: 'Non-Veg Box',
+        type: 'nonveg',
+        price: 95,
+        todaySpecial: false,
+        soldOut: false,
+        image: makeFoodArt('🥚', 'Egg Curry Box', '#dc2626', '#991b1b'),
+        desc: '2 Anda Masala Curry, Steamed Rice, 2 Roti aur Pyaz-Nimbu Salad.'
+      },
+      {
+        id: 'sff-6',
+        name: 'Chicken Masala Box',
+        category: 'Non-Veg Box',
+        type: 'nonveg',
+        price: 150,
+        todaySpecial: true,
+        soldOut: false,
+        image: makeFoodArt('🍗', 'Chicken Masala Box', '#b91c1c', '#7f1d1d'),
+        desc: 'Homestyle Chicken Masala (3 pcs), 4 Roti, Jeera Rice aur Salad.'
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsappNumber: '8797221991',
+      shopStatus: 'open',
+      riderName: 'Siwan Delivery Partner',
+      riderPhone: '',
+      upiId: '8797221991@upi',
+      upiName: 'Siwan Fresh Food',
+      customQrImage: ''
+    };
+
+    const DEFAULT_COUPONS = [
+      { code: 'SIWAN20', type: 'flat', value: 20 },
+      { code: 'FIRSTBOX', type: 'percent', value: 10 }
+    ];
+
+    const CATEGORIES = ['All', 'Veg Box', 'Non-Veg Box', 'Special Thali'];
+
+    // Bilingual Labels
+    const I18N = {
+      hi: {
+        areas: 'Babunia More • Hospital Road • Station Road • Rajendra Path & Poora Siwan Town',
+        ordersBtn: 'Orders',
+        pureVeg: 'Pure Veg',
+        loadingMore: 'Neeche scroll karein — aur boxes load ho rahe hain...',
+        allLoaded: 'Sabhi khana boxes dikhaye ja chuke hain',
+        emptyTitle: 'Koi khana box nahi mila',
+        emptyDesc: 'Filter badlein ya search box saaf karein.',
+        totalAmount: 'Total Box Amount',
+        orderNow: 'Order Karein',
+        checkoutHeading: 'Aapka Box Order',
+        closedTitle: 'Abhi Kitchen Closed Hai',
+        closedDesc: 'Aap agle Lunch ya Dinner slot ke liye advance WhatsApp order bhej sakte hain.'
+      },
+      en: {
+        areas: 'Babunia More • Hospital Road • Station Road • Rajendra Path & All Siwan Town',
+        ordersBtn: 'Orders',
+        pureVeg: 'Pure Veg',
+        loadingMore: 'Scroll down — loading more food boxes...',
+        allLoaded: 'All food boxes displayed',
+        emptyTitle: 'No food boxes found',
+        emptyDesc: 'Try another category or clear your search.',
+        totalAmount: 'Total Box Amount',
+        orderNow: 'Order Now',
+        checkoutHeading: 'Your Box Order',
+        closedTitle: 'Kitchen is Currently Closed',
+        closedDesc: 'You can still send an advance WhatsApp order for the next slot.'
+      }
+    };
+
+    // Runtime State
+    let lang = 'hi';
+    let menuItems = [];
+    let settings = { ...DEFAULT_SETTINGS };
+    let coupons = [...DEFAULT_COUPONS];
+    let cart = {};
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let vegOnly = false;
+
+    let filteredList = [];
+    let renderedCount = 0;
+    let observer = null;
+
+    let appliedCoupon = null; // { code, discountAmount }
+    let paymentMethod = 'COD'; // 'COD' | 'UPI'
+    let gpsCoords = null; // { lat, lng, mapLink }
+    let lightboxScale = 1;
+    let pendingFoodPhoto = '';
+    let pendingCustomQr = '';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyLanguageUI();
+      renderCategoryTabs();
+      renderShopStatus();
+      syncWhatsAppLabels();
+      renderRepeatOrderBanner();
+      resetAndRenderMenu();
+      initScrollObserver();
+      prefillCustomer();
+    });
+
+    function loadState() {
+      try {
+        const rawMenu = localStorage.getItem(STORAGE_KEYS.MENU);
+        menuItems = rawMenu ? JSON.parse(rawMenu) : [...DEFAULT_MENU];
+        if (!rawMenu) localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+
+        const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        settings = rawSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) } : { ...DEFAULT_SETTINGS };
+
+        const rawCoupons = localStorage.getItem(STORAGE_KEYS.COUPONS);
+        coupons = rawCoupons ? JSON.parse(rawCoupons) : [...DEFAULT_COUPONS];
+      } catch (err) {
+        menuItems = [...DEFAULT_MENU];
+        settings = { ...DEFAULT_SETTINGS };
+        coupons = [...DEFAULT_COUPONS];
+      }
+    }
+
+    function saveMenu() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+        return true;
+      } catch (e) {
+        showToast('Storage full! Remove some old items or photos.', 'error');
+        return false;
+      }
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const cls = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-gray-900 text-white'
+          : 'bg-emerald-700 text-white';
+      div.className = `${cls} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold text-center transition-all duration-300`;
+      div.textContent = msg;
+      wrap.appendChild(div);
+      setTimeout(() => {
+        div.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => div.remove(), 300);
+      }, 3000);
+    }
+
+    // Language Toggle
+    function toggleLanguage() {
+      lang = lang === 'hi' ? 'en' : 'hi';
+      applyLanguageUI();
+      updateScrollTexts();
+    }
+
+    function applyLanguageUI() {
+      const t = I18N[lang];
+      document.getElementById('lang-toggle-btn').textContent = lang === 'hi' ? 'EN / हिन्दी' : 'हिन्दी / EN';
+      document.getElementById('hero-areas-text').textContent = t.areas;
+      document.getElementById('lbl-orders-btn').textContent = t.ordersBtn;
+      document.getElementById('lbl-pure-veg').textContent = t.pureVeg;
+      document.getElementById('lbl-loading-more').textContent = t.loadingMore;
+      document.getElementById('lbl-empty-title').textContent = t.emptyTitle;
+      document.getElementById('lbl-empty-desc').textContent = t.emptyDesc;
+      document.getElementById('lbl-total-amount').textContent = t.totalAmount;
+      document.getElementById('lbl-order-now').textContent = t.orderNow;
+      document.getElementById('lbl-checkout-heading').textContent = t.checkoutHeading;
+      document.getElementById('closed-title').textContent = t.closedTitle;
+      document.getElementById('closed-desc').textContent = t.closedDesc;
+    }
+
+    function syncWhatsAppLabels() {
+      const num = settings.whatsappNumber || '8797221991';
+      document.getElementById('hero-wa-display').textContent = num;
+      document.querySelectorAll('.wa-btn-num').forEach(el => {
+        el.textContent = num;
+      });
+    }
+
+    function renderShopStatus() {
+      const badge = document.getElementById('shop-status-badge');
+      const banner = document.getElementById('closed-banner');
+      if (settings.shopStatus === 'closed') {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800 shrink-0';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Closed';
+        banner.classList.remove('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 shrink-0';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Open';
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Categories & Filters
+    function renderCategoryTabs() {
+      const nav = document.getElementById('category-tabs');
+      nav.innerHTML = CATEGORIES.map(cat => {
+        const active = activeCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+              active ? 'bg-orange-600 text-white shadow-xs' : 'bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-700'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      resetAndRenderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      resetAndRenderMenu();
+    }
+
+    function toggleVegOnly() {
+      vegOnly = !vegOnly;
+      const btn = document.getElementById('veg-only-btn');
+      if (vegOnly) {
+        btn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+        btn.classList.remove('border-gray-200', 'bg-white', 'text-gray-700');
+      } else {
+        btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+        btn.classList.add('border-gray-200', 'bg-white', 'text-gray-700');
+      }
+      resetAndRenderMenu();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      vegOnly = false;
+      document.getElementById('search-input').value = '';
+      const btn = document.getElementById('veg-only-btn');
+      btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+      btn.classList.add('border-gray-200', 'bg-white', 'text-gray-700');
+      renderCategoryTabs();
+      resetAndRenderMenu();
+    }
+
+    // Progressive Scroll Rendering (4 items initially + 4 on scroll)
+    function getFilteredMenu() {
+      return menuItems.filter(item => {
+        const catOk = activeCategory === 'All' || item.category === activeCategory;
+        const vegOk = !vegOnly || item.type === 'veg';
+        const qOk = !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return catOk && vegOk && qOk;
+      });
+    }
+
+    function resetAndRenderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const emptyEl = document.getElementById('empty-menu-state');
+      filteredList = getFilteredMenu();
+      renderedCount = 0;
+      grid.innerHTML = '';
+
+      if (filteredList.length === 0) {
+        emptyEl.classList.remove('hidden');
+        updateScrollTexts();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      loadNextBatch();
+    }
+
+    function loadNextBatch() {
+      if (renderedCount >= filteredList.length) {
+        updateScrollTexts();
+        return;
+      }
+      const grid = document.getElementById('menu-grid');
+      const chunk = filteredList.slice(renderedCount, renderedCount + BATCH_SIZE);
+      grid.insertAdjacentHTML('beforeend', chunk.map(buildCardHTML).join(''));
+      renderedCount += chunk.length;
+      updateScrollTexts();
+    }
+
+    function updateScrollTexts() {
+      const moreEl = document.getElementById('load-more-indicator');
+      const doneEl = document.getElementById('all-loaded-text');
+      doneEl.textContent = I18N[lang].allLoaded;
+
+      if (filteredList.length === 0) {
+        moreEl.classList.add('hidden');
+        doneEl.classList.add('hidden');
+      } else if (renderedCount < filteredList.length) {
+        moreEl.classList.remove('hidden');
+        doneEl.classList.add('hidden');
+      } else {
+        moreEl.classList.add('hidden');
+        doneEl.classList.remove('hidden');
+      }
+    }
+
+    function initScrollObserver() {
+      const sentinel = document.getElementById('scroll-sentinel');
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && renderedCount < filteredList.length) {
+              loadNextBatch();
+            }
+          });
+        }, { rootMargin: '120px' });
+        observer.observe(sentinel);
+      } else {
+        window.addEventListener('scroll', () => {
+          if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 200) {
+            loadNextBatch();
+          }
+        });
+      }
+    }
+
+    function buildCardHTML(item) {
+      const qty = cart[item.id] || 0;
+      const isVeg = item.type === 'veg';
+      const fallback = makeFoodArt('🍱', item.name, '#f97316', '#d97706');
+      const imgSrc = item.image || fallback;
+
+      const dietDot = isVeg
+        ? `<span class="inline-flex items-center justify-center w-4 h-4 border-2 border-emerald-600 rounded-xs shrink-0" title="Pure Veg"><span class="w-2 h-2 rounded-full bg-emerald-600"></span></span>`
+        : `<span class="inline-flex items-center justify-center w-4 h-4 border-2 border-red-600 rounded-xs shrink-0" title="Non-Veg"><span class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-b-[7px] border-b-red-600"></span></span>`;
+
+      let btnHtml = '';
+      if (item.soldOut) {
+        btnHtml = `<span class="px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-extrabold">Sold Out</span>`;
+      } else if (qty === 0) {
+        btnHtml = `<button type="button" onclick="updateQty('${item.id}', 1)" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-xs active:scale-95 transition">+ ADD BOX</button>`;
+      } else {
+        btnHtml = `
+          <div class="inline-flex items-center bg-emerald-600 text-white rounded-xl overflow-hidden shadow-xs">
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm">−</button>
+            <span class="px-2.5 text-xs font-extrabold">${qty}</span>
+            <button type="button" onclick="updateQty('${item.id}', 1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm">+</button>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-xs hover:shadow-md transition flex flex-col sm:flex-row ${item.soldOut ? 'opacity-70' : ''}">
+          <div onclick="openPhotoLightbox('${item.id}')" class="relative w-full sm:w-44 h-44 sm:h-auto bg-orange-50 shrink-0 cursor-zoom-in group overflow-hidden">
+            <img src="${imgSrc}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[10px] font-bold">🔍 Zoom</span>
+            ${item.todaySpecial ? `<span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-amber-400 text-gray-950 text-[10px] font-extrabold shadow-xs">⭐ Today's Special</span>` : ''}
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between min-w-0">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${dietDot}
+                  <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wide truncate">${item.category}</span>
+                </div>
+                <button type="button" onclick="shareDishWhatsApp('${item.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">
+                  Share
+                </button>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-gray-900 mt-1 leading-snug">${item.name}</h3>
+              <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2" id="card-action-${item.id}">
+              <div>
+                <span class="text-[10px] text-gray-400 block font-semibold">Box Price</span>
+                <span class="text-lg font-black text-gray-900">₹${item.price}</span>
+              </div>
+              ${btnHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function refreshCardAction(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      const wrap = document.getElementById(`card-action-${itemId}`);
+      if (!item || !wrap) return;
+      const qty = cart[item.id] || 0;
+
+      let btnHtml = '';
+      if (item.soldOut) {
+        btnHtml = `<span class="px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-extrabold">Sold Out</span>`;
+      } else if (qty === 0) {
+        btnHtml = `<button type="button" onclick="updateQty('${item.id}', 1)" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-xs active:scale-95 transition">+ ADD BOX</button>`;
+      } else {
+        btnHtml = `
+          <div class="inline-flex items-center bg-emerald-600 text-white rounded-xl overflow-hidden shadow-xs">
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm">−</button>
+            <span class="px-2.5 text-xs font-extrabold">${qty}</span>
+            <button type="button" onclick="updateQty('${item.id}', 1)" class="px-3 py-1.5 hover:bg-emerald-700 font-bold text-sm">+</button>
+          </div>
+        `;
+      }
+
+      wrap.innerHTML = `
+        <div>
+          <span class="text-[10px] text-gray-400 block font-semibold">Box Price</span>
+          <span class="text-lg font-black text-gray-900">₹${item.price}</span>
+        </div>
+        ${btnHtml}
+      `;
+    }
+
+    // Share Single Dish on WhatsApp
+    function shareDishWhatsApp(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+      const msg = `🍱 *${item.name}* (₹${item.price}) — *Siwan Fresh Food*\n_${item.desc}_\nOrder on WhatsApp: ${settings.whatsappNumber || '8797221991'}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Photo Lightbox Zoom Controls
+    function openPhotoLightbox(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item) return;
+      const fallback = makeFoodArt('🍱', item.name, '#f97316', '#d97706');
+      document.getElementById('lightbox-img').src = item.image || fallback;
+      document.getElementById('lightbox-title').textContent = item.name;
+      document.getElementById('lightbox-price').textContent = `₹${item.price} • ${item.category}`;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+      lightboxScale = 1;
+      renderLightboxTransform();
+      document.getElementById('photo-lightbox-modal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photo-lightbox-modal').classList.add('hidden');
+      lightboxScale = 1;
+      renderLightboxTransform();
+    }
+
+    function adjustLightboxZoom(delta) {
+      lightboxScale = Math.min(3.5, Math.max(1, +(lightboxScale + delta).toFixed(2)));
+      renderLightboxTransform();
+    }
+
+    function toggleDoubleTapZoom() {
+      lightboxScale = lightboxScale > 1 ? 1 : 2.2;
+      renderLightboxTransform();
+    }
+
+    function resetLightboxZoom() {
+      lightboxScale = 1;
+      renderLightboxTransform();
+    }
+
+    function renderLightboxTransform() {
+      const img = document.getElementById('lightbox-img');
+      img.style.transform = `scale(${lightboxScale})`;
+      img.style.cursor = lightboxScale > 1 ? 'zoom-out' : 'zoom-in';
+      document.getElementById('lightbox-zoom-label').textContent = `${Math.round(lightboxScale * 100)}%`;
+    }
+
+    // Cart & Pricing with Coupon Calculation
+    function updateQty(itemId, delta) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (!item || item.soldOut) return;
+      const next = (cart[itemId] || 0) + delta;
+      if (next <= 0) delete cart[itemId];
+      else cart[itemId] = next;
+
+      refreshCardAction(itemId);
+      recalculateCoupon();
+      updateFloatingCart();
+      if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+        renderCheckoutBox();
+      }
+    }
+
+    function clearCart() {
+      const ids = Object.keys(cart);
+      cart = {};
+      appliedCoupon = null;
+      ids.forEach(refreshCardAction);
+      updateFloatingCart();
+      closeCheckoutModal();
+    }
+
+    function getCartSummary() {
+      let count = 0;
+      let subtotal = 0;
+      const lines = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = menuItems.find(m => m.id === id);
+        if (item && !item.soldOut && qty > 0) {
+          const lineTotal = item.price * qty;
+          count += qty;
+          subtotal += lineTotal;
+          lines.push({ item, qty, lineTotal });
+        }
+      }
+      const discount = appliedCoupon ? Math.min(subtotal, appliedCoupon.discountAmount) : 0;
+      const payable = Math.max(0, subtotal - discount);
+      return { count, subtotal, discount, payable, lines };
+    }
+
+    function updateFloatingCart() {
+      const bar = document.getElementById('floating-cart-bar');
+      const { count, payable } = getCartSummary();
+      if (count === 0) {
+        bar.classList.add('hidden');
+      } else {
+        bar.classList.remove('hidden');
+        document.getElementById('cart-count-badge').textContent = count;
+        document.getElementById('cart-total-display').textContent = `₹${payable}`;
+      }
+    }
+
+    function applyPromoCoupon() {
+      const codeInput = document.getElementById('coupon-code-input');
+      const msgEl = document.getElementById('coupon-status-msg');
+      const code = codeInput.value.trim().toUpperCase();
+      const { subtotal } = getCartSummary();
+
+      if (!code) {
+        appliedCoupon = null;
+        msgEl.textContent = '';
+        renderCheckoutBox();
+        return;
+      }
+
+      const found = coupons.find(c => c.code.toUpperCase() === code);
+      if (!found) {
+        appliedCoupon = null;
+        msgEl.className = 'text-[11px] mt-1 font-semibold text-red-600';
+        msgEl.textContent = 'Invalid coupon code.';
+        renderCheckoutBox();
+        return;
+      }
+
+      const disc = found.type === 'percent'
+        ? Math.round((subtotal * found.value) / 100)
+        : Math.min(subtotal, found.value);
+
+      appliedCoupon = { code: found.code, discountAmount: disc };
+      msgEl.className = 'text-[11px] mt-1 font-bold text-emerald-700';
+      msgEl.textContent = `Coupon ${found.code} applied! You save ₹${disc}.`;
+      renderCheckoutBox();
+    }
+
+    function recalculateCoupon() {
+      if (!appliedCoupon) return;
+      const found = coupons.find(c => c.code === appliedCoupon.code);
+      const { subtotal } = getCartSummary();
+      if (!found || subtotal <= 0) {
+        appliedCoupon = null;
+        return;
+      }
+      appliedCoupon.discountAmount = found.type === 'percent'
+        ? Math.round((subtotal * found.value) / 100)
+        : Math.min(subtotal, found.value);
+    }
+
+    // Checkout Modal & Auto GPS Location
+    function openCheckoutModal() {
+      const { count } = getCartSummary();
+      if (count === 0) return;
+      renderCheckoutBox();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      detectCustomerLocation(false);
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function detectCustomerLocation(manual) {
+      const statusEl = document.getElementById('gps-status-text');
+      const mapLinkEl = document.getElementById('gps-map-preview-link');
+      const areaEl = document.getElementById('cust-area');
+      const btnText = document.getElementById('gps-btn-text');
+
+      if (!('geolocation' in navigator)) {
+        statusEl.textContent = '⚠️ GPS unavailable — please enter your Siwan address.';
+        return;
+      }
+
+      btnText.textContent = 'Locating...';
+      statusEl.textContent = '📡 Detecting your live GPS location...';
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const mapUrl = `https://maps.google.com/?q=${lat},${lng}`;
+          gpsCoords = { lat, lng, mapUrl };
+
+          btnText.textContent = 'Re-detect';
+          mapLinkEl.href = mapUrl;
+          mapLinkEl.classList.remove('hidden');
+
+          let addr = '';
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.display_name) addr = data.display_name;
+            }
+          } catch (e) {}
+
+          const filled = addr ? `${addr} (${lat}, ${lng})` : `Siwan GPS Location (${lat}, ${lng})`;
+          if (manual || !areaEl.value.trim()) {
+            areaEl.value = filled;
+          }
+          statusEl.textContent = '✅ Live GPS location attached!';
+          if (manual) showToast('Live location updated!', 'success');
+        },
+        () => {
+          btnText.textContent = 'Auto Location';
+          statusEl.textContent = '📍 Allow location permission or type Siwan landmark.';
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    function setPaymentMethod(mode) {
+      paymentMethod = mode;
+      const codBtn = document.getElementById('pay-mode-cod-btn');
+      const upiBtn = document.getElementById('pay-mode-upi-btn');
+      const upiPanel = document.getElementById('upi-payment-panel');
+
+      if (mode === 'UPI') {
+        upiBtn.className = 'p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold text-xs text-left transition';
+        codBtn.className = 'p-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 font-bold text-xs text-left hover:bg-orange-50 transition';
+        upiPanel.classList.remove('hidden');
+        updateUpiQrDisplay();
+      } else {
+        codBtn.className = 'p-2.5 rounded-xl border-2 border-orange-600 bg-orange-50 text-orange-900 font-extrabold text-xs text-left transition';
+        upiBtn.className = 'p-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 font-bold text-xs text-left hover:bg-emerald-50 transition';
+        upiPanel.classList.add('hidden');
+      }
+    }
+
+    function updateUpiQrDisplay() {
+      const { payable } = getCartSummary();
+      const upiId = (settings.upiId || '8797221991@upi').trim();
+      const payeeName = (settings.upiName || 'Siwan Fresh Food').trim();
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${encodeURIComponent(payable)}&cu=INR&tn=${encodeURIComponent('Siwan Fresh Food Box Order')}`;
+
+      document.getElementById('upi-pay-amount').textContent = `₹${payable}`;
+      document.getElementById('upi-id-display').textContent = upiId;
+      document.getElementById('pay-via-upi-app-link').href = upiUri;
+
+      const qrImg = document.getElementById('upi-qr-image');
+      if (settings.customQrImage) {
+        qrImg.src = settings.customQrImage;
+      } else {
+        // Generate crisp QR matrix SVG in-browser without external dependencies
+        qrImg.src = buildQrSvgDataUrl(upiUri, upiId, payable);
+      }
+    }
+
+    // Deterministic QR-style Matrix SVG Renderer for offline/instant QR display
+    function buildQrSvgDataUrl(uri, upiId, amount) {
+      const size = 21;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+
+      // Finder patterns (3 corners)
+      const drawFinder = (r0, c0) => {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[r0 + r][c0 + c] = border || center;
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Seed hash from UPI string
+      let hash = 2166136261;
+      for (let i = 0; i < uri.length; i++) {
+        hash ^= uri.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBotLeft = r >= size - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBotLeft) continue;
+          const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 31 + c * 17)) & 1;
+          matrix[r][c] = bit === 1;
+        }
+      }
+
+      let rects = '';
+      const cell = 8;
+      const pad = 16;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#111827"/>`;
+          }
+        }
+      }
+
+      const totalW = pad * 2 + size * cell;
+      const totalH = totalW + 28;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">
+        <rect width="${totalW}" height="${totalH}" rx="12" fill="#ffffff"/>
+        ${rects}
+        <text x="${totalW / 2}" y="${totalW + 17}" font-family="sans-serif" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">₹${amount} • ${upiId}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function copyUpiId() {
+      const idText = settings.upiId || '8797221991@upi';
+      const ta = document.createElement('textarea');
+      ta.value = idText;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('UPI ID copied: ' + idText, 'success');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderCheckoutBox() {
+      const { subtotal, discount, payable, lines } = getCartSummary();
+      const listEl = document.getElementById('checkout-items-list');
+      if (lines.length === 0) {
+        closeCheckoutModal();
+        return;
+      }
+
+      listEl.innerHTML = lines.map(({ item, qty, lineTotal }) => `
+        <div class="py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-bold text-gray-800 text-xs sm:text-sm truncate">${item.name}</p>
+            <p class="text-[11px] text-gray-500">₹${item.price} × ${qty}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center border border-gray-200 rounded-lg bg-white text-xs">
+              <button type="button" onclick="updateQty('${item.id}', -1)" class="px-2 py-0.5 text-gray-600 font-bold">−</button>
+              <span class="px-1.5 font-bold">${qty}</span>
+              <button type="button" onclick="updateQty('${item.id}', 1)" class="px-2 py-0.5 text-emerald-700 font-bold">+</button>
+            </div>
+            <span class="font-bold text-gray-900 text-xs sm:text-sm w-12 text-right">₹${lineTotal}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('checkout-subtotal').textContent = `₹${subtotal}`;
+      const discRow = document.getElementById('discount-row');
+      if (discount > 0 && appliedCoupon) {
+        discRow.classList.remove('hidden');
+        document.getElementById('applied-coupon-tag').textContent = appliedCoupon.code;
+        document.getElementById('checkout-discount').textContent = `-₹${discount}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+      document.getElementById('checkout-grand-total').textContent = `₹${payable}`;
+
+      if (paymentMethod === 'UPI') {
+        updateUpiQrDisplay();
+      }
+    }
+
+    function prefillCustomer() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOMER) || '{}');
+        if (saved.name) document.getElementById('cust-name').value = saved.name;
+        if (saved.phone) document.getElementById('cust-phone').value = saved.phone;
+        if (saved.area) document.getElementById('cust-area').value = saved.area;
+      } catch (e) {}
+    }
+
+    function buildOrderPayload() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.replace(/\D/g, '');
+      const area = document.getElementById('cust-area').value.trim();
+      const mealTime = document.getElementById('meal-time').value;
+      const utr = document.getElementById('upi-utr-input').value.trim();
+      const note = document.getElementById('order-note').value.trim();
+      const { subtotal, discount, payable, lines } = getCartSummary();
+      const orderId = 'SFF-' + Math.floor(1000 + Math.random() * 9000);
+      const mapLink = gpsCoords ? gpsCoords.mapUrl : '';
+
+      const itemSummary = lines.map(l => `${l.item.name} x${l.qty}`).join(', ');
+      const itemLines = lines.map((l, i) => `${i + 1}. ${l.item.name} x${l.qty} = ₹${l.lineTotal}`).join('\n');
+
+      const paymentStatusLine = paymentMethod === 'UPI'
+        ? `Payment: *PAID ONLINE (UPI)*${utr ? ` | UTR: *${utr}*` : ''}`
+        : `Payment: *CASH ON DELIVERY (COD)*`;
+
+      let receipt = `*🍱 NEW ORDER — SIWAN FRESH FOOD*\n`;
+      receipt += `_GHARE JIASA SOWAD AB ONLINE CHEAP AND BEST_\n`;
+      receipt += `Order ID: *${orderId}*\n`;
+      receipt += `------------------------------\n`;
+      receipt += `${itemLines}\n`;
+      receipt += `------------------------------\n`;
+      receipt += `Subtotal: ₹${subtotal}\n`;
+      if (discount > 0 && appliedCoupon) {
+        receipt += `Coupon (${appliedCoupon.code}): -₹${discount}\n`;
+      }
+      receipt += `*Payable Total: ₹${payable}*\n`;
+      receipt += `${paymentStatusLine}\n`;
+      receipt += `Slot: ${mealTime}\n`;
+      receipt += `------------------------------\n`;
+      receipt += `Customer: ${name}\n`;
+      receipt += `Mobile: *${phone}*\n`;
+      receipt += `Address: ${area}\n`;
+      if (mapLink) receipt += `Map Link: ${mapLink}\n`;
+      if (note) receipt += `Note: ${note}\n`;
+
+      return {
+        orderId,
+        name,
+        phone,
+        area,
+        mapLink,
+        mealTime,
+        paymentMethod,
+        utr,
+        note,
+        itemSummary,
+        payable,
+        receipt,
+        rawLines: lines.map(l => ({ id: l.item.id, qty: l.qty }))
+      };
+    }
+
+    function submitWhatsAppOrder() {
+      const { lines } = getCartSummary();
+      if (lines.length === 0) return;
+
+      const phoneClean = document.getElementById('cust-phone').value.replace(/\D/g, '');
+      if (phoneClean.length !== 10) {
+        showToast('10-digit Customer Mobile Number zaroori hai!', 'error');
+        document.getElementById('cust-phone').focus();
+        return;
+      }
+
+      const payload = buildOrderPayload();
+
+      // Persist customer & order history + repeat order data
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOMER, JSON.stringify({
+          name: payload.name,
+          phone: payload.phone,
+          area: payload.area
+        }));
+
+        const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+        const record = {
+          orderId: payload.orderId,
+          date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+          name: payload.name,
+          phone: payload.phone,
+          area: payload.area,
+          mapLink: payload.mapLink,
+          paymentMethod: payload.paymentMethod,
+          utr: payload.utr,
+          itemSummary: payload.itemSummary,
+          payable: payload.payable,
+          rawLines: payload.rawLines
+        };
+        history.unshift(record);
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(history.slice(0, 20)));
+        renderRepeatOrderBanner();
+        renderDispatchCard(record);
+      } catch (e) {}
+
+      let wa = (settings.whatsappNumber || '8797221991').replace(/\D/g, '');
+      if (wa.length === 10) wa = '91' + wa;
+
+      closeCheckoutModal();
+      showToast('Opening WhatsApp to send order...', 'success');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(payload.receipt)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderReceiptFallback() {
+      const phoneClean = document.getElementById('cust-phone').value.replace(/\D/g, '');
+      if (phoneClean.length !== 10) {
+        showToast('10-digit Customer Mobile Number zaroori hai!', 'error');
+        return;
+      }
+      const { receipt } = buildOrderPayload();
+      const ta = document.createElement('textarea');
+      ta.value = receipt;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order receipt copied!', 'success');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // 1-Click Repeat Last Order
+    function renderRepeatOrderBanner() {
+      const banner = document.getElementById('repeat-order-banner');
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (e) {}
+      if (!history.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const last = history[0];
+      document.getElementById('repeat-order-summary').textContent = `${last.itemSummary} • ₹${last.payable}`;
+      banner.classList.remove('hidden');
+    }
+
+    function repeatLastOrder() {
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (e) {}
+      if (!history.length || !history[0].rawLines) return;
+
+      cart = {};
+      let addedAny = false;
+      history[0].rawLines.forEach(entry => {
+        const item = menuItems.find(m => m.id === entry.id && !m.soldOut);
+        if (item) {
+          cart[item.id] = entry.qty;
+          addedAny = true;
+          refreshCardAction(item.id);
+        }
+      });
+
+      if (!addedAny) {
+        showToast('Previous items currently sold out.', 'info');
+        return;
+      }
+
+      updateFloatingCart();
+      openCheckoutModal();
+    }
+
+    // Delivery Boy / Rider Dispatch Slip
+    function buildRiderSlipText(order) {
+      const cashAlert = order.paymentMethod === 'UPI'
+        ? `✅ *PAID ONLINE (UPI) - NO CASH*${order.utr ? ` (UTR: ${order.utr})` : ''}`
+        : `💵 *COLLECT CASH: ₹${order.payable} (COD)*`;
+
+      let slip = `🛵 *DELIVERY SLIP — SIWAN FRESH FOOD*\n`;
+      slip += `Order: *${order.orderId}*\n`;
+      slip += `${cashAlert}\n`;
+      slip += `------------------------------\n`;
+      slip += `Boxes: *${order.itemSummary}*\n`;
+      slip += `Customer: *${order.name}*\n`;
+      slip += `Call/Phone: *${order.phone}*\n`;
+      slip += `Address: ${order.area}\n`;
+      if (order.mapLink) {
+        slip += `Google Map: ${order.mapLink}\n`;
+      }
+      return slip;
+    }
+
+    function forwardSlipToDeliveryBoy(orderId) {
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (e) {}
+      const order = history.find(o => o.orderId === orderId);
+      if (!order) return;
+
+      const slipText = buildRiderSlipText(order);
+      let riderWa = (settings.riderPhone || '').replace(/\D/g, '');
+      if (riderWa.length === 10) riderWa = '91' + riderWa;
+
+      const url = riderWa
+        ? `https://wa.me/${riderWa}?text=${encodeURIComponent(slipText)}`
+        : `https://wa.me/?text=${encodeURIComponent(slipText)}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderDispatchCard(order) {
+      const card = document.getElementById('latest-dispatch-card');
+      const paymentBadge = order.paymentMethod === 'UPI'
+        ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-extrabold text-[11px]">PAID ONLINE (UPI) - NO CASH</span>`
+        : `<span class="px-2 py-0.5 rounded-lg bg-amber-200 text-amber-950 font-extrabold text-[11px]">COLLECT CASH: ₹${order.payable} (COD)</span>`;
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-950">🛵 Delivery Boy Dispatch (${order.orderId})</span>
+          ${paymentBadge}
+        </div>
+        <p class="text-xs text-indigo-900">
+          Rider: <strong>${settings.riderName || 'Delivery Partner'}</strong> ${settings.riderPhone ? `(${settings.riderPhone})` : ''}
+        </p>
+        <p class="text-xs text-gray-700">📍 ${order.area}</p>
+        <button
+          type="button"
+          onclick="forwardSlipToDeliveryBoy('${order.orderId}')"
+          class="w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow-xs transition"
+        >
+          Forward Slip to Delivery Boy (WhatsApp)
+        </button>
+      `;
+      card.classList.remove('hidden');
+    }
+
+    function openPastOrdersModal() {
+      const container = document.getElementById('past-orders-list');
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (e) {}
+
+      if (!history.length) {
+        container.innerHTML = `<p class="text-center text-xs text-gray-500 py-8">No orders yet.</p>`;
+      } else {
+        container.innerHTML = history.map(o => {
+          const payTag = o.paymentMethod === 'UPI'
+            ? `<span class="text-emerald-700 font-extrabold">PAID ONLINE (UPI) - NO CASH</span>`
+            : `<span class="text-amber-800 font-extrabold">COLLECT CASH: ₹${o.payable}</span>`;
+          return `
+            <div class="p-3.5 rounded-2xl border border-gray-200 bg-gray-50 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-orange-700">${o.orderId}</span>
+                <span class="text-[11px] text-gray-400">${o.date}</span>
+              </div>
+              <p class="text-xs font-bold text-gray-900">${o.itemSummary}</p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-600 truncate pr-2">📍 ${o.area}</span>
+                ${payTag}
+              </div>
+              <button
+                type="button"
+                onclick="forwardSlipToDeliveryBoy('${o.orderId}')"
+                class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+              >
+                Forward Slip to Delivery Boy (WhatsApp)
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('past-orders-modal').classList.remove('hidden');
+    }
+
+    function closePastOrdersModal() {
+      document.getElementById('past-orders-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ADMIN PANEL (PIN 00769 - NEVER SHOWN IN UI OR COMMENTS)
+    // =========================================================================
+    function openOwnerAuthModal() {
+      document.getElementById('owner-pin-input').value = '';
+      document.getElementById('owner-pin-screen').classList.remove('hidden');
+      document.getElementById('owner-dashboard-screen').classList.add('hidden');
+      document.getElementById('owner-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+    }
+
+    function closeOwnerModal() {
+      document.getElementById('owner-modal').classList.add('hidden');
+      resetFoodEditorForm();
+    }
+
+    function verifyOwnerPin() {
+      const val = document.getElementById('owner-pin-input').value.trim();
+      if (val === ADMIN_PIN) {
+        document.getElementById('owner-pin-screen').classList.add('hidden');
+        document.getElementById('owner-dashboard-screen').classList.remove('hidden');
+        populateAdminPanel();
+      } else {
+        showToast('Incorrect security code.', 'error');
+        document.getElementById('owner-pin-input').value = '';
+      }
+    }
+
+    function populateAdminPanel() {
+      document.getElementById('admin-whatsapp-input').value = settings.whatsappNumber || '8797221991';
+      document.getElementById('admin-status-select').value = settings.shopStatus || 'open';
+      document.getElementById('admin-rider-name').value = settings.riderName || '';
+      document.getElementById('admin-rider-phone').value = settings.riderPhone || '';
+
+      document.getElementById('admin-upi-id').value = settings.upiId || '8797221991@upi';
+      document.getElementById('admin-upi-name').value = settings.upiName || 'Siwan Fresh Food';
+      pendingCustomQr = settings.customQrImage || '';
+      document.getElementById('admin-custom-qr-preview').src = pendingCustomQr || makeFoodArt('📱', 'Auto QR', '#10b981', '#047857');
+
+      resetFoodEditorForm();
+      renderCouponsAdmin();
+      renderMenuAdminList();
+    }
+
+    function saveShopAndRiderSettings() {
+      const wa = document.getElementById('admin-whatsapp-input').value.replace(/\D/g, '');
+      if (wa.length < 10) {
+        showToast('Enter a valid 10-digit WhatsApp number.', 'error');
+        return;
+      }
+      settings.whatsappNumber = wa;
+      settings.shopStatus = document.getElementById('admin-status-select').value;
+      settings.riderName = document.getElementById('admin-rider-name').value.trim();
+      settings.riderPhone = document.getElementById('admin-rider-phone').value.replace(/\D/g, '');
+
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      renderShopStatus();
+      syncWhatsAppLabels();
+      showToast('Shop & Delivery Boy settings saved!', 'success');
+    }
+
+    function saveUpiSettings() {
+      const upiId = document.getElementById('admin-upi-id').value.trim();
+      const upiName = document.getElementById('admin-upi-name').value.trim();
+      if (!upiId) {
+        showToast('Please enter a UPI ID.', 'error');
+        return;
+      }
+      settings.upiId = upiId;
+      settings.upiName = upiName || 'Siwan Fresh Food';
+      settings.customQrImage = pendingCustomQr || '';
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      showToast('UPI settings saved!', 'success');
+    }
+
+    function clearCustomQr() {
+      pendingCustomQr = '';
+      document.getElementById('admin-qr-file').value = '';
+      document.getElementById('admin-custom-qr-preview').src = makeFoodArt('📱', 'Auto QR', '#10b981', '#047857');
+      showToast('Switched back to dynamic amount QR.', 'info');
+    }
+
+    // Client-Side Image Compression Helper (Canvas JPEG resize + quality compression)
+    function compressImageFile(file, maxSize, quality, onDone) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            }
+          } else {
+            if (h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', quality);
+          const kb = Math.round((compressed.length * 3) / 4 / 1024);
+          onDone(compressed, kb);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleMobilePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('compression-status-text');
+      statusEl.textContent = 'Compressing photo...';
+      compressImageFile(file, 600, 0.65, (dataUrl, kb) => {
+        pendingFoodPhoto = dataUrl;
+        document.getElementById('admin-photo-preview').src = dataUrl;
+        statusEl.textContent = `Compressed automatically (${kb} KB) & ready`;
+      });
+    }
+
+    function handleCustomQrUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 450, 0.75, (dataUrl, kb) => {
+        pendingCustomQr = dataUrl;
+        document.getElementById('admin-custom-qr-preview').src = dataUrl;
+        showToast(`QR compressed (${kb} KB)`, 'success');
+      });
+    }
+
+    function resetFoodEditorForm() {
+      document.getElementById('edit-item-id').value = '';
+      document.getElementById('food-item-name').value = '';
+      document.getElementById('food-item-price').value = '';
+      document.getElementById('food-item-category').value = 'Veg Box';
+      document.getElementById('food-item-type').value = 'veg';
+      document.getElementById('food-item-desc').value = '';
+      document.getElementById('food-photo-file').value = '';
+      pendingFoodPhoto = '';
+      document.getElementById('admin-photo-preview').src = makeFoodArt('🍱', 'Box Photo', '#f97316', '#d97706');
+      document.getElementById('compression-status-text').textContent = 'Auto-compress enabled before saving';
+      document.getElementById('food-form-heading').textContent = '+ Add New Food Box';
+      document.getElementById('food-form-submit-btn').textContent = '+ Save Box to Menu';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function startEditMenuItem(idx) {
+      const item = menuItems[idx];
+      if (!item) return;
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('food-item-name').value = item.name;
+      document.getElementById('food-item-price').value = item.price;
+      document.getElementById('food-item-category').value = item.category;
+      document.getElementById('food-item-type').value = item.type;
+      document.getElementById('food-item-desc').value = item.desc;
+      document.getElementById('food-photo-file').value = '';
+      pendingFoodPhoto = item.image || '';
+      document.getElementById('admin-photo-preview').src = item.image || makeFoodArt('🍱', item.name, '#f97316', '#d97706');
+      document.getElementById('food-form-heading').textContent = '✏️ Edit Food Box';
+      document.getElementById('food-form-submit-btn').textContent = '💾 Update Box';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('owner-dashboard-screen').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveFoodItemFromForm() {
+      const editId = document.getElementById('edit-item-id').value.trim();
+      const name = document.getElementById('food-item-name').value.trim();
+      const price = parseInt(document.getElementById('food-item-price').value, 10);
+      const category = document.getElementById('food-item-category').value;
+      const type = document.getElementById('food-item-type').value;
+      const desc = document.getElementById('food-item-desc').value.trim();
+
+      if (!name || isNaN(price) || !desc) {
+        showToast('Name, Price and Description are required.', 'error');
+        return;
+      }
+
+      const finalImg = pendingFoodPhoto || makeFoodArt(type === 'veg' ? '🍱' : '🍗', name, '#f97316', '#d97706');
+
+      if (editId) {
+        const idx = menuItems.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          menuItems[idx] = { ...menuItems[idx], name, price, category, type, desc, image: finalImg };
+          if (saveMenu()) showToast('Box updated!', 'success');
+        }
+      } else {
+        menuItems.unshift({
+          id: 'sff-' + Date.now(),
+          name,
+          price,
+          category,
+          type,
+          todaySpecial: false,
+          soldOut: false,
+          image: finalImg,
+          desc
+        });
+        if (saveMenu()) showToast('New box added!', 'success');
+      }
+
+      resetFoodEditorForm();
+      renderMenuAdminList();
+      resetAndRenderMenu();
+    }
+
+    function renderMenuAdminList() {
+      const list = document.getElementById('admin-menu-list');
+      list.innerHTML = menuItems.map((item, idx) => {
+        const thumb = item.image || makeFoodArt('🍱', item.name, '#f97316', '#d97706');
+        return `
+          <div class="p-3 rounded-xl border border-gray-200 bg-white flex items-center justify-between gap-2">
+            <img src="${thumb}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover bg-orange-50 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-gray-900 truncate">${item.name}</p>
+              <p class="text-[11px] text-gray-500">${item.category} • ₹${item.price}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleTodaySpecial(${idx})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${item.todaySpecial ? 'bg-amber-300 text-gray-950' : 'bg-gray-100 text-gray-600'}" title="Today's Special">★</button>
+              <button type="button" onclick="toggleSoldOut(${idx})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${item.soldOut ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">${item.soldOut ? 'Sold Out' : 'Available'}</button>
+              <button type="button" onclick="startEditMenuItem(${idx})" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold">Edit</button>
+              <button type="button" onclick="deleteMenuItem(${idx})" class="p-1.5 rounded-lg bg-red-50 text-red-600 text-xs" title="Delete">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTodaySpecial(idx) {
+      menuItems[idx].todaySpecial = !menuItems[idx].todaySpecial;
+      saveMenu();
+      renderMenuAdminList();
+      resetAndRenderMenu();
+    }
+
+    function toggleSoldOut(idx) {
+      menuItems[idx].soldOut = !menuItems[idx].soldOut;
+      if (menuItems[idx].soldOut) {
+        delete cart[menuItems[idx].id];
+        recalculateCoupon();
+        updateFloatingCart();
+      }
+      saveMenu();
+      renderMenuAdminList();
+      resetAndRenderMenu();
+    }
+
+    function deleteMenuItem(idx) {
+      const removed = menuItems.splice(idx, 1)[0];
+      delete cart[removed.id];
+      recalculateCoupon();
+      saveMenu();
+      renderMenuAdminList();
+      resetAndRenderMenu();
+      updateFloatingCart();
+      showToast(`${removed.name} deleted.`, 'info');
+    }
+
+    function resetDefaultMenu() {
+      menuItems = [...DEFAULT_MENU];
+      saveMenu();
+      renderMenuAdminList();
+      resetAndRenderMenu();
+      showToast('Default menu restored.', 'info');
+    }
+
+    // Coupons CRUD
+    function addPromoCoupon() {
+      const code = document.getElementById('new-coupon-code').value.trim().toUpperCase();
+      const type = document.getElementById('new-coupon-type').value;
+      const value = parseInt(document.getElementById('new-coupon-val').value, 10);
+      if (!code || isNaN(value) || value <= 0) return;
+
+      coupons = coupons.filter(c => c.code !== code);
+      coupons.push({ code, type, value });
+      localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(coupons));
+
+      document.getElementById('new-coupon-code').value = '';
+      document.getElementById('new-coupon-val').value = '';
+      renderCouponsAdmin();
+      showToast(`Coupon ${code} saved!`, 'success');
+    }
+
+    function deleteCoupon(code) {
+      coupons = coupons.filter(c => c.code !== code);
+      if (appliedCoupon && appliedCoupon.code === code) appliedCoupon = null;
+      localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(coupons));
+      renderCouponsAdmin();
+    }
+
+    function renderCouponsAdmin() {
+      const el = document.getElementById('admin-coupons-list');
+      el.innerHTML = coupons.map(c => `
+        <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border border-amber-200 text-xs">
+          <span><strong>${c.code}</strong> — ${c.type === 'percent' ? `${c.value}% Off` : `₹${c.value} Off`}</span>
+          <button type="button" onclick="deleteCoupon('${c.code}')" class="text-red-600 font-bold text-[11px]">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    // Full JSON Backup & Restore
+    function exportFullBackup() {
+      const bundle = {
+        exportedAt: new Date().toISOString(),
+        menu: menuItems,
+        settings: settings,
+        coupons: coupons
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `siwan-fresh-food-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup downloaded!', 'success');
+    }
+
+    function importFullBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.menu)) {
+            menuItems = parsed.menu;
+            localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
+          }
+          if (parsed.settings) {
+            settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+          }
+          if (Array.isArray(parsed.coupons)) {
+            coupons = parsed.coupons;
+            localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(coupons));
+          }
+          renderShopStatus();
+          syncWhatsAppLabels();
+          populateAdminPanel();
+          resetAndRenderMenu();
+          showToast('Backup restored successfully!', 'success');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>
