@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Blender Pro — Ultimate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #0f1115; --panel: #161b22; --panel-2: #0d1117;
+      --border: #30363d; --accent: #f97316; --accent-glow: rgba(249,115,22,0.3);
+    }
+    html, body { height: 100%; overscroll-behavior: none; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg); color: #f3f4f6;
+      margin: 0; padding: 0; overflow: hidden; height: 100dvh;
+      display: flex; flex-direction: column; user-select: none;
+      touch-action: manipulation;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Sliders */
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; height: 22px; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: #374151; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #fff; margin-top: -6px; 
+      box-shadow: 0 0 8px var(--accent-glow); transition: transform .12s;
+    }
+    input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+    /* Canvas Background */
+    .canvas-bg {
+      background-color: #181d22;
+      background-image: linear-gradient(45deg, #20262c 25%, transparent 25%), linear-gradient(-45deg, #20262c 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #20262c 75%), linear-gradient(-45deg, transparent 75%, #20262c 75%);
+      background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    /* Floating Toolbar */
+    .floating-toolbar {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(22, 27, 34, 0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px;
+      display: flex; gap: 2px; padding: 4px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5); z-index: 40;
+      transition: opacity .2s, transform .2s;
+    }
+    .floating-toolbar.hidden-tb { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+    .tool-btn-icon {
+      padding: 7px 9px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: #c9d1d9; background: transparent; border: none; cursor: pointer; font-size: 11px; font-weight: 600;
+      transition: background .15s, color .15s, transform .1s;
+    }
+    .tool-btn-icon:hover { background: var(--border); color: white; }
+    .tool-btn-icon:active { transform: scale(0.94); }
+
+    /* Crop Handles */
+    .crop-handle {
+      position: absolute; width: 24px; height: 24px; background: white; border-radius: 50%;
+      box-shadow: 0 0 8px rgba(0,0,0,0.7); z-index: 10; pointer-events: auto;
+      border: 2px solid var(--accent); transition: transform .12s;
+    }
+    .crop-handle:active { transform: scale(1.15); }
+
+    .tab-btn { transition: color .18s, transform .1s; position: relative; }
+    .tab-btn:active { transform: scale(0.95); }
+    .tab-btn::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+      background: var(--accent); transform: translateX(-50%); transition: width .25s;
+    }
+    .tab-btn.active::after { width: 60%; }
+    .tab-btn.active svg { filter: drop-shadow(0 0 6px var(--accent-glow)); }
+
+    /* Animations */
+    .fade-in { animation: fadeIn .2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .scale-in { animation: scaleIn .22s cubic-bezier(.2,.9,.3,1.1); }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    .toast-anim { animation: toastIn .28s cubic-bezier(.2,.9,.3,1.1); }
+    @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -10px) scale(.95); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    
+    #layerPanel { transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .22s; }
+    #layerPanel.closed { transform: translateX(110%); opacity: 0; pointer-events: none; }
+    .history-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* Active Layer Glow */
+    .active-layer-glow { box-shadow: 0 0 0 2px var(--accent), 0 0 15px var(--accent-glow); }
+  </style>
+</head>
+<body>
+  <div id="appUI" class="flex flex-col h-full w-full relative">
+
+    <!-- HEADER -->
+    <header class="h-14 bg-[#161b22] border-b border-gray-800 px-3 flex items-center justify-between shrink-0 z-30">
+      <div class="flex items-center gap-1">
+        <button id="btnUndo" class="history-btn p-2 rounded-lg bg-[#21262d] hover:bg-[#30363d] transition" title="Undo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+        </button>
+        <button id="btnRedo" class="history-btn p-2 rounded-lg bg-[#21262d] hover:bg-[#30363d] transition" title="Redo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/></svg>
+        </button>
+      </div>
+      <h1 class="text-sm font-bold text-white tracking-wide">Blender Pro</h1>
+      <div class="flex items-center gap-1.5">
+        <button id="btnLayers" class="p-2 rounded-lg bg-[#21262d] hover:bg-[#30363d] transition" title="Layers">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        </button>
+        <button id="btnSave" class="px-4 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-xs font-bold text-white shadow-lg shadow-orange-900/40 transition active:scale-95">Save</button>
+      </div>
+    </header>
+
+    <!-- CANVAS AREA -->
+    <main id="canvasWrapper" class="flex-1 relative flex items-center justify-center p-2 overflow-hidden bg-[#0f1115]">
+      <div id="canvasFrame" class="relative w-full h-full max-w-[520px] max-h-[520px] aspect-square flex items-center justify-center rounded-lg overflow-hidden border border-gray-800 canvas-bg shadow-xl">
+        <canvas id="editorCanvas" class="w-full h-full block touch-none"></canvas>
+
+        <div id="layerActions" class="floating-toolbar hidden-tb">
+          <button onclick="bringToFront()" class="tool-btn-icon text-orange-400" title="Bring to Front">Front</button>
+          <button onclick="sendToBack()" class="tool-btn-icon" title="Send to Back">Back</button>
+          <button onclick="duplicateSelected()" class="tool-btn-icon text-sky-400" title="Duplicate">Copy</button>
+          <button onclick="deleteSelected()" class="tool-btn-icon text-red-400 hover:text-red-300" title="Delete">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+
+        <div id="eraserCursor" class="hidden pointer-events-none fixed rounded-full border-2 border-orange-500 bg-orange-500/20 -translate-x-1/2 -translate-y-1/2 z-50"></div>
+      </div>
+
+      <!-- LAYER PANEL -->
+      <aside id="layerPanel" class="closed absolute right-2 top-2 bottom-2 w-60 bg-[#161b22]/95 backdrop-blur-md border border-gray-700 rounded-xl flex flex-col z-40 shadow-2xl">
+        <div class="p-2.5 border-b border-gray-800 flex items-center justify-between">
+          <span class="text-xs font-semibold text-white">Layers Panel</span>
+          <button onclick="toggleLayerPanel()" class="text-gray-400 hover:text-white text-lg leading-none">✕</button>
+        </div>
+        <div id="layerList" class="flex-1 overflow-y-auto no-scrollbar p-1.5 space-y-1"></div>
+      </aside>
+
+      <div id="toast" class="absolute top-4 left-1/2 -translate-x-1/2 bg-black/90 text-white text-xs px-3.5 py-2 rounded-full opacity-0 pointer-events-none z-50 shadow-lg"></div>
+    </main>
+
+    <!-- TOOL CONTROLS -->
+    <section class="bg-[#161b22] border-t border-gray-800 px-3 py-2 shrink-0 z-20">
+      <div id="toolControls" class="max-w-3xl mx-auto flex flex-col gap-1.5 min-h-[78px] justify-center overflow-y-auto no-scrollbar"></div>
+    </section>
+
+    <!-- TAB BAR -->
+    <nav class="bg-[#0d1117] border-t border-gray-800 shrink-0 z-20 flex overflow-x-auto no-scrollbar">
+      <button onclick="setTool('move')" id="tab-move" class="tab-btn active flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-orange-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        <span class="text-[10px] font-medium">Move</span>
+      </button>
+      <button onclick="setTool('blend')" id="tab-blend" class="tab-btn flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+        <span class="text-[10px] font-medium">Blend</span>
+      </button>
+      <button onclick="setTool('adjust')" id="tab-adjust" class="tab-btn flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <span class="text-[10px] font-medium">Enhance</span>
+      </button>
+      <button onclick="setTool('filter')" id="tab-filter" class="tab-btn flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg>
+        <span class="text-[10px] font-medium">Filter</span>
+      </button>
+      <button onclick="setTool('text')" id="tab-text" class="tab-btn flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14m-4 0h8"/></svg>
+        <span class="text-[10px] font-medium">Text</span>
+      </button>
+      <button onclick="setTool('eraser')" id="tab-eraser" class="tab-btn flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <span class="text-[10px] font-medium">Eraser</span>
+      </button>
+      <button onclick="triggerUpload()" class="tab-btn flex-1 min-w-[64px] py-2.5 flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span class="text-[10px] font-medium">Add</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TEXT MODAL -->
+  <div id="textModal" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4 fade-in">
+    <div class="bg-[#161b22] w-full max-w-sm rounded-xl p-4 border border-gray-700 shadow-2xl scale-in">
+      <h3 class="text-sm font-semibold mb-3 text-white">Enter Text</h3>
+      <textarea id="textInputField" rows="3" class="w-full bg-[#0d1117] text-white border border-gray-700 rounded-lg p-3 text-sm focus:outline-none focus:border-orange-500 mb-4 resize-none" placeholder="Type your text here..."></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelText" class="px-4 py-2 rounded-lg bg-gray-700 text-xs font-semibold active:scale-95 transition">Cancel</button>
+        <button id="btnApplyText" class="px-4 py-2 rounded-lg bg-orange-600 text-xs font-semibold text-white active:scale-95 transition">Apply Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CROP UI -->
+  <div id="cropUI" class="fixed inset-0 bg-[#0f1115] z-50 flex-col hidden">
+    <header class="h-14 bg-[#161b22] border-b border-gray-800 px-4 flex items-center justify-between shrink-0">
+      <button onclick="cancelCrop()" class="text-gray-400 hover:text-white text-sm font-medium">Cancel</button>
+      <h2 class="text-sm font-semibold text-white">Crop Image</h2>
+      <button onclick="applyCrop()" class="text-orange-500 hover:text-orange-400 text-sm font-bold">Apply</button>
+    </header>
+    <main class="flex-1 relative overflow-hidden flex items-center justify-center bg-black" id="cropArea">
+      <canvas id="cropCanvas" class="absolute top-0 left-0 touch-none"></canvas>
+      <div id="cropBox" class="absolute border border-white/70" style="box-shadow: 0 0 0 9999px rgba(0,0,0,0.65);">
+        <div class="crop-handle -top-3 -left-3" data-handle="tl"></div>
+        <div class="crop-handle -top-3 -right-3" data-handle="tr"></div>
+        <div class="crop-handle -bottom-3 -left-3" data-handle="bl"></div>
+        <div class="crop-handle -bottom-3 -right-3" data-handle="br"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SAVE MODAL -->
+  <div id="saveModal" class="fixed inset-0 bg-black/90 z-[100] hidden items-center justify-center flex-col p-4 fade-in">
+    <h2 class="text-white text-sm font-semibold mb-3">Your Masterpiece</h2>
+    <div class="bg-[#161b22] p-2 rounded-xl shadow-2xl max-w-full max-h-[65vh] flex items-center justify-center overflow-hidden border border-gray-700 scale-in">
+      <img id="previewImg" src="" alt="Preview" class="max-w-full max-h-[60vh] object-contain rounded-lg" />
+    </div>
+    <p class="text-gray-400 text-[11px] text-center mt-3 max-w-xs">Agar image save na ho, toh image par long-press karein.</p>
+    <div class="flex gap-2 mt-4">
+      <button onclick="saveAs('png')" class="px-4 py-2.5 rounded-lg bg-orange-600 text-white text-xs font-bold active:scale-95 transition shadow-lg shadow-orange-900/30">Download PNG</button>
+      <button onclick="closeSaveModal()" class="px-4 py-2.5 rounded-lg bg-gray-700 text-white text-xs font-bold active:scale-95 transition">Close</button>
+    </div>
+    <a id="downloadLink" href="" download="blend.png" class="mt-3 text-[11px] text-orange-400 underline hidden">Download Direct</a>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="startCrop(event)" />
+
+  <script>
+    /* ============================================================
+       STATE & CORE
+    ============================================================ */
+    let layers = [];
+    let selectedLayerId = null; // This is the "Mukh Photo" (Active Layer)
+    let activeTool = 'move';
+    let brushSize = 40;
+    let brushHardness = 0.5;
+    let brushMode = 'erase';
+    let historyStack = [];
+    let historyIndex = -1;
+    let editingTextLayerId = null;
+    let renderPending = false;
+
+    const canvas = document.getElementById('editorCanvas');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    const eraserCursor = document.getElementById('eraserCursor');
+    const layerActions = document.getElementById('layerActions');
+    const btnUndo = document.getElementById('btnUndo');
+    const btnRedo = document.getElementById('btnRedo');
+    
+    canvas.width = 1080;
+    canvas.height = 1080;
+
+    const $ = (id) => document.getElementById(id);
+    const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+    function haptic(ms = 8) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+    function showToast(msg) {
+      const t = $('toast'); t.textContent = msg; t.classList.remove('toast-anim'); void t.offsetWidth;
+      t.classList.add('toast-anim'); t.style.opacity = '1';
+      clearTimeout(t._tid); t._tid = setTimeout(() => { t.style.opacity = '0'; }, 1800);
+    }
+    window.triggerUpload = () => $('fileInput').click();
+
+    /* ============================================================
+       RENDER ENGINE (Smooth & Fast)
+    ============================================================ */
+    function requestRender() {
+      if (renderPending) return;
+      renderPending = true;
+      requestAnimationFrame(() => {
+        renderPending = false;
+        render();
+      });
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (const layer of layers) {
+        if (layer.hidden) continue;
+        ctx.save();
+        
+        if (layer.type === 'image') {
+          ctx.globalAlpha = layer.opacity ?? 1;
+          ctx.globalCompositeOperation = layer.blendMode || 'source-over';
+          ctx.translate(canvas.width / 2 + layer.x, canvas.height / 2 + layer.y);
+          ctx.rotate(layer.rotation * Math.PI / 180);
+          ctx.scale(layer.scale * (layer.flipX || 1), layer.scale * (layer.flipY || 1));
+          
+          ctx.filter = buildFilter(layer);
+          ctx.drawImage(layer.buffer, -layer.buffer.width / 2, -layer.buffer.height / 2);
+          ctx.filter = 'none';
+          
+          // Selection Box for Active Layer (Mukh Photo)
+          if (layer.id === selectedLayerId && activeTool !== 'eraser' && activeTool !== 'text') {
+            ctx.strokeStyle = '#f97316'; 
+            ctx.lineWidth = 4 / layer.scale; 
+            ctx.setLineDash([10, 10]);
+            ctx.strokeRect(-layer.buffer.width / 2, -layer.buffer.height / 2, layer.buffer.width, layer.buffer.height);
+            ctx.setLineDash([]);
+          }
+        } else if (layer.type === 'text') {
+          ctx.globalAlpha = layer.opacity ?? 1;
+          ctx.translate(layer.x, layer.y);
+          ctx.rotate(layer.rotation * Math.PI / 180);
+          ctx.scale(layer.scale, layer.scale);
+          
+          ctx.font = `${layer.fontWeight || 'bold'} ${layer.fontSize}px ${layer.fontFamily || 'Inter, sans-serif'}`;
+          ctx.fillStyle = layer.color;
+          ctx.textAlign = layer.align || 'center';
+          ctx.textBaseline = 'middle';
+          
+          if (layer.strokeWidth > 0) {
+            ctx.strokeStyle = layer.strokeColor || '#000';
+            ctx.lineWidth = layer.strokeWidth;
+            ctx.strokeText(layer.text, 0, 0);
+          }
+          if (layer.shadow) {
+            ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
+          }
+          ctx.fillText(layer.text, 0, 0);
+          ctx.shadowColor = 'transparent';
+
+          if (layer.id === selectedLayerId && activeTool === 'text') {
+            const metrics = ctx.measureText(layer.text);
+            ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3 / layer.scale; ctx.setLineDash([8, 8]);
+            ctx.strokeRect(-metrics.width / 2 - 10, -layer.fontSize / 2 - 10, metrics.width + 20, layer.fontSize + 20);
+            ctx.setLineDash([]);
+          }
+        }
+        ctx.restore();
+      }
+      
+      const showActions = selectedLayerId && activeTool === 'move';
+      layerActions.classList.toggle('hidden-tb', !showActions);
+    }
+
+    function buildFilter(l) {
+      const parts = [];
+      if (l.brightness && l.brightness !== 100) parts.push(`brightness(${l.brightness}%)`);
+      if (l.contrast && l.contrast !== 100) parts.push(`contrast(${l.contrast}%)`);
+      if (l.saturation && l.saturation !== 100) parts.push(`saturate(${l.saturation}%)`);
+      if (l.hue) parts.push(`hue-rotate(${l.hue}deg)`);
+      if (l.blur) parts.push(`blur(${l.blur}px)`);
+      if (l.sepia) parts.push(`sepia(${l.sepia}%)`);
+      if (l.grayscale) parts.push(`grayscale(${l.grayscale}%)`);
+      return parts.join(' ') || 'none';
+    }
+
+    /* ============================================================
+       HISTORY
+    ============================================================ */
+    function snapshotLayer(l) {
+      const base = { id: l.id, type: l.type, name: l.name, x: l.x, y: l.y, scale: l.scale, rotation: l.rotation, opacity: l.opacity ?? 1, hidden: !!l.hidden };
+      if (l.type === 'image') {
+        Object.assign(base, {
+          flipX: l.flipX || 1, flipY: l.flipY || 1, blendMode: l.blendMode || 'source-over',
+          brightness: l.brightness, contrast: l.contrast, saturation: l.saturation,
+          hue: l.hue || 0, blur: l.blur || 0, sepia: l.sepia || 0, grayscale: l.grayscale || 0
+        });
+      } else {
+        Object.assign(base, {
+          text: l.text, fontSize: l.fontSize, color: l.color, fontFamily: l.fontFamily,
+          fontWeight: l.fontWeight, strokeWidth: l.strokeWidth || 0, strokeColor: l.strokeColor || '#000',
+          shadow: l.shadow, align: l.align
+        });
+      }
+      return base;
+    }
+
+    let historyTimer = null;
+    function saveHistory(immediate = false) {
+      if (!immediate) {
+        clearTimeout(historyTimer);
+        historyTimer = setTimeout(() => saveHistory(true), 300);
+        return;
+      }
+      if (historyIndex < historyStack.length - 1) historyStack = historyStack.slice(0, historyIndex + 1);
+      const snap = layers.map(snapshotLayer);
+      historyStack.push({ layers: snap, selectedId: selectedLayerId });
+      if (historyStack.length > 20) { historyStack.shift(); } else { historyIndex++; }
+      updateHistoryButtons();
+    }
+
+    function undo() { if (historyIndex > 0) { historyIndex--; restoreHistory(); } }
+    function redo() { if (historyIndex < historyStack.length - 1) { historyIndex++; restoreHistory(); } }
+    function restoreHistory() {
+      const state = historyStack[historyIndex];
+      layers = state.layers.map(saved => {
+        const existing = layers.find(l => l.id === saved.id);
+        if (existing) return Object.assign(existing, saved);
+        return saved;
+      });
+      selectedLayerId = state.selectedId;
+      requestRender(); renderControls(); renderLayerPanel(); updateHistoryButtons();
+    }
+    function updateHistoryButtons() {
+      btnUndo.disabled = historyIndex <= 0;
+      btnRedo.disabled = historyIndex >= historyStack.length - 1;
+    }
+    btnUndo.addEventListener('click', () => { haptic(); undo(); });
+    btnRedo.addEventListener('click', () => { haptic(); redo(); });
+
+    /* ============================================================
+       LAYER CLASSES
+    ============================================================ */
+    class ImageLayer {
+      constructor(img, name) {
+        this.id = uid('img'); this.type = 'image'; this.name = name;
+        this.img = img; this.x = 0; this.y = 0; this.rotation = 0;
+        this.flipX = 1; this.flipY = 1; this.opacity = 1; this.hidden = false;
+        this.blendMode = 'source-over';
+        this.brightness = 100; this.contrast = 100; this.saturation = 100;
+        this.hue = 0; this.blur = 0; this.sepia = 0; this.grayscale = 0;
+        
+        this.buffer = document.createElement('canvas');
+        this.buffer.width = img.width; this.buffer.height = img.height;
+        this.bctx = this.buffer.getContext('2d');
+        this.bctx.drawImage(img, 0, 0);
+        
+        const scaleX = canvas.width / img.width;
+        const scaleY = canvas.height / img.height;
+        this.scale = Math.min(scaleX, scaleY) * 0.9;
+      }
+    }
+
+    class TextLayer {
+      constructor(text) {
+        this.id = uid('txt'); this.type = 'text'; this.name = 'Text';
+        this.text = text; this.x = canvas.width / 2; this.y = canvas.height / 2;
+        this.fontSize = 60; this.color = '#ffffff'; this.fontFamily = 'Inter, sans-serif';
+        this.fontWeight = 'bold'; this.strokeWidth = 0; this.strokeColor = '#000000';
+        this.shadow = true; this.align = 'center';
+        this.scale = 1; this.rotation = 0; this.opacity = 1; this.hidden = false;
+      }
+    }
+
+    /* ============================================================
+       HIT TESTING (Select Mukh Photo)
+    ============================================================ */
+    function getLayerAtPoint(x, y) {
+      for (let i = layers.length - 1; i >= 0; i--) {
+        const layer = layers[i];
+        if (layer.hidden) continue;
+        if (layer.type === 'image') {
+          const dx = x - (canvas.width / 2 + layer.x);
+          const dy = y - (canvas.height / 2 + layer.y);
+          const rad = (-layer.rotation * Math.PI) / 180;
+          const rx = dx * Math.cos(rad) - dy * Math.sin(rad);
+          const ry = dx * Math.sin(rad) + dy * Math.cos(rad);
+          const lx = (rx / (layer.scale * (layer.flipX || 1))) + layer.buffer.width / 2;
+          const ly = (ry / (layer.scale * (layer.flipY || 1))) + layer.buffer.height / 2;
+          if (lx >= 0 && lx < layer.buffer.width && ly >= 0 && ly < layer.buffer.height) {
+            const p = layer.bctx.getImageData(lx, ly, 1, 1).data;
+            if (p[3] > 0) return layer; // Transparent pixels won't trigger
+          }
+        } else if (layer.type === 'text') {
+          if (Math.abs(x - layer.x) < 280 && Math.abs(y - layer.y) < 110) return layer;
+        }
+      }
+      return null;
+    }
+
+    /* ============================================================
+       TEXT MODAL
+    ============================================================ */
+    const textModal = $('textModal');
+    const textInputField = $('textInputField');
+
+    window.openTextModal = (layerId = null) => {
+      editingTextLayerId = layerId;
+      if (layerId) {
+        const layer = layers.find(l => l.id === layerId);
+        textInputField.value = layer?.text || '';
+      } else {
+        textInputField.value = '';
+      }
+      textModal.classList.remove('hidden'); textModal.classList.add('flex');
+      setTimeout(() => textInputField.focus(), 100);
+    };
+
+    $('btnCancelText').onclick = () => { textModal.classList.add('hidden'); textModal.classList.remove('flex'); };
+    $('btnApplyText').onclick = () => {
+      const val = textInputField.value.trim();
+      if (val) {
+        if (editingTextLayerId) {
+          const layer = layers.find(l => l.id === editingTextLayerId);
+          if (layer) layer.text = val;
+        } else {
+          const t = new TextLayer(val);
+          layers.push(t); selectedLayerId = t.id; // Auto-select new text
+        }
+        requestRender(); renderControls(); renderLayerPanel(); saveHistory(true);
+        haptic(15);
+      }
+      textModal.classList.add('hidden'); textModal.classList.remove('flex');
+    };
+
+    /* ============================================================
+       CROP LOGIC
+    ============================================================ */
+    let cropImage = null, cropImgX = 0, cropImgY = 0, cropImgScale = 1;
+    let cropPinch = null, cropPanStart = null;
+    const cropCanvas = $('cropCanvas');
+    const cropCtx = cropCanvas.getContext('2d');
+    const cropArea = $('cropArea');
+    const cropBoxEl = $('cropBox');
+    let cbX = 0, cbY = 0, cbW = 0, cbH = 0;
+    let activeHandle = null, handleStart = null;
+
+    window.startCrop = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      if (!file.type.startsWith('image/')) return showToast('Please select an image');
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          cropImage = img;
+          $('appUI').classList.add('hidden');
+          $('cropUI').classList.remove('hidden'); $('cropUI').classList.add('flex');
+          setTimeout(() => { setupCropArea(); resetCropImage(); drawCrop(); }, 60);
+        };
+        img.onerror = () => showToast('Failed to load image');
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file); e.target.value = '';
+    };
+
+    function setupCropArea() {
+      const rect = cropArea.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cropCanvas.width = rect.width * dpr; cropCanvas.height = rect.height * dpr;
+      cropCanvas.style.width = rect.width + 'px'; cropCanvas.style.height = rect.height + 'px';
+      cropCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      
+      cbW = rect.width * 0.82; cbH = rect.height * 0.82;
+      cbX = (rect.width - cbW) / 2; cbY = (rect.height - cbH) / 2;
+      updateCropBoxUI();
+    }
+
+    function updateCropBoxUI() {
+      cropBoxEl.style.left = cbX + 'px'; cropBoxEl.style.top = cbY + 'px';
+      cropBoxEl.style.width = cbW + 'px'; cropBoxEl.style.height = cbH + 'px';
+    }
+
+    function resetCropImage() {
+      cropImgScale = Math.max(cbW / cropImage.width, cbH / cropImage.height);
+      cropImgX = cbX + (cbW - cropImage.width * cropImgScale) / 2;
+      cropImgY = cbY + (cbH - cropImage.height * cropImgScale) / 2;
+    }
+
+    function drawCrop() {
+      const rect = cropArea.getBoundingClientRect();
+      cropCtx.clearRect(0, 0, rect.width, rect.height);
+      if (!cropImage) return;
+      cropCtx.save(); cropCtx.translate(cropImgX, cropImgY); cropCtx.scale(cropImgScale, cropImgScale);
+      cropCtx.imageSmoothingEnabled = true; cropCtx.imageSmoothingQuality = 'high';
+      cropCtx.drawImage(cropImage, 0, 0); cropCtx.restore();
+    }
+
+    // Crop Handles
+    document.querySelectorAll('.crop-handle').forEach(handle => {
+      const startDrag = (e) => {
+        e.stopPropagation(); e.preventDefault();
+        activeHandle = handle.getAttribute('data-handle');
+        const p = getClientPt(e);
+        handleStart = { x: p.x, y: p.y, cbX, cbY, cbW, cbH };
+      };
+      handle.addEventListener('mousedown', startDrag);
+      handle.addEventListener('touchstart', startDrag, { passive: false });
+    });
+
+    function getClientPt(e) { const t = e.touches ? e.touches[0] : e; return { x: t.clientX, y: t.clientY }; }
+
+    function moveHandle(cx, cy) {
+      if (!activeHandle || !handleStart) return;
+      const rect = cropArea.getBoundingClientRect();
+      const dx = cx - handleStart.x; const dy = cy - handleStart.y;
+      const min = 60;
+      let { cbX: bx, cbY: by, cbW: bw, cbH: bh } = handleStart;
+
+      if (activeHandle === 'tl') { bx = Math.min(handleStart.cbX + dx, handleStart.cbX + handleStart.cbW - min); by = Math.min(handleStart.cbY + dy, handleStart.cbY + handleStart.cbH - min); bw = handleStart.cbX + handleStart.cbW - bx; bh = handleStart.cbY + handleStart.cbH - by; }
+      else if (activeHandle === 'tr') { by = Math.min(handleStart.cbY + dy, handleStart.cbY + handleStart.cbH - min); bw = Math.max(min, handleStart.cbW + dx); bh = handleStart.cbY + handleStart.cbH - by; }
+      else if (activeHandle === 'bl') { bx = Math.min(handleStart.cbX + dx, handleStart.cbX + handleStart.cbW - min); bw = handleStart.cbX + handleStart.cbW - bx; bh = Math.max(min, handleStart.cbH + dy); }
+      else if (activeHandle === 'br') { bw = Math.max(min, handleStart.cbW + dx); bh = Math.max(min, handleStart.cbH + dy); }
+
+      cbX = Math.max(0, Math.min(bx, rect.width - min)); cbY = Math.max(0, Math.min(by, rect.height - min));
+      cbW = Math.min(bw, rect.width - cbX); cbH = Math.min(bh, rect.height - cbY);
+      updateCropBoxUI(); drawCrop();
+    }
+
+    window.addEventListener('mousemove', (e) => moveHandle(e.clientX, e.clientY));
+    window.addEventListener('touchmove', (e) => { if (activeHandle) { e.preventDefault(); moveHandle(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+    window.addEventListener('mouseup', () => { activeHandle = null; handleStart = null; });
+    window.addEventListener('touchend', () => { activeHandle = null; handleStart = null; });
+
+    // Pan & Pinch
+    cropCanvas.addEventListener('mousedown', (e) => { if (!activeHandle) cropPanStart = { x: e.clientX, y: e.clientY, ix: cropImgX, iy: cropImgY }; });
+    window.addEventListener('mousemove', (e) => { if (cropPanStart) { cropImgX = cropPanStart.ix + (e.clientX - cropPanStart.x); cropImgY = cropPanStart.iy + (e.clientY - cropPanStart.y); drawCrop(); } });
+    window.addEventListener('mouseup', () => { cropPanStart = null; });
+
+    cropCanvas.addEventListener('touchstart', (e) => {
+      if (activeHandle) return;
+      if (e.touches.length === 1) cropPanStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, ix: cropImgX, iy: cropImgY };
+      else if (e.touches.length === 2) {
+        cropPanStart = null;
+        cropPinch = { dist: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), scale: cropImgScale, cx: (e.touches[0].clientX + e.touches[1].clientX) / 2, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2, ix: cropImgX, iy: cropImgY };
+      }
+    }, { passive: false });
+
+    cropCanvas.addEventListener('touchmove', (e) => {
+      if (activeHandle) return; e.preventDefault();
+      if (e.touches.length === 1 && cropPanStart) { cropImgX = cropPanStart.ix + (e.touches[0].clientX - cropPanStart.x); cropImgY = cropPanStart.iy + (e.touches[0].clientY - cropPanStart.y); drawCrop(); }
+      else if (e.touches.length === 2 && cropPinch) {
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const rect = cropArea.getBoundingClientRect();
+        const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+        const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+        const newScale = Math.min(20, Math.max(0.05, cropPinch.scale * (dist / cropPinch.dist)));
+        cropImgX = cx - (cx - cropPinch.ix) * (newScale / cropPinch.scale);
+        cropImgY = cy - (cy - cropPinch.iy) * (newScale / cropPinch.scale);
+        cropImgScale = newScale; drawCrop();
+      }
+    }, { passive: false });
+    cropCanvas.addEventListener('touchend', () => { cropPanStart = null; cropPinch = null; });
+
+    window.cancelCrop = () => { $('appUI').classList.remove('hidden'); $('cropUI').classList.add('hidden'); $('cropUI').classList.remove('flex'); cropImage = null; };
+    window.applyCrop = () => {
+      if (!cropImage) return;
+      const final = document.createElement('canvas');
+      final.width = Math.max(1, Math.round(cbW)); final.height = Math.max(1, Math.round(cbH));
+      const fctx = final.getContext('2d');
+      fctx.imageSmoothingQuality = 'high';
+      fctx.drawImage(cropImage, (cbX - cropImgX) / cropImgScale, (cbY - cropImgY) / cropImgScale, cbW / cropImgScale, cbH / cropImgScale, 0, 0, final.width, final.height);
+      const layer = new ImageLayer(final, `Photo ${layers.length + 1}`);
+      layers.push(layer); selectedLayerId = layer.id; // Auto-select the new photo
+      cancelCrop(); requestRender(); renderControls(); renderLayerPanel(); saveHistory(true);
+      showToast('Photo Added as Active Layer'); haptic(15);
+    };
+
+    /* ============================================================
+       UI CONTROLS
+    ============================================================ */
+    const blendModes = [
+      { label: 'Normal', value: 'source-over' }, { label: 'Screen', value: 'screen' },
+      { label: 'Multiply', value: 'multiply' }, { label: 'Overlay', value: 'overlay' },
+      { label: 'Lighten', value: 'lighten' }, { label: 'Darken', value: 'darken' },
+      { label: 'Soft Light', value: 'soft-light' }, { label: 'Hard Light', value: 'hard-light' },
+      { label: 'Color Dodge', value: 'color-dodge' }, { label: 'Difference', value: 'difference' }
+    ];
+
+    const filterPresets = [
+      { name: 'None', apply: () => ({ brightness: 100, contrast: 100, saturation: 100, hue: 0, blur: 0, sepia: 0, grayscale: 0 }) },
+      { name: 'B&W', apply: () => ({ brightness: 100, contrast: 110, saturation: 0, grayscale: 100, sepia: 0 }) },
+      { name: 'Vintage', apply: () => ({ brightness: 95, contrast: 90, saturation: 80, sepia: 55 }) },
+      { name: 'Warm', apply: () => ({ brightness: 105, contrast: 105, saturation: 120, hue: -10 }) },
+      { name: 'Cool', apply: () => ({ brightness: 100, contrast: 100, saturation: 110, hue: 20 }) },
+      { name: 'Vivid', apply: () => ({ brightness: 105, contrast: 120, saturation: 160 }) },
+      { name: 'Fade', apply: () => ({ brightness: 110, contrast: 80, saturation: 70 }) },
+      { name: 'Noir', apply: () => ({ brightness: 95, contrast: 130, saturation: 0, grayscale: 100 }) }
+    ];
+
+    function renderControls() {
+      const el = $('toolControls');
+      const a = layers.find(l => l.id === selectedLayerId);
+      
+      if (layers.length === 0) { 
+        el.innerHTML = `<div class="text-center py-2"><p class="text-xs text-gray-500 mb-2">Add a photo to start blending</p><button onclick="triggerUpload()" class="px-4 py-2 bg-orange-600 rounded-lg text-xs font-semibold">+ Add Photo</button></div>`; 
+        return; 
+      }
+
+      let html = '';
+
+      if (activeTool === 'eraser') {
+        html = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex gap-1.5">
+              <button onclick="setBrushMode('erase')" class="px-3 py-1 rounded ${brushMode === 'erase' ? 'bg-red-600 text-white' : 'bg-gray-800 text-gray-300'} text-[11px] font-medium transition">Erase</button>
+              <button onclick="setBrushMode('restore')" class="px-3 py-1 rounded ${brushMode === 'restore' ? 'bg-emerald-600 text-white' : 'bg-gray-800 text-gray-300'} text-[11px] font-medium transition">Restore</button>
+            </div>
+            ${a && a.type === 'image' ? `<button onclick="resetEraser()" class="px-3 py-1 bg-gray-700 rounded text-white text-[11px] active:scale-95 transition">Reset Photo</button>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-gray-400 w-10 text-xs">Size</span>
+            <input type="range" min="10" max="200" value="${brushSize}" oninput="brushSize=parseInt(this.value); updateEraserCursorSize();" class="flex-1" />
+            <span class="text-gray-400 w-10 text-xs">Soft</span>
+            <input type="range" min="0" max="0.9" step="0.05" value="${brushHardness}" oninput="brushHardness=parseFloat(this.value);" class="w-20" />
+          </div>`;
+      } else if (activeTool === 'blend') {
+        if (!a) html = `<p class="text-center text-xs text-gray-500 py-2">Tap a photo to select it first.</p>`;
+        else {
+          const btns = a.type === 'image' ? `<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">` + blendModes.map(m => `<button onclick="setBlendMode('${m.value}')" class="px-2.5 py-1 rounded text-[11px] shrink-0 ${(a.blendMode || 'source-over') === m.value ? 'bg-orange-600 text-white font-semibold shadow-lg shadow-orange-900/30' : 'bg-gray-800 text-gray-300'}">${m.label}</button>`).join('') + `</div>` : '';
+          html = `${btns}
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-400 w-16">Opacity</span>
+              <input type="range" min="0" max="1" step="0.01" value="${a.opacity ?? 1}" oninput="updateProp('opacity', parseFloat(this.value))" class="flex-1" />
+              <span class="text-xs text-gray-300 w-10 text-right">${Math.round((a.opacity ?? 1) * 100)}%</span>
+            </div>`;
+        }
+      } else if (activeTool === 'adjust') {
+        if (!a || a.type !== 'image') html = `<p class="text-center text-xs text-gray-500 py-2">Tap a photo to apply enhance.</p>`;
+        else {
+          html = `
+            <div class="flex items-center gap-2"><span class="text-xs text-gray-400 w-16">Light</span><input type="range" min="20" max="200" value="${a.brightness}" oninput="updateProp('brightness', +this.value)" class="flex-1" /></div>
+            <div class="flex items-center gap-2"><span class="text-xs text-gray-400 w-16">Contrast</span><input type="range" min="20" max="200" value="${a.contrast}" oninput="updateProp('contrast', +this.value)" class="flex-1" /></div>
+            <div class="flex items-center gap-2"><span class="text-xs text-gray-400 w-16">Color</span><input type="range" min="0" max="200" value="${a.saturation}" oninput="updateProp('saturation', +this.value)" class="flex-1" /></div>
+            <div class="flex items-center gap-2"><span class="text-xs text-gray-400 w-16">Hue</span><input type="range" min="-180" max="180" value="${a.hue || 0}" oninput="updateProp('hue', +this.value)" class="flex-1" /></div>`;
+        }
+      } else if (activeTool === 'filter') {
+        if (!a || a.type !== 'image') html = `<p class="text-center text-xs text-gray-500 py-2">Tap a photo to apply filters.</p>`;
+        else {
+          html = `<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">` +
+            filterPresets.map(f => `<button onclick="applyFilterPreset('${f.name}')" class="px-3 py-1.5 rounded text-[11px] shrink-0 bg-gray-800 text-gray-200 hover:bg-gray-700 transition active:scale-95">${f.name}</button>`).join('') + `</div>`;
+        }
+      } else if (activeTool === 'text') {
+        if (!a || a.type !== 'text') html = `<button onclick="openTextModal()" class="px-4 py-2 bg-orange-600 rounded-lg text-xs font-semibold w-full active:scale-95 transition">+ Add New Text</button>`;
+        else {
+          html = `
+            <div class="flex items-center gap-2">
+              <button onclick="openTextModal('${a.id}')" class="flex-1 bg-[#232b32] border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-left text-gray-300 truncate">Edit: "${a.text}"</button>
+              <input type="color" value="${a.color}" oninput="updateProp('color', this.value)" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-400 w-10">Size</span>
+              <input type="range" min="16" max="220" value="${a.fontSize}" oninput="updateProp('fontSize', +this.value)" class="flex-1" />
+              <select onchange="updateProp('fontWeight', this.value)" class="bg-[#0d1117] text-xs text-white rounded px-2 py-1 border border-gray-700">
+                <option value="normal" ${a.fontWeight === 'normal' ? 'selected' : ''}>Reg</option>
+                <option value="bold" ${a.fontWeight === 'bold' ? 'selected' : ''}>Bold</option>
+              </select>
+            </div>`;
+        }
+      } else { // MOVE
+        if (a) {
+          let rot = Math.round(a.rotation || 0); if (rot < 0) rot += 360;
+          const quick = a.type === 'image' ? `<div class="flex gap-1.5">
+                 <button onclick="flipLayer('x')" class="px-2 py-0.5 bg-gray-800 hover:bg-gray-700 rounded text-[11px] transition active:scale-95">Flip H</button>
+                 <button onclick="flipLayer('y')" class="px-2 py-0.5 bg-gray-800 hover:bg-gray-700 rounded text-[11px] transition active:scale-95">Flip V</button>
+                 <button onclick="rotate90()" class="px-2 py-0.5 bg-gray-800 hover:bg-gray-700 rounded text-[11px] transition active:scale-95">+90°</button>
+                 <button onclick="resetTransform()" class="px-2 py-0.5 bg-gray-800 hover:bg-gray-700 rounded text-[11px] transition active:scale-95">Reset</button>
+               </div>` : '';
+          html = `
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-orange-400 font-semibold truncate flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span> Active: ${a.name}</span>
+              ${quick}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-400 w-10">Zoom</span>
+              <input type="range" min="0.1" max="5" step="0.01" value="${a.scale}" oninput="updateProp('scale', +this.value)" class="flex-1" />
+              <span class="text-xs text-gray-400 w-10">Rot</span>
+              <input type="range" min="0" max="360" step="1" value="${rot}" oninput="updateProp('rotation', +this.value)" class="w-20" />
+            </div>`;
+        } else {
+          html = `<div class="flex items-center justify-between text-xs"><span class="text-orange-400 font-medium">Tap any photo to select & edit</span><span class="text-gray-400">None selected</span></div>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    // --- Global Actions ---
+    window.setBrushMode = (m) => { brushMode = m; renderControls(); };
+    window.setBlendMode = (m) => { const l = layers.find(x => x.id === selectedLayerId); if (l && l.type === 'image') { l.blendMode = m; requestRender(); renderControls(); saveHistory(); } };
+    window.flipLayer = (axis) => { const l = layers.find(x => x.id === selectedLayerId); if (l && l.type === 'image') { if (axis === 'x') l.flipX = (l.flipX || 1) * -1; if (axis === 'y') l.flipY = (l.flipY || 1) * -1; requestRender(); saveHistory(); } };
+    window.rotate90 = () => { const l = layers.find(x => x.id === selectedLayerId); if (l) { l.rotation = ((l.rotation || 0) + 90) % 360; requestRender(); renderControls(); saveHistory(); } };
+    window.resetTransform = () => { const l = layers.find(x => x.id === selectedLayerId); if (l) { l.x = 0; l.y = 0; l.rotation = 0; l.scale = 1; l.flipX = 1; l.flipY = 1; requestRender(); renderControls(); saveHistory(); } };
+    window.updateProp = (p, v) => { const l = layers.find(x => x.id === selectedLayerId); if (l) { l[p] = v; requestRender(); saveHistory(); } };
+    window.updateEraserCursorSize = () => { if (activeTool === 'eraser') { const rect = canvas.getBoundingClientRect(); const scale = rect.width / canvas.width; eraserCursor.style.width = `${brushSize * 2 * scale}px`; eraserCursor.style.height = `${brushSize * 2 * scale}px`; } };
+    window.applyFilterPreset = (name) => { const l = layers.find(x => x.id === selectedLayerId); if (!l || l.type !== 'image') return; const p = filterPresets.find(f => f.name === name); if (!p) return; const vals = p.apply(); for (const k in vals) l[k] = vals[k]; requestRender(); renderControls(); saveHistory(true); showToast(`Filter: ${name}`); };
+    window.setTool = (tool) => {
+      activeTool = tool; eraserCursor.classList.add('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('text-orange-500', 'active'); btn.classList.add('text-gray-400'); });
+      const tab = $(`tab-${tool}`); if (tab) { tab.classList.remove('text-gray-400'); tab.classList.add('text-orange-500', 'active'); }
+      requestRender(); renderControls();
+    };
+
+    // --- Layer Panel ---
+    window.toggleLayerPanel = () => { const p = $('layerPanel'); p.classList.toggle('closed'); if (!p.classList.contains('closed')) renderLayerPanel(); };
+    $('btnLayers').addEventListener('click', () => { haptic(); toggleLayerPanel(); });
+
+    function renderLayerPanel() {
+      const list = $('layerList');
+      if (!layers.length) { list.innerHTML = `<p class="text-[11px] text-gray-500 text-center py-4">No layers yet</p>`; return; }
+      
+      list.innerHTML = layers.slice().reverse().map(l => {
+        const active = l.id === selectedLayerId;
+        const thumb = l.type === 'image' ? `<div class="w-8 h-8 rounded bg-gray-700 flex items-center justify-center text-[9px] text-gray-300 shrink-0">IMG</div>` : `<div class="w-8 h-8 rounded bg-gray-700 flex items-center justify-center text-[10px] text-gray-300 shrink-0 font-bold">T</div>`;
+        return `
+          <div onclick="selectLayer('${l.id}')" class="flex items-center gap-2 p-1.5 rounded-lg cursor-pointer transition-all ${active ? 'bg-orange-600/20 border border-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.2)]' : 'hover:bg-gray-800 border border-transparent'}">
+            ${thumb}
+            <div class="flex-1 min-w-0">
+              <div class="text-[11px] truncate ${l.hidden ? 'text-gray-500 line-through' : 'text-white'} font-medium">${l.name || 'Layer'}</div>
+              <div class="text-[9px] text-gray-400">${l.type === 'image' ? 'Image Layer' : 'Text Layer'}</div>
+            </div>
+            <button onclick="event.stopPropagation(); toggleLayerVisibility('${l.id}')" class="p-1 text-gray-400 hover:text-white transition" title="Toggle visibility">
+              ${l.hidden ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>` : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`}
+            </button>
+          </div>`;
+      }).join('');
+    }
+    window.selectLayer = (id) => { selectedLayerId = id; requestRender(); renderControls(); renderLayerPanel(); haptic(6); };
+    window.toggleLayerVisibility = (id) => { const l = layers.find(x => x.id === id); if (l) { l.hidden = !l.hidden; requestRender(); renderLayerPanel(); saveHistory(); } };
+
+    window.bringToFront = () => { const i = layers.findIndex(l => l.id === selectedLayerId); if (i > -1 && i < layers.length - 1) { const [l] = layers.splice(i, 1); layers.push(l); requestRender(); renderLayerPanel(); saveHistory(true); showToast('Moved to Front'); } };
+    window.sendToBack = () => { const i = layers.findIndex(l => l.id === selectedLayerId); if (i > 0) { const [l] = layers.splice(i, 1); layers.unshift(l); requestRender(); renderLayerPanel(); saveHistory(true); showToast('Moved to Back'); } };
+    window.duplicateSelected = () => {
+      const l = layers.find(x => x.id === selectedLayerId); if (!l) return;
+      if (l.type === 'image') {
+        const c = new ImageLayer(l.buffer, `${l.name} Copy`);
+        Object.assign(c, { x: l.x + 25, y: l.y + 25, scale: l.scale, rotation: l.rotation, flipX: l.flipX, flipY: l.flipY, opacity: l.opacity, blendMode: l.blendMode, brightness: l.brightness, contrast: l.contrast, saturation: l.saturation, hue: l.hue, blur: l.blur, sepia: l.sepia, grayscale: l.grayscale });
+        layers.push(c); selectedLayerId = c.id;
+      } else {
+        const c = new TextLayer(l.text);
+        Object.assign(c, { x: l.x + 25, y: l.y + 25, fontSize: l.fontSize, color: l.color, scale: l.scale, rotation: l.rotation, opacity: l.opacity });
+        layers.push(c); selectedLayerId = c.id;
+      }
+      requestRender(); renderControls(); renderLayerPanel(); saveHistory(true); showToast('Layer Duplicated');
+    };
+    window.deleteSelected = () => { if (!selectedLayerId) return; layers = layers.filter(l => l.id !== selectedLayerId); selectedLayerId = layers.length ? layers[layers.length - 1].id : null; requestRender(); renderControls(); renderLayerPanel(); saveHistory(true); showToast('Layer Deleted'); };
+    window.resetEraser = () => { const l = layers.find(x => x.id === selectedLayerId); if (l && l.type === 'image') { l.bctx.clearRect(0, 0, l.buffer.width, l.buffer.height); l.bctx.drawImage(l.img, 0, 0); requestRender(); saveHistory(true); showToast('Photo Restored'); } };
+
+    /* ============================================================
+       ADVANCED GESTURES (Smooth Drag & Tap-to-Select)
+    ============================================================ */
+    function setupInteractions() {
+      let isDragging = false, isErasing = false;
+      let startX = 0, startY = 0, pinch = null, dragRecorded = false, lastPaintPt = null;
+
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const t = e.touches && e.touches.length ? e.touches[0] : e;
+        return { x: (t.clientX - rect.left) * (canvas.width / rect.width), y: (t.clientY - rect.top) * (canvas.height / rect.height), cx: t.clientX, cy: t.clientY };
+      }
+
+      function paintAtPoint(pt, prevPt) {
+        const l = layers.find(x => x.id === selectedLayerId);
+        if (!l || l.type !== 'image' || l.hidden) return;
+        
+        const brushR = brushSize / l.scale;
+        const inner = Math.max(0.05, 1 - brushHardness);
+        const points = [];
+
+        // Interpolate points for smooth stroke
+        if (prevPt) {
+          const dx = pt.x - prevPt.x, dy = pt.y - prevPt.y;
+          const dist = Math.hypot(dx, dy);
+          const steps = Math.max(1, Math.ceil(dist / (brushR * 0.4))); 
+          for (let i = 1; i <= steps; i++) points.push({ x: prevPt.x + dx * (i / steps), y: prevPt.y + dy * (i / steps) });
+        } else {
+          points.push({ x: pt.x, y: pt.y });
+        }
+
+        for (const p of points) {
+          const dx = p.x - (canvas.width / 2 + l.x);
+          const dy = p.y - (canvas.height / 2 + l.y);
+          const rad = (-l.rotation * Math.PI) / 180;
+          const rx = dx * Math.cos(rad) - dy * Math.sin(rad);
+          const ry = dx * Math.sin(rad) + dy * Math.cos(rad);
+          const lx = (rx / (l.scale * (l.flipX || 1))) + l.buffer.width / 2;
+          const ly = (ry / (l.scale * (l.flipY || 1))) + l.buffer.height / 2;
+
+          l.bctx.save();
+          if (brushMode === 'erase') {
+            l.bctx.globalCompositeOperation = 'destination-out';
+            const grad = l.bctx.createRadialGradient(lx, ly, brushR * inner, lx, ly, brushR);
+            grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+            l.bctx.fillStyle = grad; l.bctx.beginPath(); l.bctx.arc(lx, ly, brushR, 0, Math.PI * 2); l.bctx.fill();
+          } else {
+            l.bctx.globalCompositeOperation = 'source-over';
+            l.bctx.beginPath(); l.bctx.arc(lx, ly, brushR, 0, Math.PI * 2); l.bctx.clip();
+            l.bctx.drawImage(l.img, 0, 0); // Restore from original
+          }
+          l.bctx.restore();
+        }
+        requestRender();
+        lastPaintPt = pt;
+      }
+
+      function updateCursor(cx, cy, visible) {
+        if (activeTool !== 'eraser' || !visible) { eraserCursor.classList.add('hidden'); return; }
+        const rect = canvas.getBoundingClientRect();
+        const scale = rect.width / canvas.width;
+        eraserCursor.style.width = `${brushSize * 2 * scale}px`; eraserCursor.style.height = `${brushSize * 2 * scale}px`;
+        eraserCursor.style.left = `${cx}px`; eraserCursor.style.top = `${cy}px`; eraserCursor.classList.remove('hidden');
+      }
+
+      const handleStart = (e) => {
+        if (layers.length === 0) return;
+        const pt = getPoint(e); dragRecorded = false;
+
+        if (activeTool === 'eraser') {
+          const l = layers.find(x => x.id === selectedLayerId);
+          if (!l || l.type !== 'image') { showToast('Select a photo first'); return; }
+          isErasing = true; lastPaintPt = null; paintAtPoint(pt, null); updateCursor(pt.cx, pt.cy, true);
+        } else {
+          if (e.touches && e.touches.length === 2) {
+            isDragging = false;
+            const l = layers.find(x => x.id === selectedLayerId);
+            pinch = {
+              dist: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY),
+              scale: l?.scale || 1, rot: l?.rotation || 0,
+              angle: Math.atan2(e.touches[1].clientY - e.touches[0].clientY, e.touches[1].clientX - e.touches[0].clientX)
+            };
+            return;
+          }
+
+          const tapped = getLayerAtPoint(pt.x, pt.y);
+          if (tapped) {
+            // ✨ THIS IS THE MAGIC: Select and Bring to Front
+            selectedLayerId = tapped.id; 
+            
+            // Bring selected photo to top of array (so it renders on top)
+            const idx = layers.findIndex(l => l.id === tapped.id);
+            if (idx !== layers.length - 1) {
+              const [l] = layers.splice(idx, 1);
+              layers.push(l);
+            }
+
+            isDragging = true;
+            startX = pt.cx; startY = pt.cy;
+            requestRender(); renderControls(); renderLayerPanel();
+            haptic(6);
+          } else { 
+            selectedLayerId = null; 
+            requestRender(); renderControls(); renderLayerPanel(); 
+          }
+        }
+      };
+
+      const handleMove = (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (layers.length === 0) return;
+
+        // Pinch to Zoom & Rotate
+        if (e.touches && e.touches.length === 2 && activeTool === 'move' && pinch) {
+          e.preventDefault();
+          const l = layers.find(x => x.id === selectedLayerId); if (!l) return;
+          const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          const angle = Math.atan2(e.touches[1].clientY - e.touches[0].clientY, e.touches[1].clientX - e.touches[0].clientX);
+          l.scale = Math.min(6, Math.max(0.1, pinch.scale * (dist / pinch.dist)));
+          if (l.type === 'image') l.rotation = pinch.rot + (angle - pinch.angle) * 180 / Math.PI;
+          requestRender(); return;
+        }
+
+        const pt = getPoint(e);
+        if (isErasing) {
+          e.preventDefault(); paintAtPoint(pt, lastPaintPt); updateCursor(pt.cx, pt.cy, true);
+        } else if (isDragging && selectedLayerId) {
+          e.preventDefault();
+          if (!dragRecorded) { saveHistory(true); dragRecorded = true; }
+          const l = layers.find(x => x.id === selectedLayerId);
+          if (l) {
+            const rect = canvas.getBoundingClientRect();
+            l.x += (pt.cx - startX) * (canvas.width / rect.width);
+            l.y += (pt.cy - startY) * (canvas.height / rect.height);
+            startX = pt.cx; startY = pt.cy; requestRender();
+          }
+        } else if (activeTool === 'eraser') { updateCursor(pt.cx, pt.cy, e.target === canvas); }
+      };
+
+      const handleEnd = () => {
+        if (isErasing) { saveHistory(true); isErasing = false; }
+        isDragging = false; pinch = null; dragRecorded = false; lastPaintPt = null;
+      };
+
+      canvas.addEventListener('mousedown', handleStart); window.addEventListener('mousemove', handleMove); window.addEventListener('mouseup', handleEnd);
+      canvas.addEventListener('touchstart', handleStart, { passive: false }); window.addEventListener('touchmove', handleMove, { passive: false }); window.addEventListener('touchend', handleEnd);
+    }
+
+    /* ============================================================
+       SAVE & EXPORT
+    ============================================================ */
+    const saveModal = $('saveModal');
+    const previewImg = $('previewImg');
+    const downloadLink = $('downloadLink');
+
+    $('btnSave').addEventListener('click', () => {
+      if (layers.length === 0) return showToast('Add something first!');
+      const temp = selectedLayerId; selectedLayerId = null; render();
+      const dataURL = canvas.toDataURL('image/png');
+      previewImg.src = dataURL; downloadLink.href = dataURL; downloadLink.download = `Blender_${Date.now()}.png`;
+      saveModal.classList.remove('hidden'); saveModal.classList.add('flex');
+      selectedLayerId = temp; requestRender();
+    });
+
+    window.saveAs = (fmt) => {
+      const temp = selectedLayerId; selectedLayerId = null; render();
+      const dataURL = canvas.toDataURL(fmt === 'jpeg' ? 'image/jpeg' : 'image/png', 0.95);
+      downloadLink.href = dataURL; downloadLink.download = `Blender_${Date.now()}.${fmt === 'jpeg' ? 'jpg' : 'png'}`;
+      downloadLink.classList.remove('hidden'); selectedLayerId = temp; requestRender();
+      downloadLink.click(); showToast(`Downloaded as ${fmt.toUpperCase()}`);
+    };
+
+    window.closeSaveModal = () => { saveModal.classList.add('hidden'); saveModal.classList.remove('flex'); };
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+    window.onload = () => { 
+      render(); 
+      renderControls(); 
+      setupInteractions(); 
+      saveHistory(true); 
+    };
+  </script>
+</body>
+</html>
