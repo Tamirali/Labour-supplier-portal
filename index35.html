@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Prompt Motion Studio — Smooth 300% Pan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0e14;
+      color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    .spinner {
+      border: 3px solid #2e374d;
+      border-top-color: #f97316;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .progress-container {
+      width: 100%; height: 6px; background: #1c2230; border-radius: 999px; overflow: hidden; display: none; margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%; background: #f97316; width: 0%; transition: width 0.1s linear;
+    }
+    #photoStrip::-webkit-scrollbar { height: 6px; }
+    #photoStrip::-webkit-scrollbar-thumb { background: #2e374d; border-radius: 999px; }
+    #canvasWrapper {
+      aspect-ratio: 9/16;
+      transition: aspect-ratio 0.3s ease;
+    }
+    .effect-radio { display: none; }
+    .effect-label {
+      padding: 10px 8px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: #1c2230; color: #d1d5db; border: 1px solid #2e374d;
+      cursor: pointer; transition: all 0.15s; text-align: center; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .effect-radio:checked + .effect-label {
+      background: #f97316; color: #fff; border-color: #f97316;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-3 sm:p-5">
+
+  <div class="w-full max-w-2xl flex flex-col gap-4">
+    <!-- Header -->
+    <header class="bg-[#131822] border border-gray-800 rounded-2xl p-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <span>Prompt Studio</span>
+          <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">Smooth</span>
+        </h1>
+        <p class="text-xs text-gray-400 mt-0.5">300% Zoom + 50% Blur + Smooth Pan</p>
+      </div>
+      <button id="btnReset" class="px-3 py-1.5 rounded-xl bg-[#1e2536] hover:bg-[#2a334a] text-xs font-semibold text-gray-300">Reset</button>
+    </header>
+
+    <!-- Settings Bar -->
+    <div class="flex gap-2 flex-wrap justify-center bg-[#131822] border border-gray-800 rounded-2xl p-2">
+      <div class="flex gap-1 bg-[#0d1118] rounded-xl p-1">
+        <button class="ratio-btn px-3 py-1.5 rounded-lg text-[10px] font-bold bg-orange-500 text-white" data-ratio="9:16">9:16</button>
+        <button class="ratio-btn px-3 py-1.5 rounded-lg text-[10px] font-bold text-gray-400" data-ratio="1:1">1:1</button>
+        <button class="ratio-btn px-3 py-1.5 rounded-lg text-[10px] font-bold text-gray-400" data-ratio="16:9">16:9</button>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <section class="bg-[#131822] border border-gray-800 rounded-2xl p-3 flex flex-col items-center gap-3 relative">
+      <div class="w-full max-w-[300px] bg-black rounded-xl overflow-hidden border border-gray-800 relative flex items-center justify-center transition-all duration-300" id="canvasWrapper">
+        <canvas id="stageCanvas" width="1080" height="1920" class="w-full h-full object-contain"></canvas>
+        <div id="emptyHint" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+          <p class="text-xs text-gray-400">Background aur Front Photo chunein</p>
+        </div>
+      </div>
+      
+      <div class="w-full max-w-[300px] progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div id="styleBadge" class="w-full bg-[#0d1118] border border-gray-800/90 rounded-xl px-3 py-2 text-[11px] text-gray-300 flex flex-wrap items-center justify-between gap-2">
+        <span>Mode: <strong id="modeSummary" class="text-orange-400">300% Blur + Smooth Pan</strong></span>
+        <span id="durationLabel" class="text-gray-400">Total: 60.0s</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="bg-[#131822] border border-gray-800 rounded-2xl p-4 flex flex-col gap-3">
+      
+      <!-- Upload Area -->
+      <div class="grid grid-cols-2 gap-2">
+        <label class="cursor-pointer bg-[#1c2230] hover:bg-[#252d40] border border-dashed border-gray-600 rounded-xl p-2.5 text-center transition">
+          <span class="text-xs font-semibold text-orange-400 block">+ Background</span>
+          <span id="bgNameText" class="text-[10px] text-gray-400 block truncate">No BG selected</span>
+          <input id="bgInput" type="file" accept="image/*" class="hidden" />
+        </label>
+        
+        <label class="cursor-pointer bg-[#1c2230] hover:bg-[#252d40] border border-dashed border-gray-600 rounded-xl p-2.5 text-center transition">
+          <span class="text-xs font-semibold text-orange-400 block">+ Front Photos</span>
+          <span id="fileNameText" class="text-[10px] text-gray-400 block truncate">Select Multiple</span>
+          <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Effect Type Selector -->
+      <div class="flex flex-col gap-2">
+        <label class="text-[11px] font-semibold text-gray-300">Select Animation Effect</label>
+        <div class="flex gap-2 flex-wrap">
+          <input type="radio" name="effectType" id="effZoom" class="effect-radio" value="zoom">
+          <label for="effZoom" class="effect-label">
+            <span>🔍</span> Normal Zoom
+          </label>
+
+          <input type="radio" name="effectType" id="effZoomPan" class="effect-radio" value="zoompan" checked>
+          <label for="effZoomPan" class="effect-label">
+            <span>⛶</span> 300% Smooth Pan
+          </label>
+        </div>
+      </div>
+
+      <!-- BLUR SLIDER -->
+      <div class="flex flex-col gap-2 bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-semibold text-orange-400">Center Focus Blur (%)</label>
+          <span id="blurValue" class="text-[10px] font-bold text-white bg-[#1c2230] px-2 py-0.5 rounded">50%</span>
+        </div>
+        <input id="blurInput" type="range" min="0" max="100" step="5" value="50" class="w-full accent-orange-500" />
+      </div>
+
+      <!-- DURATION SLIDER -->
+      <div class="flex flex-col gap-2 bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-semibold text-orange-400">Video Duration (Seconds)</label>
+          <span id="durationValue" class="text-[10px] font-bold text-white bg-[#1c2230] px-2 py-0.5 rounded">60 sec</span>
+        </div>
+        <input id="durationInput" type="range" min="10" max="60" step="5" value="60" class="w-full accent-orange-500" />
+      </div>
+
+      <div id="photoStrip" class="flex gap-2 overflow-x-auto pb-2 hidden"></div>
+
+      <div>
+        <label class="text-xs font-semibold text-gray-300 block mb-1.5">AI Motion & Vibe Prompt</label>
+        <textarea id="promptInput" rows="2" placeholder="Example: text down: Subscribe" class="w-full bg-[#0d1118] text-white text-sm border border-gray-700 focus:border-orange-500 focus:outline-none rounded-xl p-3"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btnPreview" class="py-3 rounded-xl bg-[#1f2738] hover:bg-[#2b364d] text-white text-xs font-bold border border-gray-700">▶ Preview</button>
+        <button id="btnExport" class="py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold flex justify-center items-center">⬇ Export Video</button>
+      </div>
+      
+      <button id="btnCancel" class="hidden py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold mt-2">Cancel Export</button>
+      <p id="statusText" class="text-[11px] text-gray-400 text-center min-h-[16px] flex items-center justify-center mt-2"></p>
+    </section>
+
+    <!-- Result -->
+    <section id="resultBox" class="hidden bg-[#131822] border border-gray-800 rounded-2xl p-4 flex-col items-center gap-3">
+      <h2 class="text-sm font-bold text-white">Video Ready</h2>
+      <video id="outputVideo" controls playsinline class="w-full max-w-[280px] rounded-xl bg-black border border-gray-700"></video>
+      <a id="downloadBtn" href="#" download="video.webm" class="w-full max-w-[280px] py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center">Download Video</a>
+    </section>
+  </div>
+
+  <script>
+    // DOM Elements
+    const bgInput = document.getElementById('bgInput');
+    const photoInput = document.getElementById('photoInput');
+    const promptInput = document.getElementById('promptInput');
+    
+    const durationInput = document.getElementById('durationInput');
+    const durationValue = document.getElementById('durationValue');
+    const durationLabel = document.getElementById('durationLabel');
+    const blurInput = document.getElementById('blurInput');
+    const blurValue = document.getElementById('blurValue');
+    
+    const bgNameText = document.getElementById('bgNameText');
+    const fileNameText = document.getElementById('fileNameText');
+    const emptyHint = document.getElementById('emptyHint');
+    const statusText = document.getElementById('statusText');
+    
+    const canvas = document.getElementById('stageCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const photoStrip = document.getElementById('photoStrip');
+    
+    const resultBox = document.getElementById('resultBox');
+    const outputVideo = document.getElementById('outputVideo');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const btnExport = document.getElementById('btnExport');
+    const btnPreview = document.getElementById('btnPreview');
+    const btnCancel = document.getElementById('btnCancel');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressBar = document.getElementById('progressBar');
+
+    // State
+    let bgImage = null; 
+    let loadedImages = []; 
+    let previewInterval = null;
+    let exportCancelled = false;
+    let currentAspect = '9:16';
+
+    // Canvas Setup
+    function updateCanvasSize() {
+      let w, h;
+      if (currentAspect === '9:16') {
+        w = 1080; h = 1920;
+        canvasWrapper.style.aspectRatio = '9/16';
+      } else if (currentAspect === '16:9') {
+        w = 1920; h = 1080;
+        canvasWrapper.style.aspectRatio = '16/9';
+      } else {
+        w = 1080; h = 1080;
+        canvasWrapper.style.aspectRatio = '1/1';
+      }
+      canvas.width = w; canvas.height = h;
+      drawScene(ctx, canvas.width, canvas.height, 0);
+    }
+
+    function updateLabels() {
+      durationValue.textContent = `${durationInput.value} sec`;
+      durationLabel.textContent = `Total: ${durationInput.value}.0s`;
+      blurValue.textContent = `${blurInput.value}%`;
+    }
+
+    // Parse Prompt
+    function parsePrompt(rawPrompt) {
+      let caption = '';
+      let textPosition = 'down';
+      const p = rawPrompt.toLowerCase();
+      if (p.includes('text up')) textPosition = 'up';
+      
+      const match = rawPrompt.match(/text\s*(?:up|down)?\s*:\s*(.+)$/i);
+      if (match && match[1]) caption = match[1].trim();
+
+      return { caption, textPosition };
+    }
+
+    // Draw Wrapped Text
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let lines = [];
+      
+      for (let n = 0; n < words.length; n++) {
+        let testLine = line + words[n] + ' ';
+        let metrics = ctx.measureText(testLine);
+        let testWidth = metrics.width;
+        if (testWidth > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+
+      let totalHeight = lines.length * lineHeight;
+      let startY = y - totalHeight / 2 + lineHeight / 2;
+      
+      const paddingX = 24;
+      const paddingY = 12;
+      
+      let maxLineW = 0;
+      lines.forEach(l => { maxLineW = Math.max(maxLineW, ctx.measureText(l).width); });
+
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x - maxLineW/2 - paddingX, startY - lineHeight/2 - paddingY, maxLineW + paddingX*2, totalHeight + paddingY*2, 12);
+      } else {
+        ctx.rect(x - maxLineW/2 - paddingX, startY - lineHeight/2 - paddingY, maxLineW + paddingX*2, totalHeight + paddingY*2);
+      }
+      ctx.fill();
+      
+      ctx.fillStyle = '#ffffff';
+      lines.forEach((l, index) => {
+        ctx.fillText(l, x, startY + index * lineHeight);
+      });
+    }
+
+    // Draw Scene
+    function drawScene(targetCtx, w, h, globalProgress) {
+      targetCtx.clearRect(0, 0, w, h);
+      targetCtx.fillStyle = '#000';
+      targetCtx.fillRect(0, 0, w, h);
+
+      // 1. Draw Background (Slight zoom)
+      if (bgImage) {
+        const bgBaseScale = Math.max(w / bgImage.width, h / bgImage.height);
+        const bgZoom = 1 + (0.1 * globalProgress); 
+        const bgW = bgImage.width * bgBaseScale * bgZoom;
+        const bgH = bgImage.height * bgBaseScale * bgZoom;
+        
+        targetCtx.drawImage(bgImage, (w - bgW) / 2, (h - bgH) / 2, bgW, bgH);
+      }
+
+      // 2. Draw Front Photo
+      if (loadedImages.length === 0) return;
+
+      const numImages = loadedImages.length;
+      const totalProgress = globalProgress * numImages;
+      let currentIndex = Math.floor(totalProgress);
+      if (currentIndex >= numImages) currentIndex = numImages - 1;
+      let localProgress = totalProgress - currentIndex;
+
+      const effectType = document.querySelector('input[name="effectType"]:checked').value;
+      
+      let currentScale = 1;
+      let offsetX = 0; 
+      
+      // Blur hamesha rahega
+      const blurAmount = parseFloat(blurInput.value) / 100; 
+      let useFocusBlur = true; 
+
+      if (effectType === 'zoompan') {
+        const totalSec = Number(durationInput.value);
+        
+        // 2 second mein 300% zoom
+        const zoomTimeSec = Math.min(2, totalSec * 0.2); 
+        const zoomTimeRatio = zoomTimeSec / totalSec;
+
+        if (localProgress < zoomTimeRatio) {
+          // Phase 1: 2 Second Zoom In (0% se 300% tak)
+          const zoomProgress = localProgress / zoomTimeRatio; 
+          currentScale = 0.01 + ((3.0 - 0.01) * zoomProgress); 
+        } else {
+          // Phase 2: Zoom complete (300%), ab Left aur Right pan
+          currentScale = 3.0; // 300% par lock
+          
+          // Panning ki calculation (Smooth & Constant Speed)
+          const panProgress = (localProgress - zoomTimeRatio) / (1 - zoomTimeRatio);
+          
+          // **SMOOTH LINEAR PAN LOGIC**
+          // Hum panProgress ko 0 se 1 ke beech map karenge
+          // Ek cycle: Left jana, fir Right aana.
+          // Triangle wave use karenge taaki speed constant rahe.
+          
+          let waveValue = 0;
+          if (panProgress < 0.5) {
+             // 0 to 0.5 (Left jana): 0 se -1 tak
+             waveValue = (panProgress / 0.5) * -1;
+          } else {
+             // 0.5 to 1.0 (Right aana): -1 se +1 tak
+             waveValue = -1 + ((panProgress - 0.5) / 0.5) * 2;
+          }
+          
+          offsetX = waveValue * (w * 0.5); // 50% movement range
+        }
+      } else {
+        currentScale = 0.1 + ((1.0 - 0.1) * localProgress);
+      }
+
+      const img = loadedImages[currentIndex];
+      const maxW = w * currentScale;
+      const maxH = h * currentScale;
+      
+      const frontBaseScale = Math.min(maxW / img.width, maxH / img.height);
+      
+      const drawW = img.width * frontBaseScale;
+      const drawH = img.height * frontBaseScale;
+      
+      const x = (w - drawW) / 2 + offsetX;
+      const y = (h - drawH) / 2;
+
+      targetCtx.save();
+      
+      if (useFocusBlur && blurAmount > 0) {
+        const tmpCanvas = document.createElement('canvas');
+        tmpCanvas.width = drawW;
+        tmpCanvas.height = drawH;
+        const tmpCtx = tmpCanvas.getContext('2d');
+        
+        tmpCtx.drawImage(img, 0, 0, drawW, drawH);
+        
+        // Custom Blur Mask logic based on slider
+        tmpCtx.globalCompositeOperation = 'destination-in';
+        const grad = tmpCtx.createRadialGradient(
+          drawW/2, drawH/2, 0,                  
+          drawW/2, drawH/2, Math.max(drawW, drawH)/2 
+        );
+        
+        const fadeStart = 1.0 - blurAmount; 
+        
+        grad.addColorStop(0, 'rgba(0,0,0,1)');             
+        grad.addColorStop(fadeStart, 'rgba(0,0,0,1)');     
+        grad.addColorStop(1, 'rgba(0,0,0,0)');             
+        
+        tmpCtx.fillStyle = grad;
+        tmpCtx.fillRect(0, 0, drawW, drawH);
+        
+        targetCtx.globalAlpha = 1; 
+        targetCtx.shadowColor = 'rgba(0,0,0,0.5)';
+        targetCtx.shadowBlur = 20;
+        targetCtx.shadowOffsetY = 10;
+        targetCtx.drawImage(tmpCanvas, x, y);
+        
+      } else {
+        targetCtx.globalAlpha = 1;
+        targetCtx.shadowColor = 'rgba(0,0,0,0.5)';
+        targetCtx.shadowBlur = 20;
+        targetCtx.shadowOffsetY = 10;
+        targetCtx.drawImage(img, x, y, drawW, drawH);
+      }
+      
+      targetCtx.restore();
+
+      // 3. Draw Text
+      const cfg = parsePrompt(promptInput.value);
+      if (cfg.caption) {
+        targetCtx.save();
+        targetCtx.globalAlpha = Math.min(1, localProgress * 4);
+        const fontSize = Math.floor(w * 0.045);
+        targetCtx.font = `bold ${fontSize}px system-ui, sans-serif`;
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'middle';
+        
+        const textY = cfg.textPosition === 'up' ? h * 0.15 : h * 0.85;
+        drawWrappedText(targetCtx, cfg.caption, w / 2, textY, w * 0.85, fontSize * 1.3);
+        targetCtx.restore();
+      }
+    }
+
+    // Preview Logic
+    function stopPreview() {
+      if (previewInterval) clearInterval(previewInterval);
+      previewInterval = null;
+      progressBar.style.width = '0%';
+      progressContainer.style.display = 'none';
+    }
+
+    function playPreview() {
+      stopPreview();
+      resultBox.classList.add('hidden');
+      resultBox.classList.remove('flex');
+      
+      const totalDurationMs = Number(durationInput.value) * 1000; 
+      progressContainer.style.display = 'block';
+      statusText.textContent = 'Preview...';
+
+      const start = performance.now();
+      previewInterval = setInterval(() => {
+        const elapsed = performance.now() - start;
+        const progress = Math.min(1, elapsed / totalDurationMs);
+        
+        progressBar.style.width = `${progress * 100}%`;
+        drawScene(ctx, canvas.width, canvas.height, progress);
+        
+        if (progress >= 1) {
+          clearInterval(previewInterval);
+          statusText.textContent = 'Preview done.';
+          progressContainer.style.display = 'none';
+        }
+      }, 1000 / 30);
+    }
+
+    // Export Logic
+    async function exportVideo() {
+      if (loadedImages.length === 0 && !bgImage) return showToast('Pehle photo upload karein!');
+      if (!window.MediaRecorder) return showToast('Browser support nahi karta');
+
+      stopPreview();
+      resultBox.classList.add('hidden');
+      resultBox.classList.remove('flex');
+      progressContainer.style.display = 'block';
+      exportCancelled = false;
+      
+      btnExport.disabled = true;
+      btnPreview.disabled = true;
+      btnCancel.classList.remove('hidden');
+      
+      const totalDurationMs = Number(durationInput.value) * 1000;
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = canvas.width;
+      exportCanvas.height = canvas.height;
+      const exportCtx = exportCanvas.getContext('2d');
+
+      const stream = exportCanvas.captureStream(30);
+      
+      let mimeType = 'video/webm';
+      if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) mimeType = 'video/webm;codecs=vp9';
+      
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 10000000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const donePromise = new Promise(resolve => recorder.onstop = resolve);
+
+      statusText.innerHTML = '<div class="spinner"></div> Video ban raha hai...';
+      
+      recorder.start();
+
+      const start = performance.now();
+      
+      await new Promise((resolve) => {
+        const exportInterval = setInterval(() => {
+          if (exportCancelled) { 
+            clearInterval(exportInterval); 
+            resolve(); 
+            return; 
+          }
+          
+          const elapsed = performance.now() - start;
+          const progress = Math.min(1, elapsed / totalDurationMs);
+          
+          progressBar.style.width = `${progress * 100}%`;
+          
+          drawScene(exportCtx, exportCanvas.width, exportCanvas.height, progress);
+          drawScene(ctx, canvas.width, canvas.height, progress);
+          
+          if (progress >= 1) {
+            clearInterval(exportInterval);
+            resolve();
+          }
+        }, 1000 / 30);
+      });
+
+      if (!exportCancelled) await new Promise(r => setTimeout(r, 300));
+      
+      recorder.stop();
+      await donePromise;
+
+      btnExport.disabled = false;
+      btnPreview.disabled = false;
+      btnCancel.classList.add('hidden');
+      progressContainer.style.display = 'none';
+
+      if (exportCancelled) {
+        statusText.textContent = 'Export cancel ho gaya.';
+        return;
+      }
+
+      const blob = new Blob(chunks, { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      
+      outputVideo.src = url;
+      downloadBtn.href = url;
+      downloadBtn.download = `motion-${Date.now()}.webm`;
+      resultBox.classList.remove('hidden');
+      resultBox.classList.add('flex');
+      statusText.textContent = 'Video ready!';
+    }
+
+    function showToast(msg) {
+      statusText.textContent = msg;
+      setTimeout(() => { if (statusText.textContent === msg) statusText.textContent = ''; }, 3000);
+    }
+
+    // Events
+    bgInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgNameText.textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          bgImage = img;
+          emptyHint.classList.add('hidden');
+          drawScene(ctx, canvas.width, canvas.height, 0);
+          statusText.textContent = 'Background ready!';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    photoInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files);
+      if (files.length === 0) return;
+      
+      fileNameText.textContent = `Loading...`;
+      emptyHint.classList.add('hidden');
+      
+      const promises = files.map(file => {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => resolve({ img, name: file.name });
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      try {
+        const results = await Promise.all(promises);
+        loadedImages = results.map(r => r.img);
+        fileNameText.textContent = `${loadedImages.length} photo(s)`;
+        updatePhotoStrip();
+        drawScene(ctx, canvas.width, canvas.height, 0);
+        statusText.textContent = 'Front photos ready!';
+      } catch (err) {
+        showToast('Photos load fail.');
+      }
+    });
+
+    function updatePhotoStrip() {
+      photoStrip.innerHTML = '';
+      if (loadedImages.length === 0) {
+        photoStrip.classList.add('hidden');
+        return;
+      }
+      photoStrip.classList.remove('hidden');
+      
+      loadedImages.forEach((img, idx) => {
+        const div = document.createElement('div');
+        div.className = 'relative shrink-0 w-12 h-12 rounded-lg overflow-hidden border border-gray-700 bg-black';
+        
+        const imageEl = document.createElement('img');
+        imageEl.src = img.src;
+        imageEl.className = 'w-full h-full object-cover';
+        
+        const btnDel = document.createElement('button');
+        btnDel.innerHTML = '×';
+        btnDel.className = 'absolute top-0 right-0 w-4 h-4 bg-red-600 text-white text-[10px] font-bold flex items-center justify-center rounded-bl-lg';
+        btnDel.onclick = () => {
+          loadedImages.splice(idx, 1);
+          updatePhotoStrip();
+          drawScene(ctx, canvas.width, canvas.height, 0);
+        };
+
+        div.appendChild(imageEl);
+        div.appendChild(btnDel);
+        photoStrip.appendChild(div);
+      });
+    }
+
+    durationInput.addEventListener('input', updateLabels);
+    blurInput.addEventListener('input', updateLabels);
+
+    promptInput.addEventListener('input', () => {
+      drawScene(ctx, canvas.width, canvas.height, 0);
+    });
+    
+    btnPreview.addEventListener('click', playPreview);
+    btnExport.addEventListener('click', exportVideo);
+    
+    btnCancel.addEventListener('click', () => {
+      exportCancelled = true;
+      statusText.textContent = 'Cancelling...';
+    });
+
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ratio-btn').forEach(b => {
+          b.classList.remove('bg-orange-500', 'text-white');
+          b.classList.add('text-gray-400');
+        });
+        btn.classList.remove('text-gray-400');
+        btn.classList.add('bg-orange-500', 'text-white');
+        currentAspect = btn.dataset.ratio;
+        updateCanvasSize();
+      });
+    });
+
+    document.querySelectorAll('input[name="effectType"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        drawScene(ctx, canvas.width, canvas.height, 0);
+      });
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      stopPreview();
+      bgImage = null;
+      loadedImages = [];
+      bgInput.value = '';
+      photoInput.value = '';
+      promptInput.value = '';
+      document.getElementById('effZoomPan').checked = true;
+      durationInput.value = 60;
+      blurInput.value = 50;
+      updateLabels();
+      bgNameText.textContent = 'No BG selected';
+      fileNameText.textContent = 'Select Multiple';
+      emptyHint.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+      resultBox.classList.remove('flex');
+      photoStrip.innerHTML = '';
+      photoStrip.classList.add('hidden');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      statusText.textContent = '';
+    });
+
+    // Init
+    updateCanvasSize();
+    updateLabels();
+  </script>
+</body>
+</html>
