@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Prompt Motion Studio — YouTube Ready</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0e14;
+      color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    .spinner {
+      border: 3px solid #2e374d;
+      border-top-color: #f97316;
+      border-radius: 50%;
+      width: 16px; height: 16px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block; vertical-align: middle; margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .progress-container {
+      width: 100%; height: 6px; background: #1c2230; border-radius: 999px; overflow: hidden; display: none; margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%; background: #f97316; width: 0%; transition: width 0.1s linear;
+    }
+    .strip-scroll::-webkit-scrollbar { height: 6px; }
+    .strip-scroll::-webkit-scrollbar-thumb { background: #2e374d; border-radius: 999px; }
+    #canvasWrapper {
+      aspect-ratio: 16/9;
+      transition: aspect-ratio 0.3s ease;
+    }
+    .effect-radio { display: none; }
+    .effect-label {
+      padding: 10px 8px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: #1c2230; color: #d1d5db; border: 1px solid #2e374d;
+      cursor: pointer; transition: all 0.15s; text-align: center; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .effect-radio:checked + .effect-label {
+      background: #f97316; color: #fff; border-color: #f97316;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-3 sm:p-5">
+
+  <div class="w-full max-w-2xl flex flex-col gap-4">
+    <!-- Header -->
+    <header class="bg-[#131822] border border-gray-800 rounded-2xl p-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <span>Prompt Studio</span>
+          <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">YouTube 1080p</span>
+        </h1>
+        <p class="text-xs text-gray-400 mt-0.5">Cinematic Focus Cycle & Front Blur Control</p>
+      </div>
+      <button id="btnReset" class="px-3 py-1.5 rounded-xl bg-[#1e2536] hover:bg-[#2a334a] text-xs font-semibold text-gray-300">Reset</button>
+    </header>
+
+    <!-- Ratio Bar -->
+    <div class="flex gap-2 flex-wrap justify-center bg-[#131822] border border-gray-800 rounded-2xl p-2">
+      <div class="flex gap-1 bg-[#0d1118] rounded-xl p-1">
+        <button class="ratio-btn px-3 py-1.5 rounded-lg text-[10px] font-bold text-gray-400" data-ratio="9:16">9:16 (YouTube Shorts)</button>
+        <button class="ratio-btn px-3 py-1.5 rounded-lg text-[10px] font-bold bg-orange-500 text-white" data-ratio="16:9">16:9 (YouTube Video 1080p)</button>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <section class="bg-[#131822] border border-gray-800 rounded-2xl p-3 flex flex-col items-center gap-3 relative">
+      <div class="w-full max-w-[450px] bg-black rounded-xl overflow-hidden border border-gray-800 relative flex items-center justify-center transition-all duration-300" id="canvasWrapper">
+        <canvas id="stageCanvas" width="1920" height="1080" class="w-full h-full object-contain"></canvas>
+        <div id="emptyHint" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+          <p class="text-xs text-gray-400">4-6 Background Photos aur Front Photo chunein</p>
+        </div>
+      </div>
+      
+      <div class="w-full max-w-[450px] progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div id="styleBadge" class="w-full bg-[#0d1118] border border-gray-800/90 rounded-xl px-3 py-2 text-[11px] text-gray-300 flex flex-wrap items-center justify-between gap-2">
+        <span>Resolution: <strong id="resSummary" class="text-orange-400">1920×1080 (YouTube HD)</strong></span>
+        <span id="durationLabel" class="text-gray-400">Total: 60s (~4 focus cycles)</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="bg-[#131822] border border-gray-800 rounded-2xl p-4 flex flex-col gap-3">
+      
+      <!-- Upload Area -->
+      <div class="grid grid-cols-2 gap-2">
+        <label class="cursor-pointer bg-[#1c2230] hover:bg-[#252d40] border border-dashed border-orange-500/60 rounded-xl p-2.5 text-center transition">
+          <span class="text-xs font-semibold text-orange-400 block">+ Background (4-6+ Photos)</span>
+          <span id="bgNameText" class="text-[10px] text-gray-400 block truncate">Select Multiple BGs</span>
+          <input id="bgInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+        
+        <label class="cursor-pointer bg-[#1c2230] hover:bg-[#252d40] border border-dashed border-gray-600 rounded-xl p-2.5 text-center transition">
+          <span class="text-xs font-semibold text-orange-400 block">+ Front Photos</span>
+          <span id="fileNameText" class="text-[10px] text-gray-400 block truncate">Select Front Photos</span>
+          <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Background Strip -->
+      <div id="bgStripWrapper" class="hidden flex-col gap-1 bg-[#0d1118] border border-gray-800 rounded-xl p-2">
+        <span class="text-[10px] font-semibold text-orange-400">Background Chain Order (Blur Transition):</span>
+        <div id="bgStrip" class="strip-scroll flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Front Strip -->
+      <div id="photoStripWrapper" class="hidden flex-col gap-1 bg-[#0d1118] border border-gray-800 rounded-xl p-2">
+        <span class="text-[10px] font-semibold text-gray-300">Front Photos:</span>
+        <div id="photoStrip" class="strip-scroll flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Effect Type Selector -->
+      <div class="flex flex-col gap-2">
+        <label class="text-[11px] font-semibold text-gray-300">Front Photo Animation Effect</label>
+        <div class="flex gap-2 flex-wrap">
+          <input type="radio" name="effectType" id="effZoom" class="effect-radio" value="zoom">
+          <label for="effZoom" class="effect-label">
+            <span>🔍</span> Normal Zoom
+          </label>
+
+          <input type="radio" name="effectType" id="effZoomPan" class="effect-radio" value="zoompan" checked>
+          <label for="effZoomPan" class="effect-label">
+            <span>⛶</span> 300% Smooth Pan
+          </label>
+        </div>
+      </div>
+
+      <!-- CINEMATIC FOCUS CYCLE TOGGLE -->
+      <div class="flex items-center justify-between bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+        <div class="flex flex-col">
+          <label class="text-[11px] font-semibold text-orange-400">Cinematic Focus Cycle</label>
+          <span class="text-[9px] text-gray-400">BG reveal (4s) + Front showcase (10s) auto-loop</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="focusCycleToggle" class="sr-only peer" checked>
+          <div class="w-10 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-orange-500"></div>
+        </label>
+      </div>
+
+      <!-- FRONT BLUR & TRANSPARENCY CONTROLS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="flex flex-col gap-2 bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-semibold text-orange-400">Front Photo Blur</label>
+            <span id="frontBlurValue" class="text-[10px] font-bold text-white bg-[#1c2230] px-2 py-0.5 rounded">0 px</span>
+          </div>
+          <input id="frontBlurInput" type="range" min="0" max="60" step="1" value="0" class="w-full accent-orange-500" />
+          <span class="text-[9px] text-gray-400">Front photo ko jitna chahein blur karein</span>
+        </div>
+
+        <div class="flex flex-col gap-2 bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-semibold text-orange-400">Front Transparency</label>
+            <span id="frontOpacityValue" class="text-[10px] font-bold text-white bg-[#1c2230] px-2 py-0.5 rounded">100%</span>
+          </div>
+          <input id="frontOpacityInput" type="range" min="10" max="100" step="5" value="100" class="w-full accent-orange-500" />
+          <span class="text-[9px] text-gray-400">Kam karne par BG saaf dikhega</span>
+        </div>
+      </div>
+
+      <!-- EDGE FEATHER BLUR SLIDER -->
+      <div class="flex flex-col gap-2 bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-semibold text-orange-400">Front Edge Softness (%)</label>
+          <span id="blurValue" class="text-[10px] font-bold text-white bg-[#1c2230] px-2 py-0.5 rounded">50%</span>
+        </div>
+        <input id="blurInput" type="range" min="0" max="100" step="5" value="50" class="w-full accent-orange-500" />
+      </div>
+
+      <!-- DURATION SLIDER -->
+      <div class="flex flex-col gap-2 bg-[#0d1118] border border-gray-800 rounded-xl p-3">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-semibold text-orange-400">Video Duration (Seconds)</label>
+          <span id="durationValue" class="text-[10px] font-bold text-white bg-[#1c2230] px-2 py-0.5 rounded">60 sec</span>
+        </div>
+        <input id="durationInput" type="range" min="10" max="120" step="5" value="60" class="w-full accent-orange-500" />
+      </div>
+
+      <div>
+        <label class="text-xs font-semibold text-gray-300 block mb-1.5">AI Motion & Vibe Prompt</label>
+        <textarea id="promptInput" rows="2" placeholder="Example: text down: Subscribe" class="w-full bg-[#0d1118] text-white text-sm border border-gray-700 focus:border-orange-500 focus:outline-none rounded-xl p-3"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btnPreview" class="py-3 rounded-xl bg-[#1f2738] hover:bg-[#2b364d] text-white text-xs font-bold border border-gray-700">▶ Preview</button>
+        <button id="btnExport" class="py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex justify-center items-center">⬇ Export MP4 (HD)</button>
+      </div>
+      
+      <button id="btnCancel" class="hidden py-2 rounded-xl bg-red-800 hover:bg-red-700 text-white text-xs font-bold mt-2">Cancel Export</button>
+      <p id="statusText" class="text-[11px] text-gray-400 text-center min-h-[16px] flex items-center justify-center mt-2"></p>
+    </section>
+
+    <!-- Result -->
+    <section id="resultBox" class="hidden bg-[#131822] border border-gray-800 rounded-2xl p-4 flex-col items-center gap-3">
+      <h2 class="text-sm font-bold text-white">Video Ready for YouTube</h2>
+      <video id="outputVideo" controls playsinline class="w-full max-w-[450px] rounded-xl bg-black border border-gray-700"></video>
+      <a id="downloadBtn" href="#" download="youtube-video.mp4" class="w-full max-w-[450px] py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold text-center">Download Video</a>
+      <p class="text-[10px] text-gray-500 text-center">MP4 format (Chrome/Edge/Safari) • WebM fallback (Firefox)</p>
+    </section>
+  </div>
+
+  <script>
+    'use strict';
+
+    // ============================================================
+    // DOM ELEMENTS
+    // ============================================================
+    const bgInput = document.getElementById('bgInput');
+    const photoInput = document.getElementById('photoInput');
+    const promptInput = document.getElementById('promptInput');
+    
+    const durationInput = document.getElementById('durationInput');
+    const durationValue = document.getElementById('durationValue');
+    const durationLabel = document.getElementById('durationLabel');
+    
+    const frontBlurInput = document.getElementById('frontBlurInput');
+    const frontBlurValue = document.getElementById('frontBlurValue');
+    const frontOpacityInput = document.getElementById('frontOpacityInput');
+    const frontOpacityValue = document.getElementById('frontOpacityValue');
+    const blurInput = document.getElementById('blurInput');
+    const blurValue = document.getElementById('blurValue');
+    
+    const bgNameText = document.getElementById('bgNameText');
+    const fileNameText = document.getElementById('fileNameText');
+    const emptyHint = document.getElementById('emptyHint');
+    const statusText = document.getElementById('statusText');
+    const resSummary = document.getElementById('resSummary');
+    
+    const canvas = document.getElementById('stageCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const bgStrip = document.getElementById('bgStrip');
+    const bgStripWrapper = document.getElementById('bgStripWrapper');
+    const photoStrip = document.getElementById('photoStrip');
+    const photoStripWrapper = document.getElementById('photoStripWrapper');
+    
+    const resultBox = document.getElementById('resultBox');
+    const outputVideo = document.getElementById('outputVideo');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const btnExport = document.getElementById('btnExport');
+    const btnPreview = document.getElementById('btnPreview');
+    const btnCancel = document.getElementById('btnCancel');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressBar = document.getElementById('progressBar');
+    const focusCycleToggle = document.getElementById('focusCycleToggle');
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let bgImages = [];
+    let loadedImages = [];
+    let currentAspect = '16:9';
+    let previewRAF = null;
+    let previewStart = 0;
+    let previewDuration = 0;
+    let exportCancelled = false;
+    let isExporting = false;
+    let toastTimer = null;
+
+    // Cinematic focus cycle config
+    let enableFocusCycle = true;
+    const BG_REVEAL_SEC = 4;
+    const FRONT_SHOW_SEC = 10;
+    const FOCUS_EASE_SEC = 0.8;
+
+    // Reusable temp canvas (prevents memory leak)
+    let tmpCanvas = null;
+    let tmpCtx = null;
+
+    function ensureTmpCanvas(w, h) {
+      if (!tmpCanvas) {
+        tmpCanvas = document.createElement('canvas');
+        tmpCtx = tmpCanvas.getContext('2d');
+      }
+      if (tmpCanvas.width !== w || tmpCanvas.height !== h) {
+        tmpCanvas.width = w;
+        tmpCanvas.height = h;
+      }
+    }
+
+    // ============================================================
+    // CANVAS SETUP
+    // ============================================================
+    function updateCanvasSize() {
+      let w, h;
+      if (currentAspect === '9:16') {
+        w = 1080; h = 1920;
+        canvasWrapper.style.aspectRatio = '9/16';
+        canvasWrapper.style.maxWidth = '300px';
+        resSummary.textContent = '1080×1920 (YouTube Shorts)';
+      } else {
+        w = 1920; h = 1080;
+        canvasWrapper.style.aspectRatio = '16/9';
+        canvasWrapper.style.maxWidth = '450px';
+        resSummary.textContent = '1920×1080 (YouTube HD)';
+      }
+      canvas.width = w; canvas.height = h;
+      drawScene(ctx, canvas.width, canvas.height, 0);
+    }
+
+    function updateLabels() {
+      const cycleSec = BG_REVEAL_SEC + FRONT_SHOW_SEC;
+      const totalSec = Number(durationInput.value);
+      const cycles = Math.max(1, Math.round(totalSec / cycleSec));
+      durationValue.textContent = `${totalSec} sec`;
+      durationLabel.textContent = `Total: ${totalSec}s (~${cycles} focus cycles)`;
+      blurValue.textContent = `${blurInput.value}%`;
+      frontBlurValue.textContent = `${frontBlurInput.value} px`;
+      frontOpacityValue.textContent = `${frontOpacityInput.value}%`;
+      drawScene(ctx, canvas.width, canvas.height, 0);
+    }
+
+    // ============================================================
+    // PROMPT PARSER
+    // ============================================================
+    function parsePrompt(rawPrompt) {
+      let caption = '';
+      let textPosition = 'down';
+      const p = rawPrompt.toLowerCase();
+      if (p.includes('text up')) textPosition = 'up';
+      
+      const match = rawPrompt.match(/text\s*(?:up|down)?\s*:\s*(.+)$/i);
+      if (match && match[1]) caption = match[1].trim();
+
+      return { caption, textPosition };
+    }
+
+    // ============================================================
+    // TEXT WRAPPER
+    // ============================================================
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+      
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+
+      const totalHeight = lines.length * lineHeight;
+      const startY = y - totalHeight / 2 + lineHeight / 2;
+      
+      const paddingX = 24;
+      const paddingY = 12;
+      
+      let maxLineW = 0;
+      lines.forEach(l => { maxLineW = Math.max(maxLineW, ctx.measureText(l).width); });
+
+      const boxX = x - maxLineW/2 - paddingX;
+      const boxY = startY - lineHeight/2 - paddingY;
+      const boxW = maxLineW + paddingX*2;
+      const boxH = totalHeight + paddingY*2;
+
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(boxX, boxY, boxW, boxH, 12);
+      } else {
+        ctx.rect(boxX, boxY, boxW, boxH);
+      }
+      ctx.fill();
+      
+      ctx.fillStyle = '#ffffff';
+      lines.forEach((l, index) => {
+        ctx.fillText(l, x, startY + index * lineHeight);
+      });
+    }
+
+    // ============================================================
+    // FOCUS CYCLE — 0 = fully blurred (BG reveal), 1 = fully sharp
+    // ============================================================
+    function getFocusStrength(globalProgress) {
+      if (!enableFocusCycle) return 1;
+      
+      const totalSec = Number(durationInput.value);
+      const cycleSec = BG_REVEAL_SEC + FRONT_SHOW_SEC;
+      const totalTime = globalProgress * totalSec;
+      const cyclePos = totalTime % cycleSec;
+      
+      const ease = (t) => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+      
+      if (cyclePos < BG_REVEAL_SEC) {
+        if (cyclePos < FOCUS_EASE_SEC) {
+          // Sharp → Blur (ease in)
+          return 1 - ease(cyclePos / FOCUS_EASE_SEC);
+        } else if (cyclePos > BG_REVEAL_SEC - FOCUS_EASE_SEC) {
+          // Blur → Sharp (ease out)
+          const k = (cyclePos - (BG_REVEAL_SEC - FOCUS_EASE_SEC)) / FOCUS_EASE_SEC;
+          return ease(k);
+        } else {
+          // Fully blurred (BG reveal)
+          return 0;
+        }
+      } else {
+        // Front showcase phase
+        return 1;
+      }
+    }
+
+    // ============================================================
+    // FULLSCREEN BG DRAW
+    // ============================================================
+    function drawFullScreenBg(targetCtx, img, w, h, zoomFactor, blurPx, alpha) {
+      if (!img || alpha <= 0.001) return;
+      targetCtx.save();
+      targetCtx.globalAlpha = Math.min(1, Math.max(0, alpha));
+      targetCtx.filter = blurPx > 0 ? `blur(${blurPx}px)` : 'none';
+
+      const bgBaseScale = Math.max(w / img.width, h / img.height);
+      const blurComp = blurPx > 0 ? 1 + (blurPx / Math.min(w, h)) * 2 : 1;
+      const finalScale = bgBaseScale * zoomFactor * blurComp;
+
+      const bgW = img.width * finalScale;
+      const bgH = img.height * finalScale;
+
+      targetCtx.drawImage(img, (w - bgW) / 2, (h - bgH) / 2, bgW, bgH);
+      targetCtx.restore();
+    }
+
+    // ============================================================
+    // MAIN DRAW SCENE
+    // ============================================================
+    function drawScene(targetCtx, w, h, globalProgress) {
+      targetCtx.clearRect(0, 0, w, h);
+      targetCtx.fillStyle = '#000';
+      targetCtx.fillRect(0, 0, w, h);
+
+      // Focus cycle strength for this frame
+      const focusStrength = getFocusStrength(globalProgress);
+      const bgFocusBoost = 1 - focusStrength;
+
+      // -------- 1. MULTI-BG BLUR CHAIN --------
+      if (bgImages.length > 0) {
+        if (bgImages.length === 1) {
+          const zoom = (1 + (0.12 * globalProgress)) * (1 + bgFocusBoost * 0.05);
+          drawFullScreenBg(targetCtx, bgImages[0], w, h, zoom, 0, 1);
+        } else {
+          const numBg = bgImages.length;
+          const totalBgProgress = globalProgress * numBg;
+          const currentBgIdx = Math.floor(totalBgProgress) % numBg;
+          const nextBgIdx = (currentBgIdx + 1) % numBg;
+          const bgLocalProgress = totalBgProgress - Math.floor(totalBgProgress);
+
+          const transitionStart = 0.55;
+          let transitionRatio = 0;
+          if (bgLocalProgress > transitionStart) {
+            transitionRatio = (bgLocalProgress - transitionStart) / (1 - transitionStart);
+          }
+
+          const cycleBgZoom = 1 + bgFocusBoost * 0.05;
+          const currentZoom = (1 + (0.10 * bgLocalProgress)) * cycleBgZoom;
+          // BG gets sharper during reveal
+          const currentBlur = (transitionRatio * 35) * (1 - bgFocusBoost * 0.85);
+          const currentAlpha = Math.max(0.01, 1 - transitionRatio);
+
+          const nextZoom = (1 + (0.04 * transitionRatio)) * cycleBgZoom;
+          const nextBlur = ((1 - transitionRatio) * 18) * (1 - bgFocusBoost * 0.85);
+          const nextAlpha = transitionRatio;
+
+          drawFullScreenBg(targetCtx, bgImages[currentBgIdx], w, h, currentZoom, currentBlur, currentAlpha);
+          if (nextAlpha > 0.01) {
+            drawFullScreenBg(targetCtx, bgImages[nextBgIdx], w, h, nextZoom, nextBlur, nextAlpha);
+          }
+        }
+      }
+
+      // -------- 2. FRONT PHOTO --------
+      if (loadedImages.length > 0) {
+        const numImages = loadedImages.length;
+        const clampedProgress = Math.min(0.9999, Math.max(0, globalProgress));
+        const totalProgress = clampedProgress * numImages;
+        const currentIndex = Math.min(numImages - 1, Math.floor(totalProgress));
+        const localProgress = totalProgress - currentIndex;
+
+        const effectType = document.querySelector('input[name="effectType"]:checked').value;
+        
+        let currentScale = 1;
+        let offsetX = 0; 
+        
+        const edgeSoftness = parseFloat(blurInput.value) / 100;
+        const userFrontBlur = Number(frontBlurInput.value);
+        const userFrontOpacity = Number(frontOpacityInput.value) / 100;
+
+        // Focus cycle modulation
+        const cycleBlur = bgFocusBoost * 60;
+        const frontBlurPx = userFrontBlur + cycleBlur;
+        const cycleOpacity = 0.25 + 0.75 * focusStrength;
+        const frontOpacity = userFrontOpacity * cycleOpacity;
+
+        if (effectType === 'zoompan') {
+          const totalSec = Number(durationInput.value);
+          const zoomTimeSec = Math.min(2, totalSec * 0.2); 
+          const zoomTimeRatio = zoomTimeSec / totalSec;
+
+          if (localProgress < zoomTimeRatio) {
+            const zoomProgress = localProgress / zoomTimeRatio; 
+            currentScale = 0.01 + ((3.0 - 0.01) * zoomProgress); 
+          } else {
+            currentScale = 3.0; 
+            const panProgress = (localProgress - zoomTimeRatio) / (1 - zoomTimeRatio);
+            const waveValue = panProgress < 0.5
+              ? (panProgress / 0.5) * -1
+              : -1 + ((panProgress - 0.5) / 0.5) * 2;
+            offsetX = waveValue * (w * 0.5); 
+          }
+        } else {
+          currentScale = 0.1 + ((1.0 - 0.1) * localProgress);
+        }
+
+        // Subtle zoom-out during BG reveal
+        currentScale *= (1 - bgFocusBoost * 0.08);
+
+        const img = loadedImages[currentIndex];
+        const maxW = w * currentScale;
+        const maxH = h * currentScale;
+        const frontBaseScale = Math.min(maxW / img.width, maxH / img.height);
+        
+        const drawW = Math.max(1, Math.round(img.width * frontBaseScale));
+        const drawH = Math.max(1, Math.round(img.height * frontBaseScale));
+        
+        const x = (w - drawW) / 2 + offsetX;
+        const y = (h - drawH) / 2;
+
+        targetCtx.save();
+        targetCtx.globalAlpha = frontOpacity;
+        if (frontBlurPx > 0) targetCtx.filter = `blur(${frontBlurPx}px)`;
+        
+        const useFeather = edgeSoftness > 0.02;
+
+        if (useFeather) {
+          ensureTmpCanvas(drawW, drawH);
+          tmpCtx.clearRect(0, 0, drawW, drawH);
+          tmpCtx.drawImage(img, 0, 0, drawW, drawH);
+          
+          tmpCtx.globalCompositeOperation = 'destination-in';
+          const grad = tmpCtx.createRadialGradient(
+            drawW/2, drawH/2, 0,
+            drawW/2, drawH/2, Math.max(drawW, drawH)/2
+          );
+          const fadeStart = 1.0 - edgeSoftness;
+          grad.addColorStop(0, 'rgba(0,0,0,1)');
+          grad.addColorStop(fadeStart, 'rgba(0,0,0,1)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          tmpCtx.fillStyle = grad;
+          tmpCtx.fillRect(0, 0, drawW, drawH);
+          tmpCtx.globalCompositeOperation = 'source-over';
+          
+          targetCtx.shadowColor = 'rgba(0,0,0,0.45)';
+          targetCtx.shadowBlur = 20;
+          targetCtx.shadowOffsetY = 10;
+          targetCtx.drawImage(tmpCanvas, x, y);
+        } else {
+          targetCtx.shadowColor = 'rgba(0,0,0,0.45)';
+          targetCtx.shadowBlur = 20;
+          targetCtx.shadowOffsetY = 10;
+          targetCtx.drawImage(img, x, y, drawW, drawH);
+        }
+        
+        targetCtx.restore();
+      }
+
+      // -------- 3. CAPTION --------
+      const cfg = parsePrompt(promptInput.value);
+      if (cfg.caption) {
+        targetCtx.save();
+        targetCtx.globalAlpha = Math.min(1, globalProgress * 8 + 0.2);
+        const fontSize = Math.floor(w * 0.045);
+        targetCtx.font = `bold ${fontSize}px system-ui, sans-serif`;
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'middle';
+        
+        const textY = cfg.textPosition === 'up' ? h * 0.15 : h * 0.85;
+        drawWrappedText(targetCtx, cfg.caption, w / 2, textY, w * 0.85, fontSize * 1.3);
+        targetCtx.restore();
+      }
+    }
+
+    // ============================================================
+    // PREVIEW
+    // ============================================================
+    function stopPreview() {
+      if (previewRAF) {
+        cancelAnimationFrame(previewRAF);
+        previewRAF = null;
+      }
+      progressBar.style.width = '0%';
+      progressContainer.style.display = 'none';
+    }
+
+    function playPreview() {
+      if (loadedImages.length === 0 && bgImages.length === 0) {
+        return showToast('Pehle background ya front photo upload karein!');
+      }
+      stopPreview();
+      resultBox.classList.add('hidden');
+      resultBox.classList.remove('flex');
+      
+      previewDuration = Number(durationInput.value) * 1000; 
+      progressContainer.style.display = 'block';
+      statusText.textContent = 'Preview chal raha hai...';
+      previewStart = performance.now();
+
+      const tick = (now) => {
+        const progress = Math.min(1, (now - previewStart) / previewDuration);
+        progressBar.style.width = `${progress * 100}%`;
+        drawScene(ctx, canvas.width, canvas.height, progress);
+        
+        if (progress < 1) {
+          previewRAF = requestAnimationFrame(tick);
+        } else {
+          statusText.textContent = 'Preview poora hua.';
+          progressContainer.style.display = 'none';
+          previewRAF = null;
+        }
+      };
+      previewRAF = requestAnimationFrame(tick);
+    }
+
+    // ============================================================
+    // EXPORT — MP4 High Quality with WebM fallback
+    // ============================================================
+    async function exportVideo() {
+      if (isExporting) return;
+      if (loadedImages.length === 0 && bgImages.length === 0) return showToast('Pehle photo upload karein!');
+      if (!window.MediaRecorder) return showToast('Browser video export support nahi karta');
+
+      stopPreview();
+      resultBox.classList.add('hidden');
+      resultBox.classList.remove('flex');
+      progressContainer.style.display = 'block';
+      exportCancelled = false;
+      isExporting = true;
+      
+      btnExport.disabled = true;
+      btnPreview.disabled = true;
+      btnCancel.classList.remove('hidden');
+      
+      const totalDurationMs = Number(durationInput.value) * 1000;
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = canvas.width;
+      exportCanvas.height = canvas.height;
+      const exportCtx = exportCanvas.getContext('2d');
+
+      const FPS = 30;
+      const stream = exportCanvas.captureStream(0);
+      const videoTrack = stream.getVideoTracks()[0];
+
+      // MP4 priority order — first supported wins
+      const candidateMimes = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=h264,aac',
+        'video/mp4;codecs=h264',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+
+      let mimeType = null;
+      for (const m of candidateMimes) {
+        if (MediaRecorder.isTypeSupported(m)) {
+          mimeType = m;
+          break;
+        }
+      }
+
+      if (!mimeType) {
+        isExporting = false;
+        btnExport.disabled = false;
+        btnPreview.disabled = false;
+        btnCancel.classList.add('hidden');
+        progressContainer.style.display = 'none';
+        return showToast('Is browser mein video recording format support nahi hai.');
+      }
+
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, {
+          mimeType,
+          videoBitsPerSecond: 15_000_000 // 15 Mbps — high quality 1080p
+        });
+      } catch (e) {
+        isExporting = false;
+        btnExport.disabled = false;
+        btnPreview.disabled = false;
+        btnCancel.classList.add('hidden');
+        progressContainer.style.display = 'none';
+        return showToast('Video recorder init fail.');
+      }
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+
+      const isMp4 = mimeType.includes('mp4');
+      statusText.innerHTML = `<div class="spinner"></div> ${isMp4 ? 'MP4' : 'WebM'} HD Video ban rahi hai...`;
+      recorder.start();
+
+      const start = performance.now();
+      const frameInterval = 1000 / FPS;
+      let lastDraw = 0;
+
+      await new Promise((resolve) => {
+        const tick = (now) => {
+          if (exportCancelled) { resolve(); return; }
+          
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / totalDurationMs);
+          
+          if (now - lastDraw >= frameInterval || progress >= 1) {
+            drawScene(exportCtx, exportCanvas.width, exportCanvas.height, progress);
+            if (videoTrack.requestFrame) videoTrack.requestFrame();
+            lastDraw = now;
+          }
+          
+          progressBar.style.width = `${progress * 100}%`;
+          drawScene(ctx, canvas.width, canvas.height, progress);
+          
+          if (progress < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+
+      if (!exportCancelled) await new Promise(r => setTimeout(r, 300));
+      
+      recorder.stop();
+      await donePromise;
+
+      isExporting = false;
+      btnExport.disabled = false;
+      btnPreview.disabled = false;
+      btnCancel.classList.add('hidden');
+      progressContainer.style.display = 'none';
+
+      if (exportCancelled) {
+        chunks.length = 0;
+        statusText.textContent = 'Export cancel ho gaya.';
+        return;
+      }
+
+      const blob = new Blob(chunks, { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      
+      outputVideo.src = url;
+      downloadBtn.href = url;
+      downloadBtn.download = `youtube-hd-video-${Date.now()}.${ext}`;
+      resultBox.classList.remove('hidden');
+      resultBox.classList.add('flex');
+      statusText.textContent = `Video ready (${ext.toUpperCase()})!`;
+    }
+
+    // ============================================================
+    // TOAST (race-safe)
+    // ============================================================
+    function showToast(msg) {
+      statusText.textContent = msg;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (statusText.textContent === msg) statusText.textContent = '';
+        toastTimer = null;
+      }, 3000);
+    }
+
+    // ============================================================
+    // FILE LOADER
+    // ============================================================
+    function loadFilesAsImages(fileList) {
+      const files = Array.from(fileList);
+      return Promise.all(files.map(file => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }));
+    }
+
+    // ============================================================
+    // UPLOAD HANDLERS
+    // ============================================================
+    bgInput.addEventListener('change', async (e) => {
+      if (!e.target.files || e.target.files.length === 0) return;
+      bgNameText.textContent = 'Loading BGs...';
+      emptyHint.classList.add('hidden');
+      try {
+        const imgs = await loadFilesAsImages(e.target.files);
+        bgImages = bgImages.concat(imgs);
+        bgNameText.textContent = `${bgImages.length} BG photo(s)`;
+        updateBgStrip();
+        drawScene(ctx, canvas.width, canvas.height, 0);
+        statusText.textContent = `${bgImages.length} Background photos ready!`;
+      } catch (err) {
+        showToast('Background load fail.');
+      }
+      bgInput.value = '';
+    });
+
+    photoInput.addEventListener('change', async (e) => {
+      if (!e.target.files || e.target.files.length === 0) return;
+      fileNameText.textContent = 'Loading...';
+      emptyHint.classList.add('hidden');
+      try {
+        const imgs = await loadFilesAsImages(e.target.files);
+        loadedImages = loadedImages.concat(imgs);
+        fileNameText.textContent = `${loadedImages.length} Front photo(s)`;
+        updatePhotoStrip();
+        drawScene(ctx, canvas.width, canvas.height, 0);
+        statusText.textContent = 'Front photos ready!';
+      } catch (err) {
+        showToast('Front photos load fail.');
+      }
+      photoInput.value = '';
+    });
+
+    // ============================================================
+    // STRIP UI
+    // ============================================================
+    function updateBgStrip() {
+      bgStrip.innerHTML = '';
+      if (bgImages.length === 0) {
+        bgStripWrapper.classList.add('hidden');
+        bgStripWrapper.classList.remove('flex');
+        bgNameText.textContent = 'Select Multiple BGs';
+        return;
+      }
+      bgStripWrapper.classList.remove('hidden');
+      bgStripWrapper.classList.add('flex');
+      
+      bgImages.forEach((img, idx) => {
+        const div = document.createElement('div');
+        div.className = 'relative shrink-0 w-16 h-10 rounded-lg overflow-hidden border border-orange-500/50 bg-black';
+        
+        const imageEl = document.createElement('img');
+        imageEl.src = img.src;
+        imageEl.className = 'w-full h-full object-cover';
+
+        const badge = document.createElement('span');
+        badge.textContent = idx + 1;
+        badge.className = 'absolute bottom-0 left-0 bg-black/75 text-orange-400 text-[9px] font-bold px-1';
+        
+        const btnDel = document.createElement('button');
+        btnDel.innerHTML = '×';
+        btnDel.className = 'absolute top-0 right-0 w-4 h-4 bg-red-600 text-white text-[10px] font-bold flex items-center justify-center rounded-bl-lg';
+        btnDel.onclick = () => {
+          bgImages.splice(idx, 1);
+          bgNameText.textContent = bgImages.length ? `${bgImages.length} BG photo(s)` : 'Select Multiple BGs';
+          updateBgStrip();
+          drawScene(ctx, canvas.width, canvas.height, 0);
+        };
+
+        div.appendChild(imageEl);
+        div.appendChild(badge);
+        div.appendChild(btnDel);
+        bgStrip.appendChild(div);
+      });
+    }
+
+    function updatePhotoStrip() {
+      photoStrip.innerHTML = '';
+      if (loadedImages.length === 0) {
+        photoStripWrapper.classList.add('hidden');
+        photoStripWrapper.classList.remove('flex');
+        fileNameText.textContent = 'Select Front Photos';
+        return;
+      }
+      photoStripWrapper.classList.remove('hidden');
+      photoStripWrapper.classList.add('flex');
+      
+      loadedImages.forEach((img, idx) => {
+        const div = document.createElement('div');
+        div.className = 'relative shrink-0 w-12 h-12 rounded-lg overflow-hidden border border-gray-700 bg-black';
+        
+        const imageEl = document.createElement('img');
+        imageEl.src = img.src;
+        imageEl.className = 'w-full h-full object-cover';
+        
+        const btnDel = document.createElement('button');
+        btnDel.innerHTML = '×';
+        btnDel.className = 'absolute top-0 right-0 w-4 h-4 bg-red-600 text-white text-[10px] font-bold flex items-center justify-center rounded-bl-lg';
+        btnDel.onclick = () => {
+          loadedImages.splice(idx, 1);
+          fileNameText.textContent = loadedImages.length ? `${loadedImages.length} Front photo(s)` : 'Select Front Photos';
+          updatePhotoStrip();
+          drawScene(ctx, canvas.width, canvas.height, 0);
+        };
+
+        div.appendChild(imageEl);
+        div.appendChild(btnDel);
+        photoStrip.appendChild(div);
+      });
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    durationInput.addEventListener('input', () => {
+      stopPreview();
+      updateLabels();
+    });
+    blurInput.addEventListener('input', updateLabels);
+    frontBlurInput.addEventListener('input', updateLabels);
+    frontOpacityInput.addEventListener('input', updateLabels);
+
+    promptInput.addEventListener('input', () => {
+      drawScene(ctx, canvas.width, canvas.height, 0);
+    });
+    
+    focusCycleToggle.addEventListener('change', (e) => {
+      enableFocusCycle = e.target.checked;
+      updateLabels();
+    });
+    
+    btnPreview.addEventListener('click', playPreview);
+    btnExport.addEventListener('click', exportVideo);
+    
+    btnCancel.addEventListener('click', () => {
+      exportCancelled = true;
+      statusText.textContent = 'Cancelling...';
+    });
+
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isExporting) return;
+        stopPreview();
+        document.querySelectorAll('.ratio-btn').forEach(b => {
+          b.classList.remove('bg-orange-500', 'text-white');
+          b.classList.add('text-gray-400');
+        });
+        btn.classList.remove('text-gray-400');
+        btn.classList.add('bg-orange-500', 'text-white');
+        currentAspect = btn.dataset.ratio;
+        updateCanvasSize();
+      });
+    });
+
+    document.querySelectorAll('input[name="effectType"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        drawScene(ctx, canvas.width, canvas.height, 0);
+      });
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      stopPreview();
+      exportCancelled = true;
+      isExporting = false;
+      bgImages = [];
+      loadedImages = [];
+      bgInput.value = '';
+      photoInput.value = '';
+      promptInput.value = '';
+      document.getElementById('effZoomPan').checked = true;
+      focusCycleToggle.checked = true;
+      enableFocusCycle = true;
+      durationInput.value = 60;
+      blurInput.value = 50;
+      frontBlurInput.value = 0;
+      frontOpacityInput.value = 100;
+      updateBgStrip();
+      updatePhotoStrip();
+      updateLabels();
+      emptyHint.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+      resultBox.classList.remove('flex');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      statusText.textContent = '';
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    updateCanvasSize();
+    updateLabels();
+  </script>
+</body>
+</html>
