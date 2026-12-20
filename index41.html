@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f9c935">
+    <title>SiwanRide - Bike Taxi, Auto, Cab & Parcel in Siwan, Bihar</title>
+    <style>
+        /* =========================================
+           CSS Reset & Theme Variables
+           Offline-first (Zero external CSS/Fonts)
+        ========================================= */
+        :root {
+            --primary: #f9c935;
+            --primary-hover: #eab925;
+            --ink: #1a1a1a;
+            --ink-light: #333333;
+            --ink-muted: #666666;
+            --bg: #ffffff;
+            --bg-soft: #fff9e6;
+            --bg-gray: #f5f5f5;
+            --border: #e5e5e5;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* =========================================
+           Buttons & Badges
+        ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--ink);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-dark {
+            background-color: var(--ink);
+            color: #ffffff;
+            border-bottom-right-radius: 0;
+        }
+
+        .btn-dark:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--ink);
+            color: var(--ink);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #ffffff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1fb858;
+        }
+
+        .section-title-wrap {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .section-underline {
+            display: block;
+            width: 72px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* =========================================
+           Sticky Header
+        ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-badge {
+            background-color: var(--primary);
+            color: var(--ink);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border-bottom-right-radius: 2px;
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 28px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #b48a00;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            position: relative;
+            background: var(--bg-gray);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--ink);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 800;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* =========================================
+           Hero Section & Booking Card
+        ========================================= */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-soft) 0%, #fffdf5 60%, #f9f3dc 100%);
+            padding: 32px 0 48px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ink);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--ink-light);
+            margin-bottom: 22px;
+        }
+
+        .booking-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .input-icon.pickup {
+            background-color: var(--success);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+        }
+
+        .input-icon.drop {
+            background-color: var(--danger);
+            border-radius: 3px;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+        }
+
+        .text-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px 0 38px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            color: var(--ink);
+            background: #fafafa;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--ink);
+            background: #ffffff;
+        }
+
+        .ride-selector-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 14px 0 8px;
+            display: block;
+        }
+
+        .ride-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .ride-option {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            cursor: pointer;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+
+        .ride-option.active {
+            border-color: var(--ink);
+            background: var(--bg-soft);
+            box-shadow: 0 2px 8px rgba(249, 201, 53, 0.35);
+        }
+
+        .ride-option-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--bg-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ride-option.active .ride-option-icon {
+            background: var(--primary);
+        }
+
+        .ride-option-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--ink);
+            display: block;
+        }
+
+        .ride-option-meta {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            display: block;
+        }
+
+        .fare-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-gray);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+            border: 1px dashed #d4d4d4;
+        }
+
+        .fare-label {
+            font-size: 0.82rem;
+            color: var(--ink-light);
+            font-weight: 600;
+        }
+
+        .fare-amount {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
+        .distance-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: var(--ink-light);
+        }
+
+        .distance-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--ink);
+        }
+
+        .hero-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--ink);
+            border-radius: 20px;
+            padding: 28px 20px;
+            color: #ffffff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 16px;
+        }
+
+        .stat-num {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-lbl {
+            font-size: 0.72rem;
+            opacity: 0.85;
+        }
+
+        /* =========================================
+           Services Grid
+        ========================================= */
+        .section {
+            padding: 48px 0;
+        }
+
+        .section-gray {
+            background-color: var(--bg-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .service-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--bg-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+        }
+
+        .service-card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .service-card p {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================
+           What We Offer (3 columns)
+        ========================================= */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .offer-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .offer-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .offer-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .offer-card p {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+        }
+
+        /* =========================================
+           Earn With Us (Captain Registration)
+        ========================================= */
+        .earn-section {
+            background: var(--ink);
+            color: #ffffff;
+            padding: 52px 0;
+        }
+
+        .earn-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .earn-section .section-title {
+            color: #ffffff;
+        }
+
+        .earn-form-card {
+            background: #242424;
+            border: 1px solid #383838;
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .earn-form-card label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #d4d4d4;
+            margin-bottom: 6px;
+        }
+
+        .earn-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #444;
+            background: #1a1a1a;
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .earn-input:focus {
+            border-color: var(--primary);
+        }
+
+        /* =========================================
+           Footer
+        ========================================= */
+        footer {
+            background: #111111;
+            color: #cccccc;
+            padding: 36px 0 24px;
+            font-size: 0.88rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2a2a2a;
+            padding-top: 18px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* =========================================
+           Modal Dialog (Download App)
+        ========================================= */
+        dialog.app-modal {
+            margin: auto;
+            width: calc(100% - 24px);
+            max-width: 680px;
+            border: none;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            background: #ffffff;
+            color: var(--ink);
+        }
+
+        dialog.app-modal::backdrop {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-gray);
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .modal-option {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            background: var(--bg-gray);
+        }
+
+        /* =========================================
+           Booking History Slide Drawer
+        ========================================= */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 200;
+            display: none;
+        }
+
+        .drawer-overlay.open {
+            display: block;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 380px;
+            background: #ffffff;
+            z-index: 201;
+            transform: translateX(100%);
+            transition: transform 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--primary);
+        }
+
+        .drawer-body {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            background: var(--bg-gray);
+        }
+
+        .history-item {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--ink);
+            color: var(--primary);
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            z-index: 300;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================
+           Responsive Breakpoints
+        ========================================= */
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            .offer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .modal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .nav-links {
+                display: flex;
+            }
+            .hero-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 48px;
+            }
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+            .earn-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         1. Sticky Header
+    ========================================= -->
+    <header>
+        <div class="container header-inner">
+            <a href="#home" class="logo" aria-label="SiwanRide Home">
+                <span class="logo-badge">SiwanRide</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#offer">What We Offer</a>
+                <a href="#earn">Earn With Us</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="openHistoryBtn" aria-label="Booking History" title="Booking History">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="badge-count" id="historyCount">0</span>
+                </button>
+                <button type="button" class="btn btn-dark" id="openDownloadBtn" style="padding: 9px 16px; font-size: 0.85rem;">
+                    Download App
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================
+             2. Hero Section with Booking Form
+        ========================================= -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                        Siwan, Bihar • Instant WhatsApp Booking
+                    </div>
+                    <h1>Quick, Affordable rides at your doorstep</h1>
+                    <p class="hero-sub">Bike-Taxi, Auto, Cab & Parcel delivery across Siwan Junction, Hospital Road, Darbar Road, Maharajganj & nearby areas.</p>
+
+                    <form class="booking-card" id="bookingForm">
+                        <div class="input-group">
+                            <span class="input-icon pickup" aria-hidden="true"></span>
+                            <input type="text" id="pickupInput" class="text-input" placeholder="Enter Pickup Location (e.g. Siwan Junction)" list="siwanPlaces" required>
+                        </div>
+
+                        <div class="input-group">
+                            <span class="input-icon drop" aria-hidden="true"></span>
+                            <input type="text" id="dropInput" class="text-input" placeholder="Enter Drop Location (e.g. Hospital Road)" list="siwanPlaces" required>
+                        </div>
+
+                        <!-- Popular Siwan Locations for quick offline autocomplete -->
+                        <datalist id="siwanPlaces">
+                            <option value="Siwan Junction Railway Station"></option>
+                            <option value="Sadar Hospital Siwan"></option>
+                            <option value="Darbar Road Market"></option>
+                            <option value="Babunia More"></option>
+                            <option value="Tarwara More"></option>
+                            <option value="Shrinagar Siwan"></option>
+                            <option value="D.A.V. College Siwan"></option>
+                            <option value="Mairwa Road"></option>
+                            <option value="Maharajganj Road"></option>
+                            <option value="JP Chowk Siwan"></option>
+                        </datalist>
+
+                        <div class="distance-row">
+                            <label for="distanceRange"><strong>Est. Distance:</strong> <span id="distanceVal">4</span> km</label>
+                            <input type="range" id="distanceRange" min="1" max="30" value="4">
+                        </div>
+
+                        <span class="ride-selector-label">Select Ride Type</span>
+                        <div class="ride-options" id="rideOptions">
+                            <button type="button" class="ride-option active" data-type="Bike-Taxi" data-base="15" data-perkm="7">
+                                <span class="ride-option-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                                </span>
+                                <span>
+                                    <span class="ride-option-name">Bike-Taxi</span>
+                                    <span class="ride-option-meta">Fastest • 1 person</span>
+                                </span>
+                            </button>
+
+                            <button type="button" class="ride-option" data-type="Auto" data-base="25" data-perkm="12">
+                                <span class="ride-option-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4v4a2 2 0 0 1-2 2h-1"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+                                </span>
+                                <span>
+                                    <span class="ride-option-name">Auto</span>
+                                    <span class="ride-option-meta">Up to 3 people</span>
+                                </span>
+                            </button>
+
+                            <button type="button" class="ride-option" data-type="Cab" data-base="50" data-perkm="16">
+                                <span class="ride-option-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                                </span>
+                                <span>
+                                    <span class="ride-option-name">Cab</span>
+                                    <span class="ride-option-meta">AC Comfort • 4 seats</span>
+                                </span>
+                            </button>
+
+                            <button type="button" class="ride-option" data-type="Parcel" data-base="20" data-perkm="9">
+                                <span class="ride-option-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                                </span>
+                                <span>
+                                    <span class="ride-option-name">Parcel</span>
+                                    <span class="ride-option-meta">Quick local delivery</span>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="fare-row">
+                            <span class="fare-label">Estimated Fare (<span id="selectedTypeLabel">Bike-Taxi</span>)</span>
+                            <span class="fare-amount">₹<span id="fareDisplay">43</span></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px; font-size: 1.05rem;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.15 1.59 5.96L0 24l6.26-1.64a11.94 11.94 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.43 9.84-9.92 9.84zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                            Book Ride on WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Offline SVG Illustration Card -->
+                <div class="hero-visual">
+                    <svg width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SiwanRide Illustration">
+                        <rect x="10" y="128" width="220" height="6" rx="3" fill="#f9c935"/>
+                        <rect x="30" y="120" width="40" height="4" rx="2" fill="#444"/>
+                        <rect x="150" y="120" width="55" height="4" rx="2" fill="#444"/>
+                        <circle cx="72" cy="108" r="20" stroke="#f9c935" stroke-width="6" fill="#222"/>
+                        <circle cx="168" cy="108" r="20" stroke="#f9c935" stroke-width="6" fill="#222"/>
+                        <path d="M72 108L102 74H142L168 108" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M128 54H152L142 74" stroke="#f9c935" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="92" y="58" width="32" height="14" rx="6" fill="#f9c935"/>
+                        <circle cx="120" cy="36" r="14" fill="#f9c935"/>
+                        <path d="M112 36H128" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                    <h2 style="font-size: 1.3rem; margin-top: 10px;">Zero App Download Needed</h2>
+                    <p style="font-size: 0.88rem; color: #cccccc; max-width: 280px; margin-top: 6px;">Works offline on any smartphone. Book directly via WhatsApp with transparent Siwan fares.</p>
+                    <div class="hero-visual-stats">
+                        <div>
+                            <div class="stat-num">5 Min</div>
+                            <div class="stat-lbl">Avg Pickup</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">₹15</div>
+                            <div class="stat-lbl">Starting Fare</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">24×7</div>
+                            <div class="stat-lbl">Siwan Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             3. Our Services Grid
+        ========================================= -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">Our Services</h2>
+                    <span class="section-underline"></span>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                        </div>
+                        <h3>Bike-Taxi</h3>
+                        <p>Beat Siwan traffic and reach the station or market quicker at the lowest fare.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4v4a2 2 0 0 1-2 2h-1"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+                        </div>
+                        <h3>Auto</h3>
+                        <p>Everyday autos at your doorstep for family rides, college, and hospital visits.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                        </div>
+                        <h3>Cab</h3>
+                        <p>Comfortable AC cabs for Siwan city, Gopalganj, Chhapra, or airport drops.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        </div>
+                        <h3>Parcel</h3>
+                        <p>Send documents, tiffins, medicines, or packages safely across town.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <h3>Travel & Stay</h3>
+                        <p>Outstation round trips and reliable hotel pickup/drop packages.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </div>
+                        <h3>Local Delivery</h3>
+                        <p>Quick pick-up and drop from local grocery, bakery, and hardware stores.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             4. What We Offer (3-Column)
+        ========================================= -->
+        <section class="section section-gray" id="offer">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <h2 class="section-title">What We Offer</h2>
+                    <span class="section-underline"></span>
+                </div>
+
+                <div class="offer-grid">
+                    <div class="offer-card">
+                        <div class="offer-num">01</div>
+                        <h3>Quick Pickup</h3>
+                        <p>Pickups within minutes that save you time on every ride. A trusted SiwanRide Captain is always nearby when you need to move.</p>
+                    </div>
+
+                    <div class="offer-card">
+                        <div class="offer-num">02</div>
+                        <h3>Best Fares</h3>
+                        <p>Transparent, pocket-friendly prices designed for everyday travel in Siwan. No hidden surge charges.</p>
+                    </div>
+
+                    <div class="offer-card">
+                        <div class="offer-num">03</div>
+                        <h3>Never Too Far</h3>
+                        <p>Serving Siwan town, railway station, bus stand, colleges, hospitals, and surrounding blocks with reliable local captains.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             5. Earn With Us (Captain Registration)
+        ========================================= -->
+        <section class="earn-section" id="earn">
+            <div class="container earn-grid">
+                <div>
+                    <div class="section-title-wrap">
+                        <h2 class="section-title">Earn with SiwanRide</h2>
+                        <span class="section-underline"></span>
+                    </div>
+                    <p style="font-size: 1.1rem; color: #e5e5e5; margin-bottom: 18px;">
+                        Become a SiwanRide Captain. Ride when you want, work how you want, and earn daily on your own terms with your Bike, Auto, or Cab.
+                    </p>
+                    <ul style="list-style: none; display: grid; gap: 10px; color: #f9c935; font-weight: 600; font-size: 0.95rem;">
+                        <li>✓ Zero joining fee for local Siwan captains</li>
+                        <li>✓ Flexible timing — part-time or full-time</li>
+                        <li>✓ Direct cash & UPI payments from passengers</li>
+                    </ul>
+                </div>
+
+                <form class="earn-form-card" id="captainForm">
+                    <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: var(--primary);">Quick Captain Registration</h3>
+
+                    <label for="capName">Full Name</label>
+                    <input type="text" id="capName" class="earn-input" placeholder="Enter your name" required>
+
+                    <label for="capPhone">Mobile / WhatsApp Number</label>
+                    <input type="tel" id="capPhone" class="earn-input" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+
+                    <label for="capVehicle">Vehicle Type</label>
+                    <select id="capVehicle" class="earn-input" required>
+                        <option value="Bike-Taxi">Bike / Scooter</option>
+                        <option value="Auto">Auto Rickshaw</option>
+                        <option value="Cab">Car / Cab</option>
+                        <option value="Delivery">Parcel Delivery Only</option>
+                    </select>
+
+                    <label for="capArea">Base Area in Siwan</label>
+                    <input type="text" id="capArea" class="earn-input" placeholder="e.g. Babunia More, Tarwara" required>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                        Register & Send on WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         Footer
+    ========================================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: #fff; margin-bottom: 10px;">
+                        <span class="logo-badge">SiwanRide</span>
+                    </div>
+                    <p style="max-width: 340px; color: #aaa;">
+                        Siwan's local offline-first Bike-Taxi, Auto, Cab & Parcel booking web app. Fast, safe, and affordable rides right from your browser.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 10px;">Quick Links</h4>
+                    <div style="display: grid; gap: 6px;">
+                        <a href="#home">Book a Ride</a>
+                        <a href="#services">Our Services</a>
+                        <a href="#offer">What We Offer</a>
+                        <a href="#earn">Become a Captain</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 10px;">Contact Booking Desk</h4>
+                    <p>Siwan, Bihar 841226</p>
+                    <p style="color: var(--primary); font-weight: 700; margin-top: 4px;">WhatsApp: +91 87972 21991</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 SiwanRide Local Mobility. Offline-First Web Application.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         Download App Modal Dialog
+    ========================================= -->
+    <dialog class="app-modal" id="downloadModal">
+        <button type="button" class="modal-close" id="closeDownloadBtn" aria-label="Close modal">×</button>
+        <h2 style="font-size: 1.4rem; font-weight: 900;">Get SiwanRide on Your Phone</h2>
+        <p style="font-size: 0.9rem; color: var(--ink-muted); margin-top: 4px;">
+            This app works offline! Add it to your Home Screen from Chrome menu ("Add to Home screen").
+        </p>
+        <div class="modal-grid">
+            <div class="modal-option">
+                <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Customer App</h3>
+                <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 14px;">Book Bike-Taxi, Auto, Cab & Parcel in 10 seconds.</p>
+                <a href="https://wa.me/918797221991?text=Hi%20SiwanRide%2C%20please%20send%20me%20the%20Customer%20App%20link." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                    Get via WhatsApp
+                </a>
+            </div>
+            <div class="modal-option">
+                <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Captain App</h3>
+                <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 14px;">Attach your Bike/Auto/Cab and start earning in Siwan.</p>
+                <a href="#earn" id="modalCaptainLink" class="btn btn-dark" style="width: 100%; border-radius: 999px;">
+                    Register as Captain
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- =========================================
+         Booking History Slide Drawer
+    ========================================= -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer" id="historyDrawer" aria-label="Booking History">
+        <div class="drawer-header">
+            <h2 style="font-size: 1.1rem; font-weight: 900;">Recent Bookings</h2>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" id="clearHistoryBtn" style="background: rgba(0,0,0,0.1); border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">Clear</button>
+                <button type="button" id="closeHistoryBtn" style="background: none; border: none; font-size: 1.5rem; font-weight: 700; cursor: pointer; line-height: 1;">×</button>
+            </div>
+        </div>
+        <div class="drawer-body" id="historyList">
+            <!-- Populated by JS -->
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- =========================================
+         Application Logic (Offline-First JS)
+    ========================================= -->
+    <script>
+        (function () {
+            const WHATSAPP_NUMBER = '918797221991';
+            const STORAGE_RIDES_KEY = 'siwanride_bookings_v1';
+            const STORAGE_CAPTAINS_KEY = 'siwanride_captains_v1';
+
+            // Ride State
+            let selectedRide = { type: 'Bike-Taxi', base: 15, perKm: 7 };
+
+            // DOM Elements
+            const rideButtons = document.querySelectorAll('.ride-option');
+            const distanceRange = document.getElementById('distanceRange');
+            const distanceVal = document.getElementById('distanceVal');
+            const selectedTypeLabel = document.getElementById('selectedTypeLabel');
+            const fareDisplay = document.getElementById('fareDisplay');
+            const bookingForm = document.getElementById('bookingForm');
+            const pickupInput = document.getElementById('pickupInput');
+            const dropInput = document.getElementById('dropInput');
+
+            const downloadModal = document.getElementById('downloadModal');
+            const openDownloadBtn = document.getElementById('openDownloadBtn');
+            const closeDownloadBtn = document.getElementById('closeDownloadBtn');
+            const modalCaptainLink = document.getElementById('modalCaptainLink');
+
+            const openHistoryBtn = document.getElementById('openHistoryBtn');
+            const closeHistoryBtn = document.getElementById('closeHistoryBtn');
+            const drawerOverlay = document.getElementById('drawerOverlay');
+            const historyDrawer = document.getElementById('historyDrawer');
+            const historyList = document.getElementById('historyList');
+            const historyCount = document.getElementById('historyCount');
+            const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+            const captainForm = document.getElementById('captainForm');
+            const toastEl = document.getElementById('toast');
+
+            // Utility: Toast notification
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2800);
+            }
+
+            // Utility: Fare calculation
+            function calculateFare() {
+                const km = Number(distanceRange.value) || 1;
+                distanceVal.textContent = km;
+                const fare = selectedRide.base + (km * selectedRide.perKm);
+                selectedTypeLabel.textContent = selectedRide.type;
+                fareDisplay.textContent = fare;
+                return { km, fare };
+            }
+
+            // Ride selector buttons
+            rideButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    rideButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedRide = {
+                        type: btn.dataset.type,
+                        base: Number(btn.dataset.base),
+                        perKm: Number(btn.dataset.perkm)
+                    };
+                    calculateFare();
+                });
+            });
+
+            distanceRange.addEventListener('input', calculateFare);
+
+            // LocalStorage Helpers
+            function getBookings() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_RIDES_KEY)) || [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveBookings(list) {
+                try {
+                    localStorage.setItem(STORAGE_RIDES_KEY, JSON.stringify(list));
+                } catch (e) {
+                    console.error('Could not save bookings', e);
+                }
+            }
+
+            function renderHistory() {
+                const bookings = getBookings();
+                historyCount.textContent = bookings.length;
+
+                if (bookings.length === 0) {
+                    historyList.innerHTML = '<p style="text-align:center;color:#666;padding:30px 10px;font-size:0.9rem;">No bookings saved yet. Book your first ride to see it here!</p>';
+                    return;
+                }
+
+                historyList.innerHTML = bookings.map((b) => {
+                    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                        `Hello SiwanRide! I want to re-book:\nRide: ${b.type}\nPickup: ${b.pickup}\nDrop: ${b.drop}\nDistance: ~${b.km} km\nEst. Fare: ₹${b.fare}`
+                    )}`;
+                    return `
+                        <div class="history-item">
+                            <div class="history-top">
+                                <span>${escapeHtml(b.type)}</span>
+                                <span style="color:#16a34a;">₹${escapeHtml(String(b.fare))}</span>
+                            </div>
+                            <div style="margin-bottom:4px;"><strong>From:</strong> ${escapeHtml(b.pickup)}</div>
+                            <div style="margin-bottom:6px;"><strong>To:</strong> ${escapeHtml(b.drop)}</div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:#666;">
+                                <span>${escapeHtml(b.time)} • ${b.km} km</span>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#1a1a1a;font-weight:700;text-decoration:underline;">Re-book</a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, (m) => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[m]));
+            }
+
+            // Booking Form Submit -> Save to localStorage + Open WhatsApp
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pickup = pickupInput.value.trim();
+                const drop = dropInput.value.trim();
+                if (!pickup || !drop) {
+                    showToast('Please enter both Pickup and Drop locations');
+                    return;
+                }
+
+                const { km, fare } = calculateFare();
+                const booking = {
+                    id: Date.now(),
+                    type: selectedRide.type,
+                    pickup,
+                    drop,
+                    km,
+                    fare,
+                    time: new Date().toLocaleString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })
+                };
+
+                const bookings = getBookings();
+                bookings.unshift(booking);
+                saveBookings(bookings.slice(0, 25)); // keep latest 25
+                renderHistory();
+
+                const message = [
+                    '🚖 *New Ride Booking - SiwanRide*',
+                    `• *Ride Type:* ${booking.type}`,
+                    `• *Pickup:* ${booking.pickup}`,
+                    `• *Drop:* ${booking.drop}`,
+                    `• *Est. Distance:* ~${booking.km} km`,
+                    `• *Est. Fare:* ₹${booking.fare}`,
+                    'Please confirm driver availability.'
+                ].join('\n');
+
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                showToast('Booking saved! Opening WhatsApp...');
+                window.open(waLink, '_blank', 'noopener,noreferrer');
+            });
+
+            // Captain Registration Form -> Save to localStorage + WhatsApp
+            captainForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const lead = {
+                    id: Date.now(),
+                    name: document.getElementById('capName').value.trim(),
+                    phone: document.getElementById('capPhone').value.trim(),
+                    vehicle: document.getElementById('capVehicle').value,
+                    area: document.getElementById('capArea').value.trim(),
+                    time: new Date().toLocaleString('en-IN')
+                };
+
+                try {
+                    const existing = JSON.parse(localStorage.getItem(STORAGE_CAPTAINS_KEY)) || [];
+                    existing.unshift(lead);
+                    localStorage.setItem(STORAGE_CAPTAINS_KEY, JSON.stringify(existing));
+                } catch (err) {
+                    console.error(err);
+                }
+
+                const msg = [
+                    '🛵 *New Captain Registration - SiwanRide*',
+                    `• *Name:* ${lead.name}`,
+                    `• *Phone:* ${lead.phone}`,
+                    `• *Vehicle:* ${lead.vehicle}`,
+                    `• *Area:* ${lead.area}, Siwan`
+                ].join('\n');
+
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+                showToast('Captain details saved! Opening WhatsApp...');
+                captainForm.reset();
+                window.open(waLink, '_blank', 'noopener,noreferrer');
+            });
+
+            // Download Modal Handlers
+            openDownloadBtn.addEventListener('click', () => {
+                if (typeof downloadModal.showModal === 'function') {
+                    downloadModal.showModal();
+                } else {
+                    downloadModal.setAttribute('open', 'open');
+                }
+            });
+
+            closeDownloadBtn.addEventListener('click', () => downloadModal.close());
+            modalCaptainLink.addEventListener('click', () => downloadModal.close());
+            downloadModal.addEventListener('click', (e) => {
+                if (e.target === downloadModal) downloadModal.close();
+            });
+
+            // History Drawer Handlers
+            function openDrawer() {
+                historyDrawer.classList.add('open');
+                drawerOverlay.classList.add('open');
+            }
+            function closeDrawer() {
+                historyDrawer.classList.remove('open');
+                drawerOverlay.classList.remove('open');
+            }
+            openHistoryBtn.addEventListener('click', openDrawer);
+            closeHistoryBtn.addEventListener('click', closeDrawer);
+            drawerOverlay.addEventListener('click', closeDrawer);
+
+            clearHistoryBtn.addEventListener('click', () => {
+                saveBookings([]);
+                renderHistory();
+                showToast('Booking history cleared');
+            });
+
+            // Initial Render
+            calculateFare();
+            renderHistory();
+        })();
+    </script>
+</body>
+</html>
