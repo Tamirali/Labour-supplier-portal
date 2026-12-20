@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f9c935">
+    <title>SiwanRide - 100 KM Bike, Auto &amp; Cab App</title>
+    <style>
+        /* =========================================
+           1. Core Theme & Reset (Offline-First)
+        ========================================= */
+        :root {
+            --primary: #f9c935;
+            --primary-dark: #e5b41e;
+            --ink: #1a1a1a;
+            --muted: #666666;
+            --bg: #f4f5f7;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --green: #16a34a;
+            --red: #e11d48;
+            --blue: #1d4ed8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #e5e7eb;
+            color: var(--ink);
+            overflow: hidden;
+        }
+
+        /* Mobile-first App Shell */
+        .app-shell {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            margin: 0 auto;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 32px rgba(0, 0, 0, 0.18);
+        }
+
+        /* =========================================
+           2. Interactive SVG Map Section
+        ========================================= */
+        .map-section {
+            position: relative;
+            width: 100%;
+            flex: 0 0 43%;
+            min-height: 230px;
+            background: #eef2f6;
+            overflow: hidden;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Top Brand Pill (Tap 5x quickly for Admin PIN) */
+        .app-top-brand {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 25;
+            background: rgba(26, 26, 26, 0.94);
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+            user-select: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Floating Pickup & Drop Pills */
+        .map-top-bar {
+            position: absolute;
+            top: 38px;
+            left: 10px;
+            right: 10px;
+            z-index: 20;
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .icon-circle-btn {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: var(--white);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            align-self: center;
+        }
+
+        .loc-pills-wrap {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            gap: 6px;
+        }
+
+        .loc-pill {
+            flex: 1;
+            min-width: 0;
+            background: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 6px 9px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .loc-pill-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .loc-pill-label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.63rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+
+        .loc-pill-label.pickup { color: var(--green); }
+        .loc-pill-label.drop { color: var(--red); }
+
+        .loc-pill-value {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .dot.green { background: var(--green); }
+        .dot.red { background: var(--red); }
+
+        /* Captain Live Tracking Banner */
+        .captain-banner {
+            position: absolute;
+            top: 90px;
+            left: 12px;
+            right: 12px;
+            z-index: 24;
+            background: rgba(26, 26, 26, 0.94);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 9px 12px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+        .captain-banner.show {
+            display: flex;
+        }
+
+        /* Map Bottom Floating Controls */
+        .map-bottom-controls {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            z-index: 18;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .rider-mini-badge {
+            background: var(--ink);
+            color: var(--primary);
+            border: none;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .mode-pill-btn {
+            background: var(--white);
+            color: var(--ink);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gps-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: var(--white);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           3. Bottom Sheet Ride Selector
+        ========================================= */
+        .bottom-sheet {
+            flex: 1;
+            min-height: 0;
+            background: var(--white);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            margin-top: -12px;
+            z-index: 19;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            border-radius: 999px;
+            background: #d1d5db;
+            margin: 8px auto 4px;
+            flex-shrink: 0;
+        }
+
+        .sheet-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 12px 10px;
+        }
+
+        .ride-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .ride-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 10px;
+            border-radius: 12px;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .ride-row:hover {
+            background: #f9fafb;
+        }
+
+        .ride-row.active {
+            background: #fff9db;
+            border-color: var(--primary);
+        }
+
+        .ride-row-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .ride-icon-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ride-icon-circle.plus {
+            border: 2px solid var(--ink);
+        }
+
+        .ride-title-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .ride-name {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .ride-eta {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .km-badge {
+            background: rgba(22, 163, 74, 0.14);
+            color: #15803d;
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .ride-sub {
+            font-size: 0.74rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .ride-price {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+
+        .ride-price-old {
+            font-size: 0.76rem;
+            color: #9ca3af;
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
+        .sheet-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 8px 0;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 6px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .option-row:hover {
+            background: #f9fafb;
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .option-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .option-icon.coupon { background: #dcfce7; color: #15803d; }
+        .option-icon.pay { background: #16a34a; color: #ffffff; font-weight: 900; }
+
+        .promo-badge {
+            background: #fef3c7;
+            color: #b45309;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        /* Rider Account WhatsApp Banner */
+        .rider-strip {
+            margin-top: 6px;
+            background: #fff9db;
+            border: 1px solid #f9c935;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.72rem;
+            color: var(--ink);
+        }
+
+        .rider-strip-btn {
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .lock-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: rgba(26, 26, 26, 0.35);
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sticky Action Footer */
+        .sheet-footer {
+            padding: 10px 12px 14px;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-later {
+            width: 56px;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--ink);
+            font-size: 0.68rem;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-book-main {
+            flex: 1;
+            height: 46px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: var(--ink);
+            font-size: 0.96rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(249, 201, 53, 0.45);
+            transition: transform 0.1s, background 0.15s;
+        }
+
+        .btn-book-main:active {
+            transform: scale(0.98);
+        }
+
+        /* Searching / Live Tracking View */
+        .searching-view {
+            display: none;
+            flex: 1;
+            padding: 20px 16px;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;
+        }
+        .searching-view.active {
+            display: flex;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .progress-fill {
+            width: 42%;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 999px;
+            animation: slideLoad 1.4s infinite ease-in-out;
+        }
+
+        @keyframes slideLoad {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(260%); }
+        }
+
+        /* =========================================
+           4. Modals, Tabs, Cards & Status Chips
+        ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 480px;
+            max-height: 86dvh;
+            overflow-y: auto;
+            background: var(--white);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 16px 14px 24px;
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .modal-header h3 {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
+        .btn-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: #f3f4f6;
+            color: var(--ink);
+            font-size: 1.2rem;
+            line-height: 1;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 42px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 0 12px;
+            font-size: 0.88rem;
+            color: var(--ink);
+            background: var(--white);
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249, 201, 53, 0.25);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .place-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 8px;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .place-item:hover {
+            background: #fff9db;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            background: #f3f4f6;
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px 6px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #555555;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--ink);
+            color: var(--primary);
+        }
+
+        .status-chip {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .status-chip.pending { background: #fef3c7; color: #b45309; }
+        .status-chip.accepted { background: #dbeafe; color: #1d4ed8; }
+        .status-chip.completed { background: #dcfce7; color: #15803d; }
+        .status-chip.active { background: #dcfce7; color: #15803d; }
+        .status-chip.inactive { background: #fee2e2; color: #b91c1c; }
+
+        .btn-sm {
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-sm.primary { background: var(--primary); color: var(--ink); }
+        .btn-sm.dark { background: var(--ink); color: #ffffff; }
+        .btn-sm.green { background: #16a34a; color: #ffffff; }
+        .btn-sm.red { background: #ef4444; color: #ffffff; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+        }
+        .stat-card .num {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--ink);
+        }
+        .stat-card .lbl {
+            font-size: 0.66rem;
+            color: #666666;
+            font-weight: 700;
+        }
+
+        .history-card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 76px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            background: rgba(26, 26, 26, 0.94);
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- =========================================
+         1. Interactive Siwan 100 KM Map View
+    ========================================= -->
+    <div class="map-section">
+        <!-- Brand Pill (Tap 5 times quickly to unlock hidden Admin Panel) -->
+        <div class="app-top-brand" id="brandLogoTap" title="Tap 5 times for Owner Admin">
+            <span>SiwanRide</span>
+            <span style="color:#ffffff;font-weight:700;font-size:0.64rem;">• 100 KM</span>
+        </div>
+
+        <!-- Top Floating Pickup / Drop Pills -->
+        <div class="map-top-bar">
+            <button type="button" class="icon-circle-btn" id="historyBtn" title="Ride History" aria-label="Ride History">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 8v4l3 3"/>
+                    <circle cx="12" cy="12" r="9"/>
+                </svg>
+            </button>
+
+            <div class="loc-pills-wrap">
+                <div class="loc-pill" id="pickupPill">
+                    <div class="loc-pill-content">
+                        <div class="loc-pill-label pickup"><span class="dot green"></span>Pick Up</div>
+                        <div class="loc-pill-value" id="pickupDisplay">Siwan Junction</div>
+                    </div>
+                    <span style="font-size:0.9rem;color:#999;">›</span>
+                </div>
+
+                <div class="loc-pill" id="dropPill">
+                    <div class="loc-pill-content">
+                        <div class="loc-pill-label drop"><span class="dot red"></span>Drop Off</div>
+                        <div class="loc-pill-value" id="dropDisplay">Hospital More</div>
+                    </div>
+                    <span style="font-size:0.9rem;color:#999;">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Captain Banner (After Booking) -->
+        <div class="captain-banner" id="captainBanner">
+            <div>
+                <div style="font-size:0.78rem;font-weight:800;color:#f9c935;">Ride Request Sent!</div>
+                <div style="font-size:0.7rem;opacity:0.9;" id="captainBannerText">Captain will contact you shortly</div>
+            </div>
+            <button type="button" class="btn-sm primary" id="bannerResetBtn">New Ride</button>
+        </div>
+
+        <!-- Offline Interactive SVG Map of Siwan & 100 KM Radius -->
+        <svg class="map-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="Siwan 100 KM interactive map">
+            <!-- Map Background Grid & Areas -->
+            <rect width="400" height="300" fill="#eef2f6"/>
+            <path d="M0,70 Q110,45 210,80 T400,60 L400,0 L0,0 Z" fill="#e5eef7"/>
+            <path d="M260,210 Q320,180 400,220 L400,300 L240,300 Z" fill="#dcfce7" opacity="0.55"/>
+            <circle cx="200" cy="150" r="120" fill="none" stroke="#f9c935" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.7"/>
+            <text x="200" y="290" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">Siwan City • 100 KM Radius Coverage</text>
+
+            <!-- Roads Network -->
+            <g stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round">
+                <path d="M0,155 L400,155"/>
+                <path d="M200,0 L200,300"/>
+                <path d="M40,40 L360,260"/>
+                <path d="M350,30 L50,270"/>
+                <path d="M80,155 Q160,95 265,102 T315,130"/>
+            </g>
+            <g stroke="#cbd5e1" stroke-width="1" fill="none">
+                <path d="M0,155 L400,155"/>
+                <path d="M200,0 L200,300"/>
+            </g>
+
+            <!-- Landmark Labels -->
+            <g font-size="8" font-weight="700" fill="#64748b">
+                <text x="58" y="140">Mairwa</text>
+                <text x="205" y="28">Gopalganj</text>
+                <text x="275" y="68">Barharia</text>
+                <text x="320" y="182">Maharajganj</text>
+                <text x="335" y="284">Chapra</text>
+                <text x="28" y="205">Darauli</text>
+            </g>
+
+            <!-- Dynamic Route Line -->
+            <path id="routeLine" d="M80,155 Q195,90 315,130" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-dasharray="7,5" stroke-linecap="round"/>
+
+            <!-- Animated Nearby Vehicles -->
+            <g id="vehiclesLayer"></g>
+
+            <!-- Pickup Pin (Green) -->
+            <g id="pickupPin" transform="translate(80,155)">
+                <circle r="13" fill="#16a34a" opacity="0.22"/>
+                <circle r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+            </g>
+
+            <!-- Drop Pin (Red) -->
+            <g id="dropPin" transform="translate(315,130)">
+                <circle r="13" fill="#e11d48" opacity="0.22"/>
+                <circle r="7" fill="#e11d48" stroke="#ffffff" stroke-width="2.5"/>
+            </g>
+        </svg>
+
+        <!-- Bottom Floating Controls on Map -->
+        <div class="map-bottom-controls">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="rider-mini-badge" id="openRiderModalBtn">
+                    Join: 8797221991
+                </button>
+                <button type="button" class="mode-pill-btn" id="openRiderModeBtn">
+                    Rider Mode
+                </button>
+            </div>
+            <button type="button" class="gps-btn" id="recenterBtn" title="Recenter Map" aria-label="Recenter Map">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 1v2M12 21v2M1 12h2M21 12h2"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================
+         2. Bottom Sheet Ride Selector
+    ========================================= -->
+    <div class="bottom-sheet" id="selectionView">
+        <div class="sheet-handle"></div>
+        <div class="sheet-scroll">
+            <div class="ride-list" id="rideList"></div>
+
+            <div class="sheet-divider"></div>
+
+            <!-- Coupon Code Row -->
+            <div class="option-row" id="couponRow">
+                <div class="option-left">
+                    <span class="option-icon coupon">%</span>
+                    <span id="couponLabel">Apply Coupon Code</span>
+                </div>
+                <span class="promo-badge" id="couponBadge">SIWAN25</span>
+            </div>
+
+            <!-- Payment Mode Row -->
+            <div class="option-row" id="paymentRow">
+                <div class="option-left">
+                    <span class="option-icon pay">₹</span>
+                    <div>
+                        <div id="paymentLabel">Cash / UPI</div>
+                        <div style="font-size:0.7rem;color:#777;font-weight:500;">Pay directly to Rider after ride</div>
+                    </div>
+                </div>
+                <span style="font-size:0.85rem;color:#999;">▾</span>
+            </div>
+
+            <!-- Rider Account WhatsApp Banner -->
+            <div class="rider-strip">
+                <span id="riderStripText">Rider Account WhatsApp: <strong>8797221991</strong></span>
+                <div style="display:flex;align-items:center;gap:4px;">
+                    <a id="riderStripWaLink" href="https://wa.me/918797221991?text=Hello%20SiwanRide!%20Mujhe%20Rider%20Account%20open%20karwana%20hai." target="_blank" rel="noopener noreferrer" class="rider-strip-btn">WhatsApp</a>
+                    <button type="button" class="lock-dot" id="subtleLockBtn" title="Owner Admin" aria-label="Owner Admin">🔒</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Footer Book Button -->
+        <div class="sheet-footer">
+            <button type="button" class="btn-later" id="laterBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>Later</span>
+            </button>
+            <button type="button" class="btn-book-main" id="bookRideBtn">Book Bike</button>
+        </div>
+    </div>
+
+    <!-- Live Booking / Tracking View -->
+    <div class="searching-view" id="searchingView">
+        <div style="font-size:0.76rem;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:0.6px;">Booking Logged Successfully</div>
+        <h2 style="font-size:1.25rem;font-weight:900;color:#1a1a1a;" id="searchingRideTitle">Bike ride (₹30)</h2>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p style="font-size:0.82rem;color:#555;">Aapki booking Owner WhatsApp aur Rider panel par save ho chuki hai.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-book-main" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#16a34a;color:#fff;box-shadow:none;">
+                Send on WhatsApp Again
+            </a>
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-sm dark" id="tripDetailsBtn" style="flex:1;height:40px;">Trip Details</button>
+                <button type="button" class="btn-sm red" id="cancelSearchBtn" style="flex:1;height:40px;">Back / New Ride</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- =========================================
+     3. All Modals
+========================================= -->
+
+<!-- 3A. Location Picker Modal -->
+<div class="modal-backdrop" id="locationModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3 id="locModalTitle">Select Pick Up Location</h3>
+            <button type="button" class="btn-close" data-close="locationModal">×</button>
+        </div>
+        <input type="text" class="form-input" id="locSearchInput" placeholder="Search Siwan / 100 KM town or village...">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;background:#f9fafb;padding:8px;border-radius:10px;border:1px solid #e5e7eb;">
+            <span style="font-size:0.74rem;font-weight:700;color:#444;white-space:nowrap;">Custom KM (1-100):</span>
+            <input type="number" id="customKmInput" min="1" max="100" step="0.5" placeholder="e.g. 25" style="flex:1;height:34px;border:1px solid #d1d5db;border-radius:8px;padding:0 8px;font-size:0.84rem;">
+            <button type="button" class="btn-sm dark" id="applyCustomKmBtn">Set KM</button>
+        </div>
+        <div id="placeList"></div>
+    </div>
+</div>
+
+<!-- 3B. Passenger Details Confirmation Modal -->
+<div class="modal-backdrop" id="passengerModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3>Confirm Passenger Details</h3>
+            <button type="button" class="btn-close" data-close="passengerModal">×</button>
+        </div>
+        <div id="bookingSummaryBox" style="background:#fff9db;border:1px solid #f9c935;border-radius:10px;padding:10px;margin-bottom:12px;font-size:0.82rem;line-height:1.45;"></div>
+        <form id="passengerForm">
+            <input type="text" id="paxName" class="form-input" placeholder="Passenger Full Name (Yatri ka naam)" required>
+            <input type="tel" id="paxPhone" class="form-input" placeholder="10-Digit Mobile Number" pattern="[0-9]{10}" required>
+            <button type="submit" class="btn-book-main" style="width:100%;">Confirm &amp; Book Ride</button>
+        </form>
+    </div>
+</div>
+
+<!-- 3C. Coupon Code Modal -->
+<div class="modal-backdrop" id="couponModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3>Apply Coupon Code</h3>
+            <button type="button" class="btn-close" data-close="couponModal">×</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="couponInput" class="form-input" placeholder="Enter code (SIWAN25 / FIRST10)" style="margin-bottom:0;text-transform:uppercase;">
+            <button type="button" class="btn-sm dark" id="applyCouponBtn" style="padding:0 16px;">Apply</button>
+        </div>
+        <div class="history-card" style="cursor:pointer;" data-quickcoupon="SIWAN25">
+            <strong>SIWAN25</strong> — Get 25% OFF on your ride fare
+        </div>
+        <div class="history-card" style="cursor:pointer;" data-quickcoupon="FIRST10">
+            <strong>FIRST10</strong> — Flat ₹10 OFF on any ride
+        </div>
+    </div>
+</div>
+
+<!-- 3D. Rider Registration Modal -->
+<div class="modal-backdrop" id="riderModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3>Join as SiwanRide Rider</h3>
+            <button type="button" class="btn-close" data-close="riderModal">×</button>
+        </div>
+        <p style="font-size:0.8rem;color:#555;margin-bottom:10px;">
+            Rider account open karwane ke liye apni details bhejein ya seedhe WhatsApp <strong>8797221991</strong> par sampark karein.
+        </p>
+        <form id="riderForm">
+            <input type="text" id="riderName" class="form-input" placeholder="Your Full Name" required>
+            <input type="tel" id="riderPhone" class="form-input" placeholder="10-Digit WhatsApp Number" pattern="[0-9]{10}" required>
+            <select id="riderVehicle" class="form-input">
+                <option value="Bike">Bike</option>
+                <option value="Auto">Auto</option>
+                <option value="Auto Plus">Auto Plus</option>
+                <option value="Cab Economy">Cab Economy</option>
+            </select>
+            <button type="submit" class="btn-book-main" style="width:100%;background:#16a34a;color:#fff;box-shadow:none;">Send on WhatsApp</button>
+        </form>
+    </div>
+</div>
+
+<!-- 3E. Rider Mode (Captain Panel) Modal -->
+<div class="modal-backdrop" id="riderModeModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3>Rider Mode (Captain Panel)</h3>
+            <button type="button" class="btn-close" data-close="riderModeModal">×</button>
+        </div>
+        <div id="riderLoginView">
+            <p style="font-size:0.78rem;color:#555;margin-bottom:10px;">
+                Owner dwara approved riders apna Mobile Number / ID aur PIN daal kar login karein.<br>
+                <span style="color:#777;">Demo Rider: <strong>8797221991</strong> / PIN: <strong>1234</strong></span>
+            </p>
+            <form id="riderLoginForm">
+                <input type="text" id="loginRiderId" class="form-input" placeholder="Rider Mobile Number or ID" required>
+                <input type="password" id="loginRiderPin" class="form-input" placeholder="Rider PIN" required>
+                <button type="submit" class="btn-book-main" style="width:100%;">Login as Rider</button>
+            </form>
+        </div>
+        <div id="riderDashView" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;color:#fff;padding:10px 12px;border-radius:10px;margin-bottom:12px;">
+                <div>
+                    <div style="font-size:0.86rem;font-weight:800;color:#f9c935;" id="activeRiderName">Rider</div>
+                    <div style="font-size:0.72rem;opacity:0.85;" id="activeRiderMeta">Vehicle</div>
+                </div>
+                <button type="button" class="btn-sm red" id="riderLogoutBtn">Logout</button>
+            </div>
+            <div class="stat-grid" id="riderStats"></div>
+            <div style="font-size:0.82rem;font-weight:800;margin-bottom:8px;">Available &amp; My Trips</div>
+            <div id="riderTripsList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 3F. Hidden Admin PIN Modal -->
+<div class="modal-backdrop" id="adminPinModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3>Owner Security Verification</h3>
+            <button type="button" class="btn-close" data-close="adminPinModal">×</button>
+        </div>
+        <form id="adminPinForm">
+            <input type="password" id="adminPinInput" class="form-input" placeholder="Enter Admin Security PIN" inputmode="numeric" required>
+            <button type="submit" class="btn-book-main" style="width:100%;background:#1a1a1a;color:#f9c935;box-shadow:none;">Unlock Admin Panel</button>
+        </form>
+    </div>
+</div>
+
+<!-- 3G. Hidden Admin Dashboard Modal -->
+<div class="modal-backdrop" id="adminModal">
+    <div class="modal-sheet" style="max-height:92dvh;">
+        <div class="modal-header">
+            <h3>Owner Admin Dashboard</h3>
+            <button type="button" class="btn-close" data-close="adminModal">×</button>
+        </div>
+        <div class="tab-bar">
+            <button type="button" class="tab-btn active" data-admintab="trips">Trip Ledger</button>
+            <button type="button" class="tab-btn" data-admintab="riders">Riders</button>
+            <button type="button" class="tab-btn" data-admintab="settings">Settings</button>
+        </div>
+
+        <!-- Tab 1: Trip Ledger -->
+        <div id="adminTabTrips">
+            <div class="stat-grid" id="adminStats"></div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+                <button type="button" class="btn-sm dark" data-filter="all">All</button>
+                <button type="button" class="btn-sm primary" data-filter="Pending">Pending</button>
+                <button type="button" class="btn-sm green" data-filter="Completed">Completed</button>
+            </div>
+            <div id="adminTripsList"></div>
+        </div>
+
+        <!-- Tab 2: Riders -->
+        <div id="adminTabRiders" style="display:none;">
+            <form id="adminAddRiderForm" style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:12px;">
+                <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">+ Add New Rider / Captain</div>
+                <input type="text" id="newRiderName" class="form-input" placeholder="Rider Full Name" required>
+                <div class="form-grid-2">
+                    <input type="tel" id="newRiderPhone" class="form-input" placeholder="Mobile (10 digit)" pattern="[0-9]{10}" required>
+                    <input type="text" id="newRiderPin" class="form-input" placeholder="Set PIN (e.g. 1234)" required>
+                </div>
+                <div class="form-grid-2">
+                    <select id="newRiderVehicle" class="form-input">
+                        <option value="Bike">Bike</option>
+                        <option value="Auto">Auto</option>
+                        <option value="Auto Plus">Auto Plus</option>
+                        <option value="Cab Economy">Cab Economy</option>
+                    </select>
+                    <input type="text" id="newRiderPlate" class="form-input" placeholder="Vehicle No (BR29...)" required>
+                </div>
+                <button type="submit" class="btn-book-main" style="width:100%;height:40px;font-size:0.88rem;box-shadow:none;">Add Rider</button>
+            </form>
+            <div id="adminRidersList"></div>
+        </div>
+
+        <!-- Tab 3: Settings -->
+        <div id="adminTabSettings" style="display:none;">
+            <form id="adminSettingsForm">
+                <div style="font-size:0.78rem;font-weight:800;margin-bottom:6px;">Owner WhatsApp Number (with 91)</div>
+                <input type="text" id="setWaNum" class="form-input" required>
+
+                <div style="font-size:0.78rem;font-weight:800;margin:8px 0 6px;">Per-KM Fare Rates &amp; Minimum Fare (₹)</div>
+                <div class="form-grid-2">
+                    <label style="font-size:0.72rem;font-weight:700;">Bike ₹/km <input type="number" id="rateBike" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Bike Min ₹ <input type="number" id="minBike" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Auto ₹/km <input type="number" id="rateAuto" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Auto Min ₹ <input type="number" id="minAuto" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Auto+ ₹/km <input type="number" id="rateAutoPlus" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Auto+ Min ₹ <input type="number" id="minAutoPlus" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Cab ₹/km <input type="number" id="rateCab" class="form-input" min="1"></label>
+                    <label style="font-size:0.72rem;font-weight:700;">Cab Min ₹ <input type="number" id="minCab" class="form-input" min="1"></label>
+                </div>
+
+                <div style="display:flex;gap:14px;margin:8px 0 12px;font-size:0.8rem;font-weight:700;">
+                    <label><input type="checkbox" id="toggleSiwan25"> Enable SIWAN25</label>
+                    <label><input type="checkbox" id="toggleFirst10"> Enable FIRST10</label>
+                </div>
+
+                <button type="submit" class="btn-book-main" style="width:100%;height:42px;font-size:0.9rem;margin-bottom:10px;box-shadow:none;">Save Project Settings</button>
+            </form>
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-sm dark" id="exportDataBtn" style="flex:1;height:38px;">Export JSON</button>
+                <button type="button" class="btn-sm red" id="clearHistoryBtn" style="flex:1;height:38px;">Clear Trips</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3H. Ride History Modal -->
+<div class="modal-backdrop" id="historyModal">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3>My Ride History</h3>
+            <button type="button" class="btn-close" data-close="historyModal">×</button>
+        </div>
+        <div id="historyContainer"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    const ADMIN_PIN = '712502';
+    const STORAGE_KEY = 'siwanride_trips_v4';
+    const RIDERS_KEY = 'siwanride_riders_v4';
+    const SETTINGS_KEY = 'siwanride_settings_v4';
+
+    const DEFAULT_SETTINGS = {
+        waNum: '918797221991',
+        rates: {
+            bike: { perKm: 7, min: 30 },
+            auto: { perKm: 11, min: 50 },
+            autoplus: { perKm: 13, min: 70 },
+            cab: { perKm: 15, min: 150 }
+        },
+        coupons: { SIWAN25: true, FIRST10: true }
+    };
+
+    const PLACES = [
+        { name: 'Siwan Junction', x: 80, y: 155, distKm: 0 },
+        { name: 'Babunia More', x: 155, y: 112, distKm: 2 },
+        { name: 'Hospital More', x: 315, y: 130, distKm: 3 },
+        { name: 'Darbar Road', x: 265, y: 102, distKm: 2.5 },
+        { name: 'Dak Bunglow', x: 220, y: 198, distKm: 3 },
+        { name: 'Chhapra More', x: 108, y: 235, distKm: 3.5 },
+        { name: 'Tarwara More', x: 325, y: 220, distKm: 4 },
+        { name: 'Mahadeva', x: 195, y: 162, distKm: 2.5 },
+        { name: 'Gopalganj More', x: 210, y: 58, distKm: 4 },
+        { name: 'Ziradei', x: 65, y: 115, distKm: 13 },
+        { name: 'Barharia', x: 270, y: 72, distKm: 16 },
+        { name: 'Mairwa', x: 48, y: 88, distKm: 22 },
+        { name: 'Raghunathpur', x: 170, y: 245, distKm: 24 },
+        { name: 'Maharajganj', x: 330, y: 175, distKm: 26 },
+        { name: 'Mirganj', x: 150, y: 48, distKm: 26 },
+        { name: 'Thawe Mandir', x: 185, y: 38, distKm: 28 },
+        { name: 'Hathua', x: 120, y: 58, distKm: 29 },
+        { name: 'Gopalganj', x: 215, y: 25, distKm: 33 },
+        { name: 'Siswan', x: 250, y: 278, distKm: 35 },
+        { name: 'Guthni', x: 28, y: 130, distKm: 36 },
+        { name: 'Darauli', x: 42, y: 205, distKm: 38 },
+        { name: 'Ekma', x: 295, y: 265, distKm: 42 },
+        { name: 'Salempur (UP)', x: 24, y: 62, distKm: 46 },
+        { name: 'Baniapur', x: 342, y: 248, distKm: 48 },
+        { name: 'Barauli', x: 318, y: 42, distKm: 52 },
+        { name: 'Mashrakh', x: 368, y: 205, distKm: 55 },
+        { name: 'Deoria Border (UP)', x: 22, y: 38, distKm: 62 },
+        { name: 'Chapra', x: 365, y: 288, distKm: 68 },
+        { name: 'Gorakhpur Border (UP)', x: 18, y: 18, distKm: 98 }
+    ];
+
+    const RIDES = [
+        { id: 'bike', name: 'Bike', eta: '5 mins', sub: 'Fastest • 1 seat' },
+        { id: 'auto', name: 'Auto', eta: '2 mins', sub: '3 seats • Everyday auto' },
+        { id: 'autoplus', name: 'Auto Plus', eta: '3 mins', sub: '3 seats • Top rated' },
+        { id: 'cab', name: 'Cab Economy', eta: '6 mins', sub: '4 seats • AC comfort' }
+    ];
+
+    function loadSettings() {
+        try {
+            const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+            if (s && s.rates) return s;
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    }
+
+    function saveSettings(s) {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+    }
+
+    function loadRiders() {
+        try {
+            const r = JSON.parse(localStorage.getItem(RIDERS_KEY));
+            if (Array.isArray(r) && r.length) return r;
+        } catch (e) {}
+        return [
+            { id: 'R101', name: 'Demo Captain', phone: '8797221991', vehicle: 'Bike', plate: 'BR29A1234', pin: '1234', active: true }
+        ];
+    }
+
+    function saveRiders(r) {
+        localStorage.setItem(RIDERS_KEY, JSON.stringify(r));
+    }
+
+    function loadTrips() {
+        try {
+            const t = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            return Array.isArray(t) ? t : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveTrips(t) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(t));
+    }
+
+    let settings = loadSettings();
+    let state = {
+        pickup: PLACES[0],
+        drop: PLACES[2],
+        selectedRideId: 'bike',
+        coupon: null,
+        payment: 'Cash / UPI',
+        editingField: 'pickup',
+        customKm: null,
+        loggedRider: null,
+        adminFilter: 'all'
+    };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function openModal(id) {
+        document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+        bg.addEventListener('click', (e) => {
+            if (e.target === bg) bg.classList.remove('open');
+        });
+    });
+
+    function getIconSvg(type) {
+        if (type === 'bike') {
+            return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>';
+        }
+        if (type === 'auto' || type === 'autoplus') {
+            return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V9a4 4 0 0 1 4-4h7l4 4v7H4z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>';
+        }
+        return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>';
+    }
+
+    function getDistanceKm() {
+        if (state.customKm && state.customKm > 0) return Math.min(100, Number(state.customKm));
+        if (state.pickup.name === state.drop.name) return 1.5;
+        const diff = Math.abs((state.drop.distKm || 0) - (state.pickup.distKm || 0));
+        if (diff >= 1) return Math.min(100, Math.round(diff * 10) / 10);
+        const dx = state.drop.x - state.pickup.x;
+        const dy = state.drop.y - state.pickup.y;
+        return Math.max(1.5, Math.min(100, Math.round((Math.sqrt(dx * dx + dy * dy) / 32) * 10) / 10));
+    }
+
+    function calculateFare(ride) {
+        const km = getDistanceKm();
+        const cfg = (settings.rates && settings.rates[ride.id]) || DEFAULT_SETTINGS.rates[ride.id];
+        const raw = Math.max(cfg.min, Math.round(km * cfg.perKm));
+        let final = raw;
+        if (state.coupon === 'SIWAN25' && settings.coupons.SIWAN25) final = Math.round(raw * 0.75);
+        if (state.coupon === 'FIRST10' && settings.coupons.FIRST10) final = Math.max(cfg.min, raw - 10);
+        return { raw, final, km };
+    }
+
+    function syncOwnerContactUI() {
+        const clean = String(settings.waNum || '918797221991').replace(/\D/g, '');
+        const display = clean.length > 10 ? clean.slice(-10) : clean;
+        document.getElementById('riderStripText').innerHTML = `Rider Account WhatsApp: <strong>${display}</strong>`;
+        document.getElementById('riderStripWaLink').href = `https://wa.me/${clean}?text=${encodeURIComponent('Hello SiwanRide! Mujhe Rider Account open karwana hai.')}`;
+        document.getElementById('openRiderModalBtn').textContent = `Join: ${display}`;
+    }
+
+    function updateMap() {
+        document.getElementById('pickupDisplay').textContent = state.pickup.name;
+        document.getElementById('dropDisplay').textContent = state.drop.name;
+        document.getElementById('pickupPin').setAttribute('transform', `translate(${state.pickup.x},${state.pickup.y})`);
+        document.getElementById('dropPin').setAttribute('transform', `translate(${state.drop.x},${state.drop.y})`);
+        const midX = (state.pickup.x + state.drop.x) / 2;
+        const midY = Math.min(state.pickup.y, state.drop.y) - 36;
+        document.getElementById('routeLine').setAttribute('d', `M${state.pickup.x},${state.pickup.y} Q${midX},${midY} ${state.drop.x},${state.drop.y}`);
+    }
+
+    const vehicles = [
+        { x: 92, y: 140, dx: 0.25, dy: 0.1 },
+        { x: 180, y: 108, dx: -0.2, dy: 0.18 },
+        { x: 245, y: 168, dx: 0.18, dy: -0.2 },
+        { x: 130, y: 195, dx: 0.22, dy: -0.14 },
+        { x: 285, y: 118, dx: -0.16, dy: 0.15 }
+    ];
+
+    function animateVehicles() {
+        const layer = document.getElementById('vehiclesLayer');
+        layer.innerHTML = vehicles.map((v) => {
+            v.x += v.dx;
+            v.y += v.dy;
+            if (v.x < 24 || v.x > 376) v.dx *= -1;
+            if (v.y < 30 || v.y > 270) v.dy *= -1;
+            return `<g transform="translate(${v.x.toFixed(1)},${v.y.toFixed(1)})">
+                <circle r="7" fill="#f9c935" stroke="#1a1a1a" stroke-width="1.5"/>
+                <circle r="2" fill="#1a1a1a"/>
+            </g>`;
+        }).join('');
+        requestAnimationFrame(animateVehicles);
+    }
+
+    function renderRides() {
+        const km = getDistanceKm();
+        const rideListEl = document.getElementById('rideList');
+        rideListEl.innerHTML = RIDES.map((ride) => {
+            const { raw, final } = calculateFare(ride);
+            const active = ride.id === state.selectedRideId;
+            return `
+                <div class="ride-row ${active ? 'active' : ''}" data-ride="${ride.id}">
+                    <div class="ride-row-left">
+                        <div class="ride-icon-circle ${ride.id === 'autoplus' ? 'plus' : ''}">
+                            ${getIconSvg(ride.id)}
+                        </div>
+                        <div>
+                            <div class="ride-title-line">
+                                <span class="ride-name">${ride.name}</span>
+                                <span class="ride-eta">${ride.eta}</span>
+                                <span class="km-badge">${km} km</span>
+                            </div>
+                            <div class="ride-sub">${ride.sub}</div>
+                        </div>
+                    </div>
+                    <div class="ride-price">
+                        ${raw !== final ? `<span class="ride-price-old">₹${raw}</span>` : ''}
+                        <span>₹${final}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        rideListEl.querySelectorAll('.ride-row').forEach((row) => {
+            row.addEventListener('click', () => {
+                state.selectedRideId = row.dataset.ride;
+                const chosen = RIDES.find((r) => r.id === state.selectedRideId);
+                document.getElementById('bookRideBtn').textContent = `Book ${chosen.name}`;
+                renderRides();
+            });
+        });
+
+        const selected = RIDES.find((r) => r.id === state.selectedRideId);
+        document.getElementById('bookRideBtn').textContent = `Book ${selected.name}`;
+    }
+
+    function renderPlaces(query = '') {
+        const q = query.toLowerCase();
+        const filtered = PLACES.filter((p) => p.name.toLowerCase().includes(q));
+        const listEl = document.getElementById('placeList');
+
+        let html = filtered.map((p) => `
+            <div class="place-item" data-name="${p.name}" data-x="${p.x}" data-y="${p.y}" data-dist="${p.distKm}">
+                <span style="display:flex;align-items:center;gap:10px;">
+                    <span class="dot ${state.editingField === 'pickup' ? 'green' : 'red'}"></span>
+                    <span>${p.name}</span>
+                </span>
+                <span class="km-badge">${p.distKm === 0 ? 'City' : p.distKm + ' km'}</span>
+            </div>
+        `).join('');
+
+        if (query.trim() && !filtered.some((p) => p.name.toLowerCase() === q)) {
+            html = `<div class="place-item" data-name="${query.trim()}" data-x="200" data-y="150" data-dist="10">
+                <span style="display:flex;align-items:center;gap:10px;">
+                    <span class="dot ${state.editingField === 'pickup' ? 'green' : 'red'}"></span>
+                    <span>Use "${query.trim()}"</span>
+                </span>
+                <span class="km-badge">Custom</span>
+            </div>` + html;
+        }
+
+        listEl.innerHTML = html;
+        listEl.querySelectorAll('.place-item').forEach((item) => {
+            item.addEventListener('click', () => {
+                const chosen = {
+                    name: item.dataset.name,
+                    x: Number(item.dataset.x),
+                    y: Number(item.dataset.y),
+                    distKm: Number(item.dataset.dist) || 0
+                };
+                if (state.editingField === 'pickup') state.pickup = chosen;
+                else state.drop = chosen;
+                state.customKm = null;
+                updateMap();
+                renderRides();
+                closeModal('locationModal');
+            });
+        });
+    }
+
+    document.getElementById('pickupPill').addEventListener('click', () => {
+        state.editingField = 'pickup';
+        document.getElementById('locModalTitle').textContent = 'Select Pick Up Location';
+        document.getElementById('locSearchInput').value = '';
+        renderPlaces();
+        openModal('locationModal');
+    });
+
+    document.getElementById('dropPill').addEventListener('click', () => {
+        state.editingField = 'drop';
+        document.getElementById('locModalTitle').textContent = 'Select Drop Off Location';
+        document.getElementById('locSearchInput').value = '';
+        renderPlaces();
+        openModal('locationModal');
+    });
+
+    document.getElementById('locSearchInput').addEventListener('input', (e) => renderPlaces(e.target.value));
+
+    document.getElementById('applyCustomKmBtn').addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('customKmInput').value);
+        if (!val || val < 1 || val > 100) {
+            showToast('Enter distance between 1 and 100 KM');
+            return;
+        }
+        state.customKm = val;
+        renderRides();
+        closeModal('locationModal');
+        showToast(`Custom distance set: ${val} KM`);
+    });
+
+    document.getElementById('recenterBtn').addEventListener('click', () => {
+        updateMap();
+        showToast('Map recentered on Siwan');
+    });
+
+    // Coupon Logic
+    document.getElementById('couponRow').addEventListener('click', () => openModal('couponModal'));
+    function applyCouponCode(code) {
+        const c = code.trim().toUpperCase();
+        if ((c === 'SIWAN25' && settings.coupons.SIWAN25) || (c === 'FIRST10' && settings.coupons.FIRST10)) {
+            state.coupon = c;
+            document.getElementById('couponLabel').textContent = `Coupon Applied: ${c}`;
+            document.getElementById('couponBadge').textContent = c === 'SIWAN25' ? '25% OFF' : '₹10 OFF';
+            renderRides();
+            closeModal('couponModal');
+            showToast(`${c} applied!`);
+        } else {
+            showToast('Invalid or disabled coupon code');
+        }
+    }
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+        applyCouponCode(document.getElementById('couponInput').value);
+    });
+    document.querySelectorAll('[data-quickcoupon]').forEach((el) => {
+        el.addEventListener('click', () => applyCouponCode(el.dataset.quickcoupon));
+    });
+
+    // Payment Toggle
+    document.getElementById('paymentRow').addEventListener('click', () => {
+        state.payment = state.payment === 'Cash / UPI' ? 'UPI Only' : state.payment === 'UPI Only' ? 'Cash Only' : 'Cash / UPI';
+        document.getElementById('paymentLabel').textContent = state.payment;
+        showToast(`Payment set to ${state.payment}`);
+    });
+
+    document.getElementById('laterBtn').addEventListener('click', () => {
+        showToast('Mention preferred time in WhatsApp after booking!');
+    });
+
+    // Booking Flow
+    document.getElementById('bookRideBtn').addEventListener('click', () => {
+        const ride = RIDES.find((r) => r.id === state.selectedRideId);
+        const { final, km } = calculateFare(ride);
+        document.getElementById('bookingSummaryBox').innerHTML = `
+            <strong>${ride.name}</strong> • ${km} KM • <strong>₹${final}</strong> (${state.payment})<br>
+            <span>${state.pickup.name} → ${state.drop.name}</span>
+        `;
+        openModal('passengerModal');
+    });
+
+    document.getElementById('passengerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const paxName = document.getElementById('paxName').value.trim();
+        const paxPhone = document.getElementById('paxPhone').value.trim();
+        const ride = RIDES.find((r) => r.id === state.selectedRideId);
+        const { final, km } = calculateFare(ride);
+
+        const now = new Date();
+        const trip = {
+            id: 'SR' + String(Date.now()).slice(-6),
+            ride: ride.name,
+            paxName,
+            paxPhone,
+            pickup: state.pickup.name,
+            drop: state.drop.name,
+            km,
+            fare: final,
+            coupon: state.coupon || 'None',
+            payment: state.payment,
+            status: 'Pending',
+            riderName: 'Unassigned',
+            riderId: '',
+            date: now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+            time: now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+        };
+
+        const trips = loadTrips();
+        trips.unshift(trip);
+        saveTrips(trips.slice(0, 100));
+
+        const waNum = String(settings.waNum || '918797221991').replace(/\D/g, '');
+        const msg = [
+            '🚖 *New Ride Booking - SiwanRide*',
+            `• *Trip ID:* ${trip.id}`,
+            `• *Yatri:* ${trip.paxName} (${trip.paxPhone})`,
+            `• *Ride:* ${trip.ride}`,
+            `• *Pickup:* ${trip.pickup}`,
+            `• *Drop:* ${trip.drop}`,
+            `• *Distance:* ${trip.km} km`,
+            `• *Fare:* ₹${trip.fare} (Coupon: ${trip.coupon})`,
+            `• *Payment:* ${trip.payment}`,
+            `• *Date/Time:* ${trip.date}, ${trip.time}`
+        ].join('\n');
+
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+        document.getElementById('waDirectLink').href = waUrl;
+        document.getElementById('searchingRideTitle').textContent = `${trip.ride} ride (₹${trip.fare})`;
+        closeModal('passengerModal');
+        document.getElementById('selectionView').style.display = 'none';
+        document.getElementById('searchingView').classList.add('active');
+        document.getElementById('captainBanner').classList.add('show');
+        document.getElementById('captainBannerText').textContent = `Trip ${trip.id} logged & sent to Owner WhatsApp`;
+        e.target.reset();
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    function resetToSelection() {
+        document.getElementById('searchingView').classList.remove('active');
+        document.getElementById('selectionView').style.display = 'flex';
+        document.getElementById('captainBanner').classList.remove('show');
+    }
+    document.getElementById('cancelSearchBtn').addEventListener('click', resetToSelection);
+    document.getElementById('bannerResetBtn').addEventListener('click', resetToSelection);
+
+    // Rider Registration Modal
+    document.getElementById('openRiderModalBtn').addEventListener('click', () => openModal('riderModal'));
+    document.getElementById('riderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('riderName').value.trim();
+        const phone = document.getElementById('riderPhone').value.trim();
+        const vehicle = document.getElementById('riderVehicle').value;
+        const waNum = String(settings.waNum || '918797221991').replace(/\D/g, '');
+        const msg = `Rider Account Request - SiwanRide\n• Name: ${name}\n• Phone: ${phone}\n• Vehicle: ${vehicle}\nMujhe rider account open karwana hai.`;
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        closeModal('riderModal');
+        showToast('Opening WhatsApp for Rider Account...');
+    });
+
+    // Rider Mode (Captain Panel)
+    document.getElementById('openRiderModeBtn').addEventListener('click', () => {
+        if (state.loggedRider) renderRiderDash();
+        openModal('riderModeModal');
+    });
+
+    document.getElementById('riderLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputId = document.getElementById('loginRiderId').value.trim().toLowerCase();
+        const inputPin = document.getElementById('loginRiderPin').value.trim();
+        const found = loadRiders().find((r) =>
+            r.active &&
+            (r.phone.toLowerCase() === inputId || r.id.toLowerCase() === inputId) &&
+            r.pin === inputPin
+        );
+        if (!found) {
+            showToast('Invalid Rider ID/Phone, PIN, or inactive account');
+            return;
+        }
+        state.loggedRider = found;
+        document.getElementById('riderLoginView').style.display = 'none';
+        document.getElementById('riderDashView').style.display = 'block';
+        renderRiderDash();
+        showToast(`Welcome, ${found.name}!`);
+    });
+
+    document.getElementById('riderLogoutBtn').addEventListener('click', () => {
+        state.loggedRider = null;
+        document.getElementById('riderDashView').style.display = 'none';
+        document.getElementById('riderLoginView').style.display = 'block';
+        document.getElementById('loginRiderPin').value = '';
+    });
+
+    function renderRiderDash() {
+        const r = state.loggedRider;
+        if (!r) return;
+        document.getElementById('activeRiderName').textContent = `${r.name} (${r.id})`;
+        document.getElementById('activeRiderMeta').textContent = `${r.vehicle} • ${r.plate} • ${r.phone}`;
+
+        const trips = loadTrips();
+        const myDone = trips.filter((t) => t.riderId === r.id && t.status === 'Completed');
+        const earned = myDone.reduce((s, t) => s + Number(t.fare || 0), 0);
+        const pendingCount = trips.filter((t) => t.status === 'Pending').length;
+
+        document.getElementById('riderStats').innerHTML = `
+            <div class="stat-card"><div class="num">${pendingCount}</div><div class="lbl">Pending</div></div>
+            <div class="stat-card"><div class="num">${myDone.length}</div><div class="lbl">Completed</div></div>
+            <div class="stat-card"><div class="num">₹${earned}</div><div class="lbl">Collected</div></div>
+        `;
+
+        const visible = trips.filter((t) => t.status === 'Pending' || t.riderId === r.id);
+        const listEl = document.getElementById('riderTripsList');
+        if (!visible.length) {
+            listEl.innerHTML = '<p style="text-align:center;color:#777;padding:16px;font-size:0.82rem;">Abhi koi trip nahi hai.</p>';
+            return;
+        }
+        listEl.innerHTML = visible.map((t) => `
+            <div class="history-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <strong>${t.id} • ${t.ride} (${t.km} km)</strong>
+                    <span class="status-chip ${(t.status || 'Pending').toLowerCase()}">${t.status || 'Pending'}</span>
+                </div>
+                <div><strong>Yatri:</strong> ${t.paxName || 'Passenger'} (${t.paxPhone || '-'})</div>
+                <div><strong>Route:</strong> ${t.pickup} → ${t.drop}</div>
+                <div style="font-size:0.74rem;color:#666;margin:4px 0;">${t.date || ''} ${t.time} • Fare: <strong style="color:#16a34a;">₹${t.fare}</strong> (${t.payment})</div>
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                    ${t.status === 'Pending' ? `<button type="button" class="btn-sm primary" data-accept="${t.id}">Accept Trip</button>` : ''}
+                    ${t.status === 'Accepted' && t.riderId === r.id ? `<button type="button" class="btn-sm green" data-complete="${t.id}">Complete &amp; Collect ₹${t.fare}</button>` : ''}
+                </div>
+            </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-accept]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const all = loadTrips();
+                const target = all.find((x) => x.id === btn.dataset.accept);
+                if (target) {
+                    target.status = 'Accepted';
+                    target.riderName = r.name;
+                    target.riderId = r.id;
+                    saveTrips(all);
+                    renderRiderDash();
+                    showToast(`Trip ${target.id} accepted!`);
+                }
+            });
+        });
+
+        listEl.querySelectorAll('[data-complete]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const all = loadTrips();
+                const target = all.find((x) => x.id === btn.dataset.complete);
+                if (target) {
+                    target.status = 'Completed';
+                    saveTrips(all);
+                    renderRiderDash();
+                    showToast(`Trip completed! Collected ₹${target.fare}`);
+                }
+            });
+        });
+    }
+
+    // Hidden Admin Security Panel (PIN: 712502)
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+
+    function triggerAdminPin() {
+        document.getElementById('adminPinInput').value = '';
+        openModal('adminPinModal');
+    }
+
+    document.getElementById('brandLogoTap').addEventListener('click', () => {
+        brandTapCount++;
+        clearTimeout(brandTapTimer);
+        brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1600);
+        if (brandTapCount >= 5) {
+            brandTapCount = 0;
+            triggerAdminPin();
+        }
+    });
+
+    document.getElementById('subtleLockBtn').addEventListener('click', triggerAdminPin);
+
+    document.getElementById('adminPinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('adminPinInput').value.trim() === ADMIN_PIN) {
+            closeModal('adminPinModal');
+            renderAdminTrips();
+            renderAdminRiders();
+            populateAdminSettings();
+            openModal('adminModal');
+            showToast('Owner Admin Panel Unlocked');
+        } else {
+            showToast('Incorrect Security PIN');
+        }
+    });
+
+    document.querySelectorAll('[data-admintab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-admintab]').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const tab = btn.dataset.admintab;
+            document.getElementById('adminTabTrips').style.display = tab === 'trips' ? 'block' : 'none';
+            document.getElementById('adminTabRiders').style.display = tab === 'riders' ? 'block' : 'none';
+            document.getElementById('adminTabSettings').style.display = tab === 'settings' ? 'block' : 'none';
+        });
+    });
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            state.adminFilter = btn.dataset.filter;
+            renderAdminTrips();
+        });
+    });
+
+    function renderAdminTrips() {
+        const trips = loadTrips();
+        const totalRev = trips.reduce((s, t) => s + Number(t.fare || 0), 0);
+        document.getElementById('adminStats').innerHTML = `
+            <div class="stat-card"><div class="num">${trips.length}</div><div class="lbl">Total Trips</div></div>
+            <div class="stat-card"><div class="num">₹${totalRev}</div><div class="lbl">Total Fare</div></div>
+            <div class="stat-card"><div class="num">${loadRiders().length}</div><div class="lbl">Riders</div></div>
+        `;
+        const filtered = state.adminFilter === 'all' ? trips : trips.filter((t) => t.status === state.adminFilter);
+        const el = document.getElementById('adminTripsList');
+        if (!filtered.length) {
+            el.innerHTML = '<p style="text-align:center;color:#777;padding:16px;font-size:0.82rem;">No trips found.</p>';
+            return;
+        }
+        el.innerHTML = filtered.map((t) => `
+            <div class="history-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <strong>${t.id} • ${t.ride}</strong>
+                    <span class="status-chip ${(t.status || 'Pending').toLowerCase()}">${t.status || 'Pending'}</span>
+                </div>
+                <div><strong>Yatri:</strong> ${t.paxName || 'Passenger'} (${t.paxPhone || '-'})</div>
+                <div><strong>Kahan:</strong> ${t.pickup} → ${t.drop} (${t.km} km)</div>
+                <div><strong>Kab:</strong> ${t.date || ''} ${t.time}</div>
+                <div><strong>Rider:</strong> ${t.riderName || 'Unassigned'} ${t.riderId ? '(' + t.riderId + ')' : ''}</div>
+                <div style="margin-top:4px;font-weight:800;color:#16a34a;">Fare: ₹${t.fare} • ${t.payment}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderAdminRiders() {
+        const el = document.getElementById('adminRidersList');
+        el.innerHTML = loadRiders().map((r) => `
+            <div class="history-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>${r.name} (${r.id})</strong>
+                    <span class="status-chip ${r.active ? 'active' : 'inactive'}">${r.active ? 'Active' : 'Inactive'}</span>
+                </div>
+                <div style="font-size:0.78rem;color:#555;margin:4px 0;">Phone: ${r.phone} • PIN: <strong>${r.pin}</strong> • ${r.vehicle} (${r.plate})</div>
+                <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn-sm dark" data-toggle-rider="${r.id}">${r.active ? 'Deactivate' : 'Activate'}</button>
+                    <button type="button" class="btn-sm red" data-del-rider="${r.id}">Delete</button>
+                </div>
+            </div>
+        `).join('');
+
+        el.querySelectorAll('[data-toggle-rider]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const list = loadRiders();
+                const target = list.find((x) => x.id === btn.dataset.toggleRider);
+                if (target) { target.active = !target.active; saveRiders(list); renderAdminRiders(); }
+            });
+        });
+
+        el.querySelectorAll('[data-del-rider]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                saveRiders(loadRiders().filter((x) => x.id !== btn.dataset.delRider));
+                renderAdminRiders();
+                renderAdminTrips();
+            });
+        });
+    }
+
+    document.getElementById('adminAddRiderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const riders = loadRiders();
+        riders.unshift({
+            id: 'R' + String(101 + riders.length + Math.floor(Math.random() * 80)),
+            name: document.getElementById('newRiderName').value.trim(),
+            phone: document.getElementById('newRiderPhone').value.trim(),
+            pin: document.getElementById('newRiderPin').value.trim(),
+            vehicle: document.getElementById('newRiderVehicle').value,
+            plate: document.getElementById('newRiderPlate').value.trim().toUpperCase(),
+            active: true
+        });
+        saveRiders(riders);
+        e.target.reset();
+        renderAdminRiders();
+        renderAdminTrips();
+        showToast('New Rider Added!');
+    });
+
+    function populateAdminSettings() {
+        document.getElementById('setWaNum').value = settings.waNum;
+        document.getElementById('rateBike').value = settings.rates.bike.perKm;
+        document.getElementById('minBike').value = settings.rates.bike.min;
+        document.getElementById('rateAuto').value = settings.rates.auto.perKm;
+        document.getElementById('minAuto').value = settings.rates.auto.min;
+        document.getElementById('rateAutoPlus').value = settings.rates.autoplus.perKm;
+        document.getElementById('minAutoPlus').value = settings.rates.autoplus.min;
+        document.getElementById('rateCab').value = settings.rates.cab.perKm;
+        document.getElementById('minCab').value = settings.rates.cab.min;
+        document.getElementById('toggleSiwan25').checked = !!settings.coupons.SIWAN25;
+        document.getElementById('toggleFirst10').checked = !!settings.coupons.FIRST10;
+    }
+
+    document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        settings = {
+            waNum: document.getElementById('setWaNum').value.trim().replace(/\D/g, '') || '918797221991',
+            rates: {
+                bike: { perKm: Number(document.getElementById('rateBike').value) || 7, min: Number(document.getElementById('minBike').value) || 30 },
+                auto: { perKm: Number(document.getElementById('rateAuto').value) || 11, min: Number(document.getElementById('minAuto').value) || 50 },
+                autoplus: { perKm: Number(document.getElementById('rateAutoPlus').value) || 13, min: Number(document.getElementById('minAutoPlus').value) || 70 },
+                cab: { perKm: Number(document.getElementById('rateCab').value) || 15, min: Number(document.getElementById('minCab').value) || 150 }
+            },
+            coupons: {
+                SIWAN25: document.getElementById('toggleSiwan25').checked,
+                FIRST10: document.getElementById('toggleFirst10').checked
+            }
+        };
+        saveSettings(settings);
+        syncOwnerContactUI();
+        renderRides();
+        showToast('Project Settings Saved!');
+    });
+
+    document.getElementById('exportDataBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ settings, riders: loadRiders(), trips: loadTrips() }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `siwanride-backup-${Date.now()}.json`;
+        a.click();
+        showToast('JSON Backup Exported');
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        saveTrips([]);
+        renderAdminTrips();
+        showToast('All Trips Cleared');
+    });
+
+    function openHistory() {
+        const trips = loadTrips();
+        const c = document.getElementById('historyContainer');
+        if (!trips.length) {
+            c.innerHTML = '<p style="text-align:center;color:#777;padding:24px;">No rides booked yet.</p>';
+        } else {
+            c.innerHTML = trips.map((t) => `
+                <div class="history-card">
+                    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px;">
+                        <span>${t.id || ''} • ${t.ride}</span>
+                        <span style="color:#16a34a;">₹${t.fare}</span>
+                    </div>
+                    <div><strong>From:</strong> ${t.pickup}</div>
+                    <div><strong>To:</strong> ${t.drop} (${t.km} km)</div>
+                    <div style="font-size:0.74rem;color:#777;margin-top:4px;">${t.date || ''} ${t.time} • ${t.status || 'Pending'} • ${t.payment}</div>
+                </div>
+            `).join('');
+        }
+        openModal('historyModal');
+    }
+
+    document.getElementById('historyBtn').addEventListener('click', openHistory);
+    document.getElementById('tripDetailsBtn').addEventListener('click', openHistory);
+
+    // Initialize App
+    syncOwnerContactUI();
+    updateMap();
+    renderRides();
+    animateVehicles();
+})();
+</script>
+</body>
+</html>
