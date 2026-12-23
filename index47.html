@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skating Long Video Studio v2 (10 Clips + Audio)</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 14px; background: #070b14; color: #f8fafc; }
+    .card {
+      max-width: 620px; margin: 0 auto; background: #111827;
+      padding: 18px; border-radius: 16px; border: 1px solid #1f2937;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    h1 { margin: 0 0 4px; font-size: 1.25rem; color: #38bdf8; }
+    .sub { margin: 0 0 14px; font-size: 0.85rem; color: #94a3b8; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+    label { display: block; margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: #e2e8f0; }
+    input[type="text"], input[type="number"], input[type="file"], select {
+      width: 100%; margin-top: 5px; padding: 9px 10px;
+      border-radius: 9px; border: 1px solid #334155;
+      background: #0b1120; color: #f8fafc; font-size: 0.88rem;
+    }
+    input[type="range"] { width: 100%; margin-top: 6px; accent-color: #38bdf8; }
+    .clip-list {
+      margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: #0b1120; border: 1px dashed #334155; font-size: 0.82rem; color: #cbd5e1;
+      max-height: 150px; overflow-y: auto;
+    }
+    .clip-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 6px; border-bottom: 1px solid #1e293b; gap: 6px;
+    }
+    .clip-item:last-child { border-bottom: none; }
+    .mini-btns button {
+      padding: 3px 7px; font-size: 0.75rem; border-radius: 6px;
+      border: 1px solid #334155; background: #1e293b; color: #f8fafc; cursor: pointer;
+    }
+    .progress-wrap {
+      margin-top: 12px; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      transition: width 0.25s ease;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 14px; }
+    button.primary {
+      flex: 2; padding: 13px; border: none; border-radius: 11px;
+      font-size: 0.98rem; font-weight: 700; color: #fff; cursor: pointer;
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+    }
+    button.secondary {
+      flex: 1; padding: 13px; border: 1px solid #334155; border-radius: 11px;
+      font-size: 0.9rem; font-weight: 600; color: #e2e8f0; background: #1e293b; cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #status { margin-top: 10px; font-size: 0.86rem; color: #fbbf24; text-align: center; }
+    canvas {
+      width: 100%; margin-top: 12px; border-radius: 12px;
+      background: #000; border: 1px solid #334155; display: block;
+    }
+    a.download {
+      display: none; margin-top: 12px; padding: 13px; text-align: center;
+      background: #10b981; color: #022c22; font-weight: 800;
+      border-radius: 11px; text-decoration: none;
+    }
+    .hint { margin-top: 10px; font-size: 0.78rem; color: #94a3b8; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎬 Skating Long Video Studio v2</h1>
+    <p class="sub">10 Shorts + 1 Audio paste karein. Intro, Blur 16:9, Numbering, Fade, Outro aur Progress Bar automatic lagega.</p>
+
+    <div class="grid2">
+      <div>
+        <label>Intro Title</label>
+        <input type="text" id="introTitle" value="Graceful Roller Skating Dance 2026" />
+      </div>
+      <div>
+        <label>Outro Message</label>
+        <input type="text" id="outroTitle" value="Subscribe for More Golden Hour Skates" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Target Clips Count</label>
+        <input type="number" id="targetCount" value="10" min="1" max="25" />
+      </div>
+      <div>
+        <label>Export Resolution</label>
+        <select id="resolution">
+          <option value="1280x720" selected>720p (1280x720 - Moto G04 Safe)</option>
+          <option value="1920x1080">1080p (1920x1080 - Heavy)</option>
+        </select>
+      </div>
+    </div>
+
+    <label>1. Shorts Videos Chunein (10 videos select karein)</label>
+    <input type="file" id="videoInput" accept="video/*" multiple />
+    <div class="clip-list" id="clipList">Abhi koi video select nahi hua hai.</div>
+
+    <label>2. Background Audio / Song Chunein (MP3/WAV/M4A)</label>
+    <input type="file" id="audioInput" accept="audio/*" />
+
+    <label>Audio Volume: <span id="volLabel">90%</span></label>
+    <input type="range" id="audioVol" min="0" max="1.5" step="0.05" value="0.9" />
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="status">10 videos aur audio select karke Generate dabayein.</div>
+
+    <div class="actions">
+      <button class="primary" id="startBtn">Generate Long Video</button>
+      <button class="secondary" id="clearBtn" type="button">Reset</button>
+    </div>
+
+    <canvas id="canvas" width="1280" height="720"></canvas>
+    <a id="downloadLink" class="download" download="skating-long-compilation.webm">⬇️ Download Final Video</a>
+
+    <div class="hint">
+      <strong>Tip:</strong> Recording ke dauran screen on rakhein. Agar YouTube app mein preview error aaye, to file ko InShot mein khol kar <strong>MP4</strong> export karein.
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const videoInput = document.getElementById('videoInput');
+    const audioInput = document.getElementById('audioInput');
+    const clipList = document.getElementById('clipList');
+    const startBtn = document.getElementById('startBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusEl = document.getElementById('status');
+    const progressBar = document.getElementById('progressBar');
+    const downloadLink = document.getElementById('downloadLink');
+    const audioVol = document.getElementById('audioVol');
+    const volLabel = document.getElementById('volLabel');
+    const resolutionSel = document.getElementById('resolution');
+
+    let clips = [];
+
+    audioVol.addEventListener('input', () => {
+      volLabel.textContent = Math.round(audioVol.value * 100) + '%';
+    });
+
+    resolutionSel.addEventListener('change', () => {
+      const [w, h] = resolutionSel.value.split('x').map(Number);
+      canvas.width = w;
+      canvas.height = h;
+    });
+
+    function renderClipList() {
+      const target = Number(document.getElementById('targetCount').value) || 10;
+      if (!clips.length) {
+        clipList.innerHTML = 'Abhi koi video select nahi hua hai.';
+        return;
+      }
+      clipList.innerHTML = clips.map((f, idx) => `
+        <div class="clip-item">
+          <span>#${idx + 1} — ${f.name}</span>
+          <span class="mini-btns">
+            <button type="button" onclick="moveClip(${idx}, -1)">↑</button>
+            <button type="button" onclick="moveClip(${idx}, 1)">↓</button>
+            <button type="button" onclick="removeClip(${idx})">✕</button>
+          </span>
+        </div>
+      `).join('') + `<div style="margin-top:6px;color:#38bdf8;">Selected: ${clips.length} / ${target} clips</div>`;
+    }
+
+    window.moveClip = (i, dir) => {
+      const j = i + dir;
+      if (j < 0 || j >= clips.length) return;
+      [clips[i], clips[j]] = [clips[j], clips[i]];
+      renderClipList();
+    };
+
+    window.removeClip = (i) => {
+      clips.splice(i, 1);
+      renderClipList();
+    };
+
+    videoInput.addEventListener('change', () => {
+      clips = Array.from(videoInput.files);
+      renderClipList();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      clips = [];
+      videoInput.value = '';
+      audioInput.value = '';
+      progressBar.style.width = '0%';
+      downloadLink.style.display = 'none';
+      statusEl.textContent = 'Reset ho gaya. Naye clips chunein.';
+      renderClipList();
+    });
+
+    function drawCard(title, subtitle, alpha) {
+      const W = canvas.width, H = canvas.height;
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#090d16');
+      grad.addColorStop(0.5, '#1e1b4b');
+      grad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = `bold ${Math.round(W * 0.044)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(title, W / 2, H / 2 - 14);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = `${Math.round(W * 0.025)}px system-ui, sans-serif`;
+      ctx.fillText(subtitle, W / 2, H / 2 + 44);
+      ctx.restore();
+    }
+
+    function drawFrame(video, index, total, fadeAlpha, overallProgress) {
+      const W = canvas.width, H = canvas.height;
+
+      // Blurred 16:9 background
+      ctx.save();
+      ctx.filter = 'blur(28px) brightness(0.62)';
+      ctx.drawImage(video, 0, 0, W, H);
+      ctx.restore();
+
+      // Centered vertical subject
+      const vRatio = (video.videoWidth && video.videoHeight) ? (video.videoWidth / video.videoHeight) : (9 / 16);
+      const drawH = H;
+      const drawW = drawH * vRatio;
+      const x = (W - drawW) / 2;
+      ctx.drawImage(video, x, 0, drawW, drawH);
+
+      // Badge
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+      ctx.beginPath();
+      ctx.roundRect(24, 24, 195, 52, 12);
+      ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 24px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Clip ${index + 1} / ${total}`, 42, 58);
+
+      // Fade transition
+      if (fadeAlpha > 0) {
+        ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Bottom progress bar inside video
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(0, H - 8, W, 8);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, H - 8, W * overallProgress, 8);
+    }
+
+    function runCard(title, subtitle, ms) {
+      const start = performance.now();
+      return new Promise(resolve => {
+        function step(now) {
+          const p = Math.min((now - start) / ms, 1);
+          const alpha = p < 0.2 ? p / 0.2 : (p > 0.82 ? (1 - p) / 0.18 : 1);
+          drawCard(title, subtitle, Math.max(0, Math.min(1, alpha)));
+          if (p < 1) requestAnimationFrame(step);
+          else resolve();
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function pickMimeType() {
+      const candidates = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      for (const m of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+      }
+      return '';
+    }
+
+    startBtn.addEventListener('click', async () => {
+      const target = Number(document.getElementById('targetCount').value) || 10;
+      const introTitle = document.getElementById('introTitle').value.trim() || 'Roller Skating Compilation';
+      const outroTitle = document.getElementById('outroTitle').value.trim() || 'Thanks for Watching';
+      const audioFile = audioInput.files[0];
+
+      if (!clips.length) {
+        statusEl.textContent = '⚠️ Pehle videos select karein!';
+        return;
+      }
+      if (clips.length !== target) {
+        const ok = confirm(`Aapne ${clips.length} videos chune hain, jabki target ${target} hai. Kya isi ke saath aage badhein?`);
+        if (!ok) return;
+      }
+
+      startBtn.disabled = true;
+      downloadLink.style.display = 'none';
+      progressBar.style.width = '2%';
+
+      const stream = canvas.captureStream(30);
+      let audioCtx = null, bgAudio = null;
+
+      if (audioFile) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        bgAudio = new Audio(URL.createObjectURL(audioFile));
+        bgAudio.loop = true;
+        const src = audioCtx.createMediaElementSource(bgAudio);
+        const gain = audioCtx.createGain();
+        gain.gain.value = Number(audioVol.value) || 0.9;
+        const dest = audioCtx.createMediaStreamDestination();
+        src.connect(gain);
+        gain.connect(dest);
+        gain.connect(audioCtx.destination);
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+      }
+
+      const mimeType = pickMimeType();
+      const chunks = [];
+      const recorder = mimeType
+        ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 3500000 })
+        : new MediaRecorder(stream);
+
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise(resolve => {
+        recorder.onstop = () => {
+          const isMp4 = (recorder.mimeType || mimeType || '').includes('mp4');
+          const ext = isMp4 ? 'mp4' : 'webm';
+          const blob = new Blob(chunks, { type: recorder.mimeType || mimeType || 'video/webm' });
+          downloadLink.href = URL.createObjectURL(blob);
+          downloadLink.download = `skating-long-compilation.${ext}`;
+          downloadLink.textContent = `⬇️ Download Final Video (.${ext})`;
+          downloadLink.style.display = 'block';
+          progressBar.style.width = '100%';
+          statusEl.textContent = `✅ Complete! (.${ext} ready)`;
+          startBtn.disabled = false;
+          resolve();
+        };
+      });
+
+      recorder.start();
+      if (bgAudio) {
+        await audioCtx.resume();
+        bgAudio.play();
+      }
+
+      statusEl.textContent = 'Intro record ho raha hai...';
+      await runCard(introTitle, `Top ${clips.length} Graceful Moves Compilation`, 3000);
+
+      for (let i = 0; i < clips.length; i++) {
+        statusEl.textContent = `Clip ${i + 1} / ${clips.length} record ho raha hai...`;
+        const url = URL.createObjectURL(clips[i]);
+        const v = document.createElement('video');
+        v.src = url;
+        v.muted = true;
+        v.playsInline = true;
+        await new Promise(r => { v.onloadedmetadata = r; });
+        await v.play();
+
+        await new Promise(resolve => {
+          function drawLoop() {
+            if (v.ended || v.paused) { resolve(); return; }
+            const rem = v.duration - v.currentTime;
+            let fade = 0;
+            if (v.currentTime < 0.3) fade = 1 - (v.currentTime / 0.3);
+            else if (rem < 0.3) fade = 1 - (rem / 0.3);
+            const overall = (i + (v.currentTime / (v.duration || 1))) / clips.length;
+            progressBar.style.width = Math.round(5 + overall * 88) + '%';
+            drawFrame(v, i, clips.length, Math.max(0, Math.min(1, fade)), overall);
+            requestAnimationFrame(drawLoop);
+          }
+          requestAnimationFrame(drawLoop);
+        });
+        URL.revokeObjectURL(url);
+      }
+
+      statusEl.textContent = 'Outro record ho raha hai...';
+      await runCard(outroTitle, 'Like • Comment • Share', 3000);
+
+      if (bgAudio) bgAudio.pause();
+      recorder.stop();
+      await done;
+    });
+  </script>
+</body>
+</html>
